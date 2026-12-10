@@ -24,7 +24,7 @@
 html, body { margin: 0; background: var(--white); color: var(--black); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img { display: block; }
 p { margin: 0; }
-.cv { --cdy: 0; position: relative; width: 1920px; height: calc((21797 + var(--cdy)) * 1px); margin: 0 auto; overflow: hidden; font-family: var(--kr); font-feature-settings: var(--kf); }
+.cv { --cdy: 0; --cdy-after: 0; --z: 1; --iw: 598px; --ipt: 90px; position: relative; width: 1920px; height: calc((21797 + var(--cdy-after)) * 1px); margin: 0 auto; overflow: hidden; font-family: var(--kr); font-feature-settings: var(--kf); }
 /* 피그마 좌표: --x --y --w --h (px). --cdy = 표지를 화면 높이(100vh)에 맞추며 늘거나 준 만큼(JS fitCanvas) — 표지 아래 모든 요소가 같이 움직인다 */
 .a { position: absolute; left: calc(var(--x) * 1px); top: calc((var(--y) + var(--cdy, 0)) * 1px); width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
 /* 피그마처럼 글 상자를 대문자 높이~기준선으로 자른다 */
@@ -66,10 +66,14 @@ p { margin: 0; }
 /* 표지(피그마 1694:20043) */
 .cover-img { overflow: hidden; background: var(--w100); top: 0; height: calc((720 + var(--cdy)) * 1px); }
 .cover-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 13.66%; } /* 720 높이에서 피그마 크롭(위 -49.25)과 같다 */
-.meta { display: flex; flex-direction: column; font: 400 14px/1.6 var(--kr); letter-spacing: -0.42px; }
-.meta .mr { display: flex; gap: 24px; align-items: flex-start; padding: 12px 0; box-shadow: inset 0 1px 0 var(--g100); }
-.meta .mr p:first-child { width: 128px; flex: none; color: var(--g300); }
-.meta .mr p:last-child { flex: 1 0 0; min-width: 1px; color: var(--black); }
+.meta { left: calc((1920px - var(--iw) / var(--z)) / 2); top: calc((720 + var(--cdy)) * 1px + var(--ipt) / var(--z)); width: calc(var(--iw) / var(--z)); height: auto;
+  font: 400 calc(14px / var(--z))/1.6 var(--kr); letter-spacing: -.03em; }
+.meta .mr { display: grid; grid-template-columns: calc(128px / var(--z)) 1fr; gap: calc(24px / var(--z)); padding: calc(12px / var(--z)) 0; }
+.meta p { text-box: none; line-height: 1.6; }
+.meta .mr p:first-child { color: #b3b3b3; }
+.meta .mr p:last-child { color: #151515; }
+/* 표지 아래의 모든 것은 정보 표가 들어갈 자리만큼(필요할 때만) 함께 내려간다 */
+.cv > .meta ~ * { --cdy: var(--cdy-after); }
 .cover-mark { color: var(--black); mix-blend-mode: luminosity; font-feature-settings: "case" 1, "lnum" 1, "pnum" 1; }
 .cover-mark .cm-word { position: absolute; left: 0; top: 0; width: 341px; text-align: center; font: 600 127.161px/1.3 var(--en); letter-spacing: -2.5432px; text-shadow: 0 0 4.942px rgba(0,0,0,.07); white-space: nowrap; }
 .cover-mark .cm-sub { position: absolute; top: 113.25px; font: 400 7.413px/1.3 var(--en); letter-spacing: -0.1483px; white-space: nowrap; }
@@ -311,7 +315,7 @@ sero-kit.fluid { display: inline-block; }
   .meta-row { display: contents; }
   .src.r { align-items: flex-start; }
   .hero-sub, .hero-sub.r { display: none; }
-  .cover-img { height: auto !important; aspect-ratio: 1920 / 720; margin: -20px -16px 0; } .meta .mr p:first-child { width: 96px; } .cover-mark { height: auto; } .cover-mark .cm-word { position: static; width: auto; text-align: left; font-size: 72px; letter-spacing: -1.44px; } .cover-mark .cm-sub { display: none; }
+  .cover-img { height: auto !important; aspect-ratio: 1920 / 720; margin: -20px -16px 0; } .meta { left: auto; top: auto; width: auto; padding: 24px 0 40px; font-size: 14px; } .meta .mr { grid-template-columns: 96px 1fr; gap: 12px; padding: 12px 0; } .cover-mark { height: auto; } .cover-mark .cm-word { position: static; width: auto; text-align: left; font-size: 72px; letter-spacing: -1.44px; } .cover-mark .cm-sub { display: none; }
   .stack, .persona { margin-top: 32px; }
   .stat b { font-size: 88px; } .stat svg { width: 22px; height: 22px; }
   .persona .card { height: auto; aspect-ratio: 608 / 632; } .curve { width: 100%; }
@@ -333,52 +337,85 @@ sero-kit.fluid { display: inline-block; }
 </style>
 </head>
 <body>
+<!-- pf-transition -->
+<style>
+html.pf-loading{overflow:hidden}
+#pf-cover{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#fff}
+#pf-cover .pf-n{display:flex;font:400 16px/1 PfgNohemi,system-ui,sans-serif;letter-spacing:-.24px;color:#151515;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
+#pf-cover .pf-n span{width:.64em;text-align:center}
+#pf-cover .pf-n span.z{color:#b3b3b3}
+</style>
+<div id="pf-cover" class="pf-cv" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div class="pf-n"><span class="z">0</span><span class="z">0</span><span>1</span></div></div>
+<script>document.documentElement.classList.add('pf-loading');setTimeout(function(){document.documentElement.classList.remove('pf-loading');var c=document.getElementById('pf-cover');if(c)c.remove()},12000);</script>
+<script src="../transition.js"></script>
+<!-- /pf-transition -->
 <!-- pf-gnb -->
 <style>
 @font-face{font-family:PfgNohemi;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf) format('truetype')}
 @font-face{font-family:PfgNohemi;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
-#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:flex;align-items:center;justify-content:space-between;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-weight:400;font-style:normal;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-transform:none;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb *{box-sizing:border-box}
+#pf-gnb p{margin:0;text-box:none}
 #pf-gnb a{pointer-events:auto;color:#fff;text-decoration:none;font-family:inherit;padding:0;margin:0;background:none}
 #pf-gnb .pfg-home{display:block;line-height:0}
 #pf-gnb .pfg-logo{display:block;width:100px;height:20px;color:#fff;background:none;overflow:visible}
-#pf-gnb .pfg-cat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:64px;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-align:center}
-#pf-gnb .pfg-cat a{font-size:14px;font-weight:400;letter-spacing:-.49px;display:flex;justify-content:center}
-#pf-gnb .pfg-roll{display:block;position:relative;top:.5px;height:17px;overflow:hidden;line-height:17px}
+#pf-gnb .pfg-cat,#pf-gnb .pfg-side{display:flex;align-items:center;gap:32px;font-size:18px;line-height:1.55;letter-spacing:-.63px;white-space:nowrap}
+#pf-gnb .pfg-side{justify-content:flex-end}
+#pf-gnb .pfg-cat a{font-weight:400;display:flex;justify-content:center}
+#pf-gnb .pfg-roll,#pf-gnb .pfg-resume{display:block;position:relative;top:1px;height:22px;overflow:hidden;line-height:22px;font-size:inherit;letter-spacing:inherit}
 #pf-gnb .pfg-roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
 #pf-gnb .pfg-roll>span+span{font-weight:500}
 #pf-gnb .pfg-cat a.pfg-on .pfg-roll>span{transform:translateY(-100%)}
-#pf-gnb .pfg-resume{width:155px;text-align:right;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-box:trim-both cap alphabetic}
+#pf-gnb .pfg-clock{font-variant-numeric:tabular-nums}
+#pf-gnb .pfg-clock .pfg-roll{text-align:right}
+#pf-gnb .pfg-clock .pfg-roll>span{font-weight:400;transform:translateY(calc(-100% * var(--i, 0)))}
+#pf-gnb .pfg-clock .pfg-roll.snap>span{transition:none}
+#pf-gnb .pfg-arr{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;overflow:visible}
 #pf-gnb .pfg-cat a:hover,#pf-gnb .pfg-resume:hover{opacity:.55}
-@media(max-width:1000px){#pf-gnb .pfg-cat{gap:40px}}
-@media(max-width:700px){#pf-gnb .pfg-cat{display:none}#pf-gnb{padding:20px 16px}#pf-gnb .pfg-resume{width:auto}}
+@media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
+@media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
 </style>
 <header id="pf-gnb">
-  <a class="pfg-home" href="../" aria-label="BEEN.TC home"><svg class="pfg-logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
   <nav class="pfg-cat" aria-label="Portfolio">
-    <a href="../#about"><span class="pfg-roll"><span>About</span><span aria-hidden="true">About</span></span></a>
     <a href="../#works" class="pfg-on" aria-current="page"><span class="pfg-roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
-    <a href="../#contact"><span class="pfg-roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+    <a href="../#about"><span class="pfg-roll"><span>About</span><span aria-hidden="true">About</span></span></a>
     <a href="../#labs"><span class="pfg-roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
   </nav>
-  <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume ↗</a>
+  <a class="pfg-home" href="../" aria-label="BEEN.TC home"><svg class="pfg-logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
+  <div class="pfg-side">
+    <p class="pfg-clock" id="pfg-clock" aria-label="Local time in Seoul and Tokyo"><span class="pfg-roll" id="pfg-clockRoll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span><span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span><span aria-hidden="true">KOR <span data-tz="Asia/Seoul">4:06 AM</span></span></span></p>
+    <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume<svg class="pfg-arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  </div>
 </header>
+<script>
+(function(){
+  var clock = document.getElementById('pfg-clock'), roll = document.getElementById('pfg-clockRoll');
+  var zones = [].map.call(clock.querySelectorAll('[data-tz]'), function (el) {
+    return [el, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true })];
+  });
+  function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
+  tick();
+  var step = 0;
+  setInterval(function () {
+    roll.style.setProperty('--i', ++step);
+    if (step === 2) setTimeout(function () {
+      roll.classList.add('snap'); roll.style.setProperty('--i', step = 0);
+      roll.offsetHeight; roll.classList.remove('snap');
+    }, 700);
+  }, 3000);
+})();
+</script>
 <!-- /pf-gnb -->
 <div class="cv" id="cv">
 
-<!-- 표지(피그마 1694:20043, 1920×1080) — 표지가 끝나고 200px 뒤에 OVERVIEW -->
+<!-- 표지(1920×1080): 사진 + Shiro와 같은 양식의 정보 표(가운데 598px, 로고 없음) — 표지가 끝나고 200px 뒤에 OVERVIEW -->
 <div class="cover-img a" style="--x:0;--y:0;--w:1920;--h:720"><img src="img/d-cover.jpg" alt="원형 무대 위의 SERO 차량"></div>
-<div class="meta a" style="--x:60;--y:836;--w:888">
+<div class="meta a" style="--x:661;--y:810;--w:598" aria-label="Project information">
   <div class="mr"><p>Category</p><p>Interaction Design, UX/UI Design, Mobility Service</p></div>
   <div class="mr"><p>Scope</p><p>Service Planning, UX Research, In-car Display UI, Rear-seat Mobile UI, Web Prototype, Design System, Branding, Design Showcase</p></div>
   <div class="mr"><p>Project Type</p><p>Personal Project</p></div>
   <div class="mr"><p>Period</p><p>Sep 2026 – Dec 2026</p></div>
-</div>
-<div class="cover-mark a" style="--x:1519;--y:836.11;--w:341.4;--h:128.25" aria-label="SERO">
-  <p class="cm-word">SERO</p>
-  <p class="cm-sub" style="left:0">BRAND NEW URBAN RIDE</p>
-  <p class="cm-sub m" style="left:168.85px">/</p>
-  <div class="cm-sub r" style="right:0"><p>Self-Driving Taxi Control</p><p>Mobility Service</p></div>
 </div>
 
 <!-- OVERVIEW -->
@@ -634,8 +671,22 @@ const cv = document.getElementById("cv");
 // 표지(1080)를 화면 높이에 딱 맞춘다: 사진이 늘거나 줄고, 아래 정보 줄부터 끝까지 그만큼 함께 움직인다(너무 낮은 창은 600까지만)
 const fitCanvas = () => {
   const desk = innerWidth > 760, z = Math.min(1, innerWidth / 1920);
+  const cdy = desk ? Math.max(600, innerHeight / z) - 1080 : 0;
   cv.style.zoom = desk ? z : "";
-  cv.style.setProperty("--cdy", desk ? Math.max(600, innerHeight / z) - 1080 : 0);
+  cv.style.setProperty("--cdy", cdy);
+  // 표지 정보 표는 Shiro와 같은 실제 크기: 폭 min(598, 화면 - 여백 2배), 사진 아래 clamp(48, 4.7vw, 90)
+  const m = Math.min(32, Math.max(16, innerWidth * 0.01667));
+  cv.style.setProperty("--z", desk ? z : 1);
+  cv.style.setProperty("--iw", Math.min(598, innerWidth - 2 * m) + "px");
+  cv.style.setProperty("--ipt", Math.min(90, Math.max(48, innerWidth * 0.047)) + "px");
+  // 표지(사진 아래 360)에 정보 표와 아래 여백 clamp(64, 4.7vw, 90)이 다 들어가지 않으면, 모자란 만큼 표지 아래 전체를 내린다
+  let more = 0;
+  if (desk) {
+    const meta = cv.querySelector(".meta");
+    const need = Math.min(90, Math.max(48, innerWidth * 0.047)) + meta.getBoundingClientRect().height + Math.min(90, Math.max(64, innerWidth * 0.047));
+    more = Math.max(0, need - 360 * z) / z;
+  }
+  cv.style.setProperty("--cdy-after", cdy + more);
 };
 addEventListener("resize", fitCanvas); fitCanvas();
 

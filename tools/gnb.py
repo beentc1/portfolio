@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""메인 페이지(index.html)의 GNB를 하위 쇼케이스(sero/, shiro/)에 그대로 넣는다.
+"""메인 페이지(index.html)의 GNB와 화면 전환을 하위 쇼케이스(sero/, shiro/)에 넣는다.
 
-- 메인 index.html의 <header class="nav"> … </header>와 그 스타일을 읽어,
-  클래스 이름 앞에 pfg- 를 붙여(하위 페이지 스타일과 부딪히지 않게) 넣는다.
-- 링크는 메인 페이지로: 로고 → ../, About·Works·Contact·Labs → ../#…, Resume 그대로.
-- 하위 페이지는 작업 상세라 Works가 늘 선택 상태(굵게).
-- 두 표시 <!-- pf-gnb --> … <!-- /pf-gnb --> 사이를 바꾸므로 몇 번 돌려도 같다.
+- GNB: 메인 <header class="nav">와 같은 모양(왼쪽 메뉴, 가운데 로고, 오른쪽 KOR/JPN 시계와 Resume ↗).
+  메뉴 항목, 로고 SVG, Resume 주소와 화살표는 메인 index.html에서 그대로 읽어 온다.
+  하위 페이지 스타일과 부딪히지 않게 #pf-gnb 아래 pfg- 클래스로 넣는다. 값은 메인과 같다.
+- 링크는 메인 페이지로: 로고 → ../, 메뉴 → ../#…, Resume 그대로. 하위 페이지는 작업 상세라 Works가 늘 선택 상태.
+- 화면 전환(<!-- pf-transition --> 블록): 첫 화면의 001–100 카운터와 ../transition.js.
+- 두 표시(<!-- pf-gnb -->, <!-- pf-transition -->) 사이를 바꾸므로 몇 번 돌려도 같다.
   쇼케이스를 다시 복사(rsync)한 뒤에 한 번 돌리면 된다:  python3 tools/gnb.py
 """
 import re
@@ -18,38 +19,69 @@ START, END = "<!-- pf-gnb -->", "<!-- /pf-gnb -->"
 main = (ROOT / "index.html").read_text(encoding="utf-8")
 header = re.search(r'<header class="nav">.*?</header>', main, re.S).group(0)
 
-# 메인의 로고 SVG와 Resume 주소를 그대로 가져온다
-logo = re.search(r"<svg class=\"logo\".*?</svg>", header, re.S).group(0)
+# 메인에서 그대로 가져오는 것: 메뉴 항목(순서 포함), 로고 SVG, Resume 주소, 화살표 SVG
+items = re.findall(r'<a href="#(\w+)" data-sec="\w+"[^>]*><span class="roll"><span>([^<]+)</span>', header)
+logo = re.search(r'<svg class="logo".*?</svg>', header, re.S).group(0).replace('class="logo"', 'class="pfg-logo"')
 resume = re.search(r'<a href="([^"]+)"[^>]*class="resume', header).group(1)
-logo = logo.replace('class="logo"', 'class="pfg-logo"')
+arrow = re.search(r'<svg class="arr".*?</svg>', header, re.S).group(0).replace('class="arr"', 'class="pfg-arr"')
+assert items and logo and resume and arrow, "메인 GNB 구조가 바뀌었다: tools/gnb.py를 맞춰야 한다"
 
-items = [("about", "About"), ("works", "Works"), ("contact", "Contact"), ("labs", "Labs")]
 ON = ' class="pfg-on" aria-current="page"'
 links = "\n".join(
     f'    <a href="../#{k}"{ON if k == "works" else ""}>'
     f'<span class="pfg-roll"><span>{t}</span><span aria-hidden="true">{t}</span></span></a>'
     for k, t in items
 )
+clock = ('<span class="pfg-roll" id="pfg-clockRoll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span>'
+         '<span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span>'
+         '<span aria-hidden="true">KOR <span data-tz="Asia/Seoul">4:06 AM</span></span></span>')
 
-# 메인 스타일(.nav .logo .cat .roll .resume)을 #pf-gnb 아래로 옮긴 것 — 값은 메인과 같다
+# 메인 스타일(.nav .home .logo .cat .side .roll .clock .resume .arr)을 #pf-gnb 아래로 옮긴 것 — 값은 메인과 같다
 css = """
 @font-face{font-family:PfgNohemi;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf) format('truetype')}
 @font-face{font-family:PfgNohemi;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
-#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:flex;align-items:center;justify-content:space-between;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-weight:400;font-style:normal;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-transform:none;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb *{box-sizing:border-box}
+#pf-gnb p{margin:0;text-box:none}
 #pf-gnb a{pointer-events:auto;color:#fff;text-decoration:none;font-family:inherit;padding:0;margin:0;background:none}
 #pf-gnb .pfg-home{display:block;line-height:0}
 #pf-gnb .pfg-logo{display:block;width:100px;height:20px;color:#fff;background:none;overflow:visible}
-#pf-gnb .pfg-cat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:64px;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-align:center}
-#pf-gnb .pfg-cat a{font-size:14px;font-weight:400;letter-spacing:-.49px;display:flex;justify-content:center}
-#pf-gnb .pfg-roll{display:block;position:relative;top:.5px;height:17px;overflow:hidden;line-height:17px}
+#pf-gnb .pfg-cat,#pf-gnb .pfg-side{display:flex;align-items:center;gap:32px;font-size:18px;line-height:1.55;letter-spacing:-.63px;white-space:nowrap}
+#pf-gnb .pfg-side{justify-content:flex-end}
+#pf-gnb .pfg-cat a{font-weight:400;display:flex;justify-content:center}
+#pf-gnb .pfg-roll,#pf-gnb .pfg-resume{display:block;position:relative;top:1px;height:22px;overflow:hidden;line-height:22px;font-size:inherit;letter-spacing:inherit}
 #pf-gnb .pfg-roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
 #pf-gnb .pfg-roll>span+span{font-weight:500}
 #pf-gnb .pfg-cat a.pfg-on .pfg-roll>span{transform:translateY(-100%)}
-#pf-gnb .pfg-resume{width:155px;text-align:right;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-box:trim-both cap alphabetic}
+#pf-gnb .pfg-clock{font-variant-numeric:tabular-nums}
+#pf-gnb .pfg-clock .pfg-roll{text-align:right}
+#pf-gnb .pfg-clock .pfg-roll>span{font-weight:400;transform:translateY(calc(-100% * var(--i, 0)))}
+#pf-gnb .pfg-clock .pfg-roll.snap>span{transition:none}
+#pf-gnb .pfg-arr{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;overflow:visible}
 #pf-gnb .pfg-cat a:hover,#pf-gnb .pfg-resume:hover{opacity:.55}
-@media(max-width:1000px){#pf-gnb .pfg-cat{gap:40px}}
-@media(max-width:700px){#pf-gnb .pfg-cat{display:none}#pf-gnb{padding:20px 16px}#pf-gnb .pfg-resume{width:auto}}
+@media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
+@media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+""".strip()
+
+# 시계: 메인과 같다(서울과 도쿄 시각, 3초마다 위로만 굴러간다)
+js = """
+(function(){
+  var clock = document.getElementById('pfg-clock'), roll = document.getElementById('pfg-clockRoll');
+  var zones = [].map.call(clock.querySelectorAll('[data-tz]'), function (el) {
+    return [el, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true })];
+  });
+  function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
+  tick();
+  var step = 0;
+  setInterval(function () {
+    roll.style.setProperty('--i', ++step);
+    if (step === 2) setTimeout(function () {
+      roll.classList.add('snap'); roll.style.setProperty('--i', step = 0);
+      roll.offsetHeight; roll.classList.remove('snap');
+    }, 700);
+  }, 3000);
+})();
 """.strip()
 
 block = f"""{START}
@@ -57,20 +89,49 @@ block = f"""{START}
 {css}
 </style>
 <header id="pf-gnb">
-  <a class="pfg-home" href="../" aria-label="BEEN.TC home">{logo}</a>
   <nav class="pfg-cat" aria-label="Portfolio">
 {links}
   </nav>
-  <a href="{resume}" target="_blank" rel="noopener" class="pfg-resume">Resume ↗</a>
+  <a class="pfg-home" href="../" aria-label="BEEN.TC home">{logo}</a>
+  <div class="pfg-side">
+    <p class="pfg-clock" id="pfg-clock" aria-label="Local time in Seoul and Tokyo">{clock}</p>
+    <a href="{resume}" target="_blank" rel="noopener" class="pfg-resume">Resume{arrow}</a>
+  </div>
 </header>
+<script>
+{js}
+</script>
 {END}"""
+
+# 화면 전환: 메인 진입과 같은 흰 화면 + 001–100 카운터가 첫 화면부터 떠 있다가 로딩이 끝나면 사라진다.
+# 세는 일과 떠날 때의 전환은 사이트 맨 위의 transition.js가 한다(메인도 같은 파일을 쓴다).
+# 스크립트를 못 받아도 12초 뒤에는 화면을 걷어 사이트를 붙잡지 않는다.
+T_START, T_END = "<!-- pf-transition -->", "<!-- /pf-transition -->"
+t_block = f"""{T_START}
+<style>
+html.pf-loading{{overflow:hidden}}
+#pf-cover{{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#fff}}
+#pf-cover .pf-n{{display:flex;font:400 16px/1 PfgNohemi,system-ui,sans-serif;letter-spacing:-.24px;color:#151515;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}}
+#pf-cover .pf-n span{{width:.64em;text-align:center}}
+#pf-cover .pf-n span.z{{color:#b3b3b3}}
+</style>
+<div id="pf-cover" class="pf-cv" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div class="pf-n"><span class="z">0</span><span class="z">0</span><span>1</span></div></div>
+<script>document.documentElement.classList.add('pf-loading');setTimeout(function(){{document.documentElement.classList.remove('pf-loading');var c=document.getElementById('pf-cover');if(c)c.remove()}},12000);</script>
+<script src="../transition.js"></script>
+{T_END}"""
+
+
+def put(s, start, end, blk):
+    """두 표시 사이를 바꾸고, 없으면 <body> 바로 뒤에 넣는다."""
+    if start in s:
+        return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda m: blk, s, flags=re.S)
+    return re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + blk, s, count=1)
+
 
 for rel in PAGES:
     p = ROOT / rel
     s = p.read_text(encoding="utf-8")
-    if START in s:
-        s = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: block, s, flags=re.S)
-    else:
-        s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + block, s, count=1)
+    s = put(s, START, END, block)
+    s = put(s, T_START, T_END, t_block)   # 나중에 넣으므로 <body> 바로 뒤, GNB보다 앞
     p.write_text(s, encoding="utf-8")
-    print("GNB →", rel)
+    print("GNB, 화면 전환 →", rel)
