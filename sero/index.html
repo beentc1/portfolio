@@ -333,6 +333,37 @@ sero-kit.fluid { display: inline-block; }
 </style>
 </head>
 <body>
+<!-- pf-gnb -->
+<style>
+@font-face{font-family:PfgNohemi;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf) format('truetype')}
+@font-face{font-family:PfgNohemi;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
+#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:flex;align-items:center;justify-content:space-between;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb a{pointer-events:auto;color:#fff;text-decoration:none;font-family:inherit;padding:0;margin:0;background:none}
+#pf-gnb .pfg-home{display:block;line-height:0}
+#pf-gnb .pfg-logo{display:block;width:100px;height:20px;color:#fff;background:none;overflow:visible}
+#pf-gnb .pfg-cat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:64px;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-align:center}
+#pf-gnb .pfg-cat a{font-size:14px;font-weight:400;letter-spacing:-.49px;display:flex;justify-content:center}
+#pf-gnb .pfg-roll{display:block;position:relative;top:.5px;height:17px;overflow:hidden;line-height:17px}
+#pf-gnb .pfg-roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+#pf-gnb .pfg-roll>span+span{font-weight:500}
+#pf-gnb .pfg-cat a.pfg-on .pfg-roll>span{transform:translateY(-100%)}
+#pf-gnb .pfg-resume{width:155px;text-align:right;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-box:trim-both cap alphabetic}
+#pf-gnb .pfg-cat a:hover,#pf-gnb .pfg-resume:hover{opacity:.55}
+@media(max-width:1000px){#pf-gnb .pfg-cat{gap:40px}}
+@media(max-width:700px){#pf-gnb .pfg-cat{display:none}#pf-gnb{padding:20px 16px}#pf-gnb .pfg-resume{width:auto}}
+@media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+</style>
+<header id="pf-gnb">
+  <a class="pfg-home" href="../" aria-label="BEEN.TC home"><svg class="pfg-logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
+  <nav class="pfg-cat" aria-label="Portfolio">
+    <a href="../#about"><span class="pfg-roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a href="../#works" class="pfg-on" aria-current="page"><span class="pfg-roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+    <a href="../#contact"><span class="pfg-roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+    <a href="../#labs"><span class="pfg-roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
+  </nav>
+  <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume ↗</a>
+</header>
+<!-- /pf-gnb -->
 <div class="cv" id="cv">
 
 <!-- 표지(피그마 1694:20043, 1920×1080) — 표지가 끝나고 200px 뒤에 OVERVIEW -->
