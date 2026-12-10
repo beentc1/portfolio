@@ -168,7 +168,7 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 
 <style>
 /* About: 128px above, between and below; heading row on the works grid, 이력 list right-aligned at 440px */
-.about{display:flex;flex-direction:column;align-items:flex-end;gap:128px;padding:128px 32px}
+.about{display:flex;flex-direction:column;align-items:flex-end;gap:128px;padding:128px 32px 0}
 .ahead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;width:100%;align-items:start}
 .atitle{font-size:clamp(32px,2.08vw,40px);line-height:1.55;letter-spacing:-.015em;color:var(--gray-300)}
 .aright{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
@@ -190,7 +190,7 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 .cve .x{color:var(--gray-500)}
 /* below 1200px the bio no longer fits beside the name (320px minimum): it drops under the name, and bio and 이력 both fill the right column */
 @media(max-width:1199px){.aright{flex-direction:column}.abio{flex:none;width:100%;max-width:none}.cv{width:calc(50% - 16px)}}
-@media(max-width:900px){.about{gap:64px;padding:96px 16px}.ahead{grid-template-columns:minmax(0,1fr);gap:32px}.cv{width:100%}}
+@media(max-width:900px){.about{gap:64px;padding:96px 16px 0}.ahead{grid-template-columns:minmax(0,1fr);gap:32px}.cv{width:100%}}
 </style>
 <section class="about" id="about">
   <div class="ahead">
@@ -258,7 +258,7 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 </script>
 
 <style>
-.contact{display:flex;flex-direction:column;padding:32px}
+.contact{display:flex;flex-direction:column;padding:0 32px 32px}
 .bc{display:flex;flex-direction:column;align-items:center}
 .carea{position:relative;width:100%;height:clamp(260px,20.21vw,388px);margin:128px 0;display:grid;place-items:center}
 .carea{overflow:visible}
@@ -272,7 +272,7 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 .foot{align-self:stretch;display:flex;align-items:flex-end;gap:4px}
 .flogo{display:block;width:60px;height:12px;color:var(--black)}
 .copy{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300);white-space:nowrap}
-@media(max-width:900px){.contact{padding:32px 16px}.carea{margin:64px 0}.foot{padding:0}#stage{inset:-64px 0}}
+@media(max-width:900px){.contact{padding:0 16px 32px}.carea{margin:64px 0}.foot{padding:0}#stage{inset:-64px 0}}
 </style>
 <section class="contact" id="contact">
   <div class="bc">
