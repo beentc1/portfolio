@@ -1,0 +1,132 @@
+/* SERO visual study shared by the in-car display and its companion phone. */
+:root {
+  --study-ink: var(--g900);   /* v414: 글자 주색 G900 하나 */
+  --study-secondary: var(--g600);
+  --study-paper: var(--white);
+  --study-recess: var(--w100);
+  --study-line: var(--w200);
+  --study-blue: var(--b600);
+  --study-shadow: 0 8px 24px rgba(var(--rgb-g900), .06);   /* v414: 그림자 G900 */
+}
+
+html:not(.m) #device #content::before,
+html:not(.m) #device #content::after { content: none; }
+html:not(.m) #device :is(.card.glass, .ready-card, .destination-panel, .proposal-island) {
+  border-color: var(--study-line);
+  box-shadow: var(--study-shadow);
+}
+html:not(.m) #device :is(.boarding-map-place strong, .drive-route-copy strong, .edit-ask) {
+  color: var(--study-ink);
+  letter-spacing: -.025em;
+}
+html:not(.m) #device :is(.boarding-map-place p, .drive-route-copy p) { color: var(--study-secondary); }
+#device :is(.drive-figure dd, .m-figs dd, .m-amount > b, .fin-amount > b) {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.042em !important;
+  color: var(--study-ink) !important;
+}
+#device :is(.drive-figure dd, .m-figs dd, .m-amount > b, .fin-amount > b) small {
+  margin-inline-start: .22em !important;
+  vertical-align: baseline;
+  color: var(--study-secondary) !important;
+}
+html:not(.m) #device .journey-metrics .drive-figure dd {
+  font: 500 56px/1 var(--font) !important;   /* v407: 61 → 56 */
+}
+html:not(.m) #device #agent-status:not([data-expanded="true"]) .agent-orb-button {
+  scale: .8;
+}
+
+/* v363: 차를 예전(후진 진입) 크기로 — 화면 높이 94%, 뒷문·뒷바퀴가 크게 보이는 구도. 차 뒤 끝(폭 65.8%)이 지워지지 않게 투명 경계를 66~67%로 */
+/* v382: 차 그림 전체 마스크(66~67%)는 뺐다 — 오른쪽에서 들어오는 차가 카드 사이·오른쪽 여백에서 배경색 덩어리에 가려졌다(사용자). 차는 흰 카드 뒤로 지나간다 */
+html:not(.m) .side-figure .side-car { top: 1.5%; right: 34.2%; height: 94.1%; }
+/* 큰 차는 화면을 가로질러 이동 거리가 두 배쯤 — 2.4초 → 3초. 차체 기울기는 멈추기 직전(72%)이 3초 근처에 오게 4초 */
+html:not(.m) .side-figure.is-arriving .side-car { animation: sero-forward-in 3s cubic-bezier(.22,.6,.25,1) var(--since, 0ms) both; }
+html:not(.m) .side-figure.is-arriving .side-wheel { animation: sero-wheel-roll 3s cubic-bezier(.22,.6,.25,1) var(--since, 0ms) both; }
+html:not(.m) .side-figure.is-arriving .side-body { animation: sero-body-brake 4s cubic-bezier(.4,0,.3,1) var(--since, 0ms) both; }
+html:not(.m) #device .ride-cinema .cinema-screen { border-radius: 24px; }
+html:not(.m) #device .nav-box {
+  border-radius: 14px;
+}
+html:not(.m) #device .halt-warning {
+  width: auto;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border-radius: 14px;
+}
+html:not(.m) #device .halt-warning strong { font-weight: 600; }
+
+html:not(.m) #device .edit-col .change-compare {
+  background: var(--study-recess);
+  border-radius: 14px;
+}
+html:not(.m) #device .edit-col .change-compare .now b { color: var(--study-ink); }
+html:not(.m) #device .edit-col .change-compare .delta { color: var(--study-blue); }
+
+html:not(.m) #device .solo h2 {
+  margin-top: 52px;
+  font-size: 56px;   /* v407: 62 → 56 */
+  letter-spacing: -.045em;
+  color: var(--study-ink);
+}
+html:not(.m) #device .solo-note { color: var(--study-secondary); }
+html:not(.m) #device .pin-entry {
+  --pin-width: 588px;
+}
+html:not(.m) #device .pin-entry .wordmark { font-size: 24px; }
+html:not(.m) #device .pin-entry h2 { margin-top: 48px; }
+html:not(.m) #device .pin-entry .solo-note { margin-top: 18px; }
+html:not(.m) #device .pin-slots {
+  width: var(--pin-width);
+  justify-content: space-between;
+  margin: 44px 0 30px;
+}
+html:not(.m) #device .pin-slots span { gap: 12px; }
+html:not(.m) #device .pin-slots i {
+  width: 86px;
+  height: 86px;
+}
+html:not(.m) #device .pin-pad {
+  width: var(--pin-width);
+  grid-template: repeat(4, 110px) / repeat(3, 1fr);
+  gap: 14px;
+}
+html:not(.m) #device .pin-pad button { font-size: 40px;   /* v407: 44 → 40 */ box-shadow: inset 0 -1px 0 var(--study-line); }
+html:not(.m) #device .pin-pad button.quiet { box-shadow: none; }
+
+html:not(.m) #device .fin > :is(.fin-trip, .fin-pay, .fin-exit) { width: 800px; }
+html:not(.m) #device .fin .fin-trip {
+  grid-template-columns: 1fr 1.4fr auto;
+  margin: 42px 0 16px;
+  padding: 20px 30px;
+  background: var(--w100);
+  border-radius: 16px;
+}
+html:not(.m) #device .fin-pay { background: var(--study-paper); box-shadow: var(--study-shadow); }
+html:not(.m) #device .fin-pay .fin-amount b { font-size: 72px; }
+html:not(.m) #device .fin-tile { box-shadow: var(--study-shadow); }
+html:not(.m) #device .fin[data-payment="paid"] .fin-pay { box-shadow: none; }
+
+html.m #device .m-exit img { width: 87%; }
+html.m #device .stage-verify .m-pincar img { width: 96%; }
+html.m #device .stage-verify .m-bs-main { gap: 26px; padding-top: 15px; }
+html.m #device .stage-verify .m-pin-code {
+  gap: 20px;
+  padding: 13px 0 9px;
+  font-size: 66px;
+}
+html.m #device .stage-verify .m-pin-code > span {
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--study-recess);
+}
+html.m #device :is(.m-title, .m-pin-code) { color: var(--study-ink); letter-spacing: -.04em; }
+html.m #device :is(.m-pin-note, .m-sub, .m-figs dt) { color: var(--study-secondary); }
+html.m #device :is(.m-tile, .fin-trip, .m-seg) { background: var(--study-recess); }
+
+/* v370: 탑승 확인의 회색 그림자 제거(사용자) —
+   ① 차 뒤로 뻗는 바닥 그림자 꼬리가 오른쪽 카드 가장자리까지 회색 띠로 닿아 카드 그림자처럼 보였다 → 바닥 캔버스만 카드 앞(폭 61~66%)에서 서서히 걷는다
+   ② 카드·출발하기 버튼의 회색 그림자를 뺀다 */
+/* v384: 바닥 그림자는 자르지 않는다(사용자: "왜 다시 자르냐") — 차와 그림자 모두 흰 카드 뒤로 지나가고 그 뒤에 그대로 깔린다. v370·v382의 61~66% 자르기 삭제 */
+html:not(.m) #device[data-screen="start"] :is(.card.glass, .ready-card, .ready-card .btn) { box-shadow: none !important; }

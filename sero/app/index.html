@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- SERO 진입 파일.
+     <html>/<head>/<body> 없이 작성해 정적 서버와 호스팅 페이지(문서 골격을 씌움) 양쪽에서 그대로 동작한다.
+     기본은 인터랙티브 프로토타입, ?gallery는 6화면 개요, ?capture는 캡처용(모션 정지). -->
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERO · LAB</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<!-- v340: 탑승 확인 그림자 그림은 차가 들어오기 전에 받아 둔다 -->
+<link rel="preload" as="image" href="assets/images/scenes/side-shadow-key-frames.png"><link rel="preload" as="image" href="assets/images/scenes/side-shadow-key-forward.png"><link rel="preload" as="image" href="assets/images/scenes/side-shadow-ambient.png"><link rel="preload" as="image" href="assets/images/scenes/side-light-key.png"><link rel="preload" as="image" href="assets/images/scenes/side-light-ambient.png"><link rel="preload" as="image" href="assets/images/scenes/side-shadow-tire.png"><link rel="preload" as="image" href="assets/images/scenes/side-shade.png"><link rel="preload" as="image" href="assets/images/scenes/side-dim.png">
+<link rel="stylesheet" href="css/tokens.css?v=487">
+<link rel="stylesheet" href="css/base.css?v=487">
+<link rel="stylesheet" href="css/components.css?v=487">
+<link rel="stylesheet" href="css/layout.css?v=487">
+<link rel="stylesheet" href="css/screens.css?v=487">
+<link rel="stylesheet" href="css/agent.css?v=487">
+<link rel="stylesheet" href="css/effects.css?v=487">
+<link rel="stylesheet" href="css/micro-fx.css?v=487">
+<!-- v358: Codex 시안에서 가져온 것 — 전반 시각 조정 · 차량 환경 이미지 카드 · 주행 세 열 위젯 -->
+<link rel="stylesheet" href="css/aesthetic.css?v=487">
+<link rel="stylesheet" href="css/climate-controls.css?v=487">
+<link rel="stylesheet" href="css/driving-widgets.css?v=487">
+
+<nav class="review" aria-label="프로토타입 화면 선택"><a class="review-brand" href="#start">SERO <span>Passenger experience · 6 screens</span></a><div id="screen-nav"></div><button id="grid-toggle">그리드 보기</button></nav>
+<div id="viewport"><div id="device">
+  <header class="status"><span class="wordmark">SERO</span><span id="status-text"></span><div class="status-time"><span>10월 20일 화요일</span><b id="status-clock">16:02</b></div><div class="status-right"><span class="status-user"><img src="assets/images/passenger-minji.jpg?v=487" alt="">김민지 님</span></div></header>
+  <main id="content"></main>
+  <footer id="controls"></footer>
+  <div id="grid" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="modal"></div>
+</div></div>
+
+<script>
+/* 스크립트는 아래 순서대로 하나씩 불러온다. 뒤 파일이 앞 파일의 전역 함수(render 등)를 감싸므로 순서를 바꾸면 안 된다. */
+document.documentElement.dataset.loading = "true";
+const params = new URLSearchParams(location.search);
+const interactive = !params.has("gallery") || params.has("capture");
+document.documentElement.dataset.capture = String(params.has("capture"));
+const SCRIPTS = [
+  "js/screens/templates.js",   // 6개 화면 마크업 (screenViews)
+  "js/core/icons.js",          // 아이콘 세트 (app.js의 icon()이 읽음)
+  "js/core/app.js",            // 상태·데이터·이벤트·render
+  "js/scene/side-shadow.js",   // 탑승 확인: 고정된 천장 조명과 차 그림자(캔버스) — 차가 들어오기 전에 준비돼야 해서 앞쪽
+  "js/agent/voice.js",         // SERO AI 대화
+  "js/agent/companion.js",     // SERO AI 메시지 문구
+  "js/map/live-map.js",        // MapLibre 지도
+  "js/screens/screen-hooks.js",// 렌더 후처리·입력 즉시 반영
+  "js/ui/motion.js",           // 화면 전환 애니메이션
+  "js/ui/cabin-motion.js",     // 실내 조작 애니메이션
+  "js/ui/scene-motion.js",     // 문 열림 크로스페이드
+  "js/screens/ride-cinema.js", // 주행 중 영상·큰 지도 전환
+  "js/scene/drive-2d.js",      // 영상 자리·전방 센서 뷰의 위에서 내려다본 2D 장면
+  "js/ui/cabin-controls.js",   // 좌석 다이얼 드래그
+  "js/agent/particle-orb.js",  // 뉴럴 코어 파티클 Orb
+  "vendor/libraries-dev/sero-fx.js", // Border Beam·Voice Glow 번들
+  "js/effects/sero-fx-host.js",// 효과 배치
+  "js/ui/embed-demo.js",       // ?embed&demo 일 때만: 쇼잉 목업 속 자동 시연
+  "js/ui/micro-fx.js",         // 마이크로 인터랙션: 숫자 굴림·아이콘 동작·AI 문구·긴급 단계·스프링·검색 안내
+  "js/ui/remote-bridge.js"     // LAB: 휴대폰 리모컨(sero-mobile) 연결
+];
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src + "?v=487" + (location.hostname === "127.0.0.1" ? "&preview=" + Math.round(performance.timeOrigin) : "");
+    script.onload = resolve; script.onerror = reject;
+    document.body.appendChild(script);
+  });
+}
+(async () => {
+  try {
+    if (interactive) for (const file of SCRIPTS) await loadScript(file);
+    else await loadScript("js/ui/gallery.js");
+    if (interactive) {
+      if (window.installSeroMotion) installSeroMotion();
+      if (window.installSeroCabinMotion) installSeroCabinMotion();
+      if (window.installSeroSceneMotion) installSeroSceneMotion();
+      if (window.installSeroMicro) installSeroMicro();   // 가장 바깥에서 render를 감싼다
+    // v416: emergency-ar.png는 뺐다 — 주행·긴급 장면 그림은 3D 장면 뒤에서 늘 숨겨져 있어 미리 풀면 메모리만 쓴다(약 6MB)
+    // v369: 큰 그림을 한가할 때 미리 풀어 둔다 — 화면을 처음 그릴 때 그림을 푸느라 전환이 0.1~0.2초씩 끊겼다(두 번째부터는 매끄러웠다)
+    const WARM = ["scenes/side.png", "scenes/side-shadow-key-frames.png", "scenes/side-shadow-key-forward.png", "scenes/side-shadow-ambient.png", "scenes/side-shadow-tire.png", "scenes/side-shade.png", "scenes/side-dim.png", "scenes/side-light-key.png", "scenes/side-light-ambient.png", "climate/cabin-front.jpg", ];
+    window.__seroWarm = [];
+    (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => WARM.forEach((u) => { const i = new Image(); i.decoding = "async"; i.src = "assets/images/" + u; window.__seroWarm.push(i); i.decode?.().catch(() => {}); }), { timeout: 3000 });
+    }
+  } catch (error) {
+    document.querySelector("#content").textContent = "화면을 불러오지 못했어요.";
+    console.error(error);
+  } finally {
+    delete document.documentElement.dataset.loading;
+  }
+})();
+</script>

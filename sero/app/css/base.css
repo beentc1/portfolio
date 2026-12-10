@@ -1,0 +1,112 @@
+/* ================================================================
+   SERO 기본 골격 — 페이지, 기기 화면, 상단 스테이터스, 하단 컨트롤
+   ----------------------------------------------------------------
+   CODE INDEX
+   01. RESET / PAGE           (기본 초기화, 리뷰 바가 있는 페이지 배경)
+   02. REVIEW BAR             (프로토타입 화면 선택 바 — 서비스 화면 바깥)
+   03. DEVICE                 (1920×1200 기기 화면과 콘텐츠 배경)
+   04. STATUS BAR             (상단 76px)
+   05. CONTROL BAR            (하단 104px)
+   06. OVERLAYS               (그리드 오버레이, 토스트, 접근성 숨김)
+   07. GALLERY MODE           (?gallery 개요 화면)
+   ================================================================ */
+
+/* ── 01. RESET / PAGE ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--sero-black); color: var(--g900); font: var(--t-body); letter-spacing: var(--ls-body); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--b400); outline-offset: 3px; }
+.icon { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.icon .f { fill: currentColor; stroke: none; }   /* 채운 모양(재생·정지·점) */
+.number, .metric, dd { font-variant-numeric: tabular-nums; }
+
+/* ── 02. REVIEW BAR ──────────────────────────────────────────── */
+.review { height: 82px; display: flex; align-items: center; gap: 32px; padding: 0 32px; color: var(--white); }
+.review-brand { display: flex; align-items: baseline; gap: 14px; color: var(--white); text-decoration: none; font: 600 24px/1 var(--font); letter-spacing: .18em; }
+.review-brand span { font: var(--t-c2); letter-spacing: .08em; color: var(--g400); }
+#screen-nav { display: flex; gap: 6px; margin-left: auto; }
+#screen-nav button { height: 44px; padding: 0 18px; border-radius: 999px; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: var(--g300); }
+#screen-nav button:hover { color: var(--white); background: rgba(var(--rgb-white), .06); }
+#screen-nav button.active { background: rgba(var(--rgb-white), .12); color: var(--white); }
+#grid-toggle { height: 44px; padding: 0 16px; border-radius: 999px; font: var(--t-c2); color: var(--g300); border: 1px solid rgba(var(--rgb-white), .14); }
+
+/* ── 03. DEVICE ──────────────────────────────────────────────── */
+#viewport { position: relative; margin: 0 auto; }
+#device { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; transform-origin: 0 0; overflow: hidden; background: var(--w100); }
+#content { position: absolute; left: 0; top: var(--status-h); width: 1920px; height: calc(1200px - var(--status-h) - var(--controls-h)); overflow: clip; outline: none; isolation: isolate;
+  background:
+    radial-gradient(980px 640px at 22% 30%, rgba(var(--rgb-b100), .95), transparent 70%),
+    radial-gradient(820px 720px at 86% 92%, rgba(var(--rgb-b200), .42), transparent 72%),
+    radial-gradient(640px 520px at 58% 4%, rgba(var(--rgb-white), .9), transparent 70%),
+    var(--w100); }
+/* 글래스가 보이도록 우측 컬럼 뒤에 '흐려질 무언가'를 둔다: 토큰 색 빛 덩어리 + 가는 동심원 선.
+   패널 밖에서는 또렷하고 패널 뒤에서는 Layer Blur로 번져, 유리 면이 눈에 들어온다. (z-index -1: 바탕 위, 화면 요소 아래) */
+#content::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(260px 260px at 1730px 470px, rgba(var(--rgb-b300), .8), rgba(var(--rgb-b300), 0) 70%),
+    radial-gradient(340px 300px at 1330px 900px, rgba(var(--rgb-b200), .9), rgba(var(--rgb-b200), 0) 70%),
+    radial-gradient(180px 180px at 1500px 120px, rgba(var(--rgb-b100), .9), rgba(var(--rgb-b100), 0) 70%),
+    repeating-radial-gradient(circle at 1568px 560px, rgba(var(--rgb-b300), 0) 0 63px, rgba(var(--rgb-b300), .45) 63px 64px, rgba(var(--rgb-b300), 0) 64px 72px);
+  -webkit-mask-image: radial-gradient(300px 560px at 1568px 560px, #000 45%, transparent 100%);
+          mask-image: radial-gradient(300px 560px at 1568px 560px, #000 45%, transparent 100%); }
+/* 계기판 같은 점 격자: 선형 인포그래픽의 바탕 */
+#content::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--rgb-g200), .55) 1px, transparent 1.4px) 0 0 / 32px 32px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .7), rgba(0, 0, 0, .15) 70%, transparent);
+          mask-image: linear-gradient(180deg, rgba(0, 0, 0, .7), rgba(0, 0, 0, .15) 70%, transparent); }
+
+/* ── 04. STATUS BAR ──────────────────────────────────────────── */
+.status { position: absolute; left: 0; top: 0; width: 1920px; height: var(--status-h); display: flex; align-items: center; gap: 28px; padding: 0 var(--margin); background: rgba(var(--rgb-white), .9); border-bottom: 1px solid var(--w200); z-index: 30; }
+.wordmark { font: 600 22px/1 var(--font); letter-spacing: .26em; color: var(--sero-black); }
+#status-text { display: none; /* v284: 로고 옆 문 상태 표시 뺌(사용자 요청) */  align-items: center; gap: 8px; padding-left: 28px; border-left: 1px solid var(--g100); font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: var(--g600); }
+#status-text .icon { width: 20px; height: 20px; color: var(--blue); }
+.status-right { margin-left: auto; display: flex; gap: 28px; font: var(--t-c1-r); letter-spacing: var(--ls-c1); color: var(--g600); }
+.status-right b { font-weight: 600; color: var(--g900); }
+
+/* ── 05. CONTROL BAR ─────────────────────────────────────────── */
+#controls { position: absolute; left: 0; bottom: 0; width: 1920px; height: var(--controls-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--margin); background: var(--white); border-top: 1px solid var(--w200); z-index: 30; }
+.control-nav { position: relative; display: flex; gap: 8px; }
+/* v226: 선택 표시는 버튼 뒤의 진한 판 하나 — 탭을 바꾸면 버튼·글자는 제자리에 두고 이 판만 옆으로 미끄러진다(motion.js placePill) */
+.control-nav .nav-pill { position: absolute; left: 0; top: 0; width: 0; height: 72px; border-radius: var(--radius-m); background: var(--g900); pointer-events: none; }
+.control-nav .nav-pill:not([style]) { display: none; }
+.control-nav button { position: relative; }
+.control-nav button { height: 72px; min-width: 184px; padding: 0 28px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: var(--radius-m); font: var(--t-body); letter-spacing: var(--ls-body); color: var(--g600); transition: background .2s var(--ease), color .35s var(--ease); }
+.control-nav button:hover:not(:disabled):not(.active) { background: var(--w200); color: var(--g900); }   /* v224: 선택된 탭은 마우스를 올려도 진한 그대로 (전환이 끝나는 순간 회색으로 바뀌어 튀지 않게) */
+.control-nav button.active { color: var(--white); }
+.control-nav button .icon { transition: color .35s var(--ease); }
+.control-nav button.active .icon { color: var(--b300); }
+.control-nav button:disabled { color: var(--g300); }
+.control-support { display: flex; gap: 12px; align-items: center; }
+.control-support .btn { height: 64px; min-width: 168px; font: var(--t-body); letter-spacing: var(--ls-body); }
+.session-ended { font: var(--t-c1-m); color: var(--g600); padding: 0 12px; }
+
+/* ── 06. OVERLAYS ────────────────────────────────────────────── */
+/* 그리드 오버레이: 상단 104(76+28) / 하단 132(104+28) / 좌우 64, 12열 120 + 거터 32 — 값 고정 */
+#grid { display: none; pointer-events: none; position: absolute; inset: 104px 64px 132px; z-index: 90; }
+#grid.show { display: block; background: repeating-linear-gradient(to right, rgba(var(--rgb-blue), .13) 0, rgba(var(--rgb-blue), .13) 120px, transparent 120px, transparent 152px); }
+#toast { position: absolute; left: 50%; bottom: calc(var(--controls-h) + 28px); transform: translate(-50%, 12px); max-width: 960px; padding: 16px 28px; border-radius: 999px; background: var(--g900); color: var(--white); font: var(--t-body); letter-spacing: var(--ls-body); box-shadow: var(--anchor-shadow); opacity: 0; pointer-events: none; z-index: 80; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── 07. GALLERY MODE ────────────────────────────────────────── */
+body.gallery-mode { background: var(--sero-black); color: var(--white); }
+.gallery-nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 24px; height: 72px; padding: 0 32px; background: rgba(var(--rgb-black), .92); backdrop-filter: blur(16px); }
+.gallery-logo { font: 600 20px/1 var(--font); letter-spacing: .24em; color: var(--white); text-decoration: none; }
+.gallery-nav div { display: flex; gap: 16px; overflow-x: auto; }
+.gallery-nav a { color: var(--g300); text-decoration: none; font: var(--t-c1-m); white-space: nowrap; }
+.gallery-nav .single-link { margin-left: auto; color: var(--b300); }
+.screen-stack { padding: 24px 32px 64px; display: grid; gap: 48px; }
+.gallery-section h2 { display: flex; gap: 12px; font: var(--t-heading-sb); letter-spacing: var(--ls-heading); margin-bottom: 16px; }
+.gallery-section h2 span { color: var(--b300); }
+.gallery-frame { position: relative; overflow: hidden; border-radius: var(--radius-m); }
+.gallery-frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; border: 0; transform-origin: 0 0; }
+
+/* v372: 굵기는 400·500·600만 — 브라우저 기본 굵게(b·strong·h1~h6·th = bold/bolder → 700~900)를 600으로. 따로 굵기를 준 곳은 그대로 */
+:where(b, strong, h1, h2, h3, h4, h5, h6, th) { font-weight: 600; }

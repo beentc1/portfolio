@@ -136,7 +136,10 @@ window.LOAD = (() => {
 .whead .b{font-weight:500;color:var(--black)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:128px 32px}
 .proj{display:flex;flex-direction:column;gap:16px}
-.thumb{aspect-ratio:1;background:var(--thumb)}
+.thumb{aspect-ratio:1;background:var(--thumb);overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.proj{color:inherit;text-decoration:none}
+a.proj:hover .thumb img{transform:scale(1.03)}
 .info{display:flex;align-items:flex-start}
 .meta{flex:1 0 0;display:flex;flex-direction:column;gap:16px}
 .meta .t{font-family:var(--nohemi);font-weight:500;font-size:18px;line-height:1.55;letter-spacing:-.27px;color:#000;font-feature-settings:"lnum" 1,"pnum" 1}
@@ -192,9 +195,9 @@ window.LOAD = (() => {
 <script>
 {
   const projects = [
-    ['SERO (2026)', 'UX/UI', '자율주행 택시가 기술 검증을 넘어, 사람들이 직접 이용하는 이동 서비스로 가까워지고 있습니다. SERO는 운전자가 없는 자율주행 택시를 승객이 직접 제어할 수 있도록 서비스를 제공합니다.'],
+    ['SERO (2026)', 'UX/UI', '자율주행 택시가 기술 검증을 넘어, 사람들이 직접 이용하는 이동 서비스로 가까워지고 있습니다. SERO는 운전자가 없는 자율주행 택시를 승객이 직접 제어할 수 있도록 서비스를 제공합니다.', 'sero/', 'sero/img/d-cover.jpg', '50% 50%', '원형 무대 위의 SERO 차량'],
     ['Naver Cafe Redesign (2026)', 'UX/UI', '최근 네이버는 기존 서비스 구조를 개편하고 있지만, 네이버 카페는 이러한 변화 속에서도 2030 연령층이 계속 이탈하고 있습니다. 현재 네이버 카페가 가진 문제점을 분석하고 개선합니다.'],
-    ['Shiro Awareness Campaign (2026)', 'BX, Web', 'Shiro는 홋카이도에서 시작된 일본의 코스메틱 브랜드입니다. 새롭게 제안하는 Every Used. 캠페인을 통해 소비자에게 Shiro의 진정한 브랜드 가치를 전달하고, 이미지를 확립합니다.'],
+    ['Shiro Awareness Campaign (2026)', 'BX, Web', 'Shiro는 홋카이도에서 시작된 일본의 코스메틱 브랜드입니다. 새롭게 제안하는 Every Used. 캠페인을 통해 소비자에게 Shiro의 진정한 브랜드 가치를 전달하고, 이미지를 확립합니다.', 'shiro/', 'shiro/img/thumb.jpg', '30% 50%', 'Every ( ) Used. 포스터가 걸린 골목의 콘크리트 벽'],
     ['LET’S SYNC! (2026)', 'Graduation Exhibition Experience', 'LET’S SYNC!는 계원예술대학교 디지털미디어디자인과의 33번째 졸업전시 브랜딩 프로젝트입니다. 학생들의 모습을 졸업전시에 녹여내 모두가 공감할 수 있는 이야기를 풀어냅니다.'],
     ['Bricolage Grotesque, 2026', 'Typography, Website Design', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a lectus dolor. Donec efficitur, lectus eu consequat.'],
     ['SERO, 2026', 'Meta', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a lectus dolor. Donec efficitur, lectus eu consequat.'],
@@ -220,14 +223,15 @@ window.LOAD = (() => {
   }
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(setActive); } }, { passive: true });
   addEventListener('resize', setActive);
-  document.getElementById('list').innerHTML = projects.map(([t, c, d]) => `
-    <article class="proj">
-      <div class="thumb"></div>
+  // 링크가 있는 작업(SERO, Shiro)은 카드 전체가 그 쇼케이스 페이지로 이어진다(같은 저장소의 sero/, shiro/)
+  document.getElementById('list').innerHTML = projects.map(([t, c, d, href, img, pos, alt]) => `
+    <${href ? `a href="${href}"` : 'article'} class="proj">
+      <div class="thumb">${img ? `<img src="${img}" alt="${esc(alt)}" loading="lazy" style="object-position:${pos}">` : ''}</div>
       <div class="info">
         <div class="meta"><p class="t trim">${esc(t)}</p><p class="c pr trim">${esc(c)}</p></div>
         <p class="script pr trim">${esc(d)}</p>
       </div>
-    </article>`).join('');
+    </${href ? 'a' : 'article'}>`).join('');
   setActive();
 }
 </script>

@@ -1,0 +1,111 @@
+/* ================================================================
+   SERO AI Agent — 모든 화면 우측 상단 4열에 고정되는 어두운 앵커 카드
+   ----------------------------------------------------------------
+   접힘: 216px (Orb + 두 줄 메시지 + 도착 예정·요금 스트립)
+   펼침: 964px (우측 컬럼 전체 — 조작 패널 위를 덮는 대화 화면)
+
+   CODE INDEX
+   01. CONTAINER              (위치·크기·어두운 앵커 재질)
+   02. SUMMARY                (Orb, 이름, 메시지, 펼침 표시)
+   03. TRIP STRIP             (도착 예정·요금)
+   04. CONVERSATION           (대화 화면: Orb 무대, 제목, 대화, 예시, 입력)
+   05. PARTICLE ORB           (WebGL 캔버스와 폴백)
+   ================================================================ */
+
+/* ── 01. CONTAINER ───────────────────────────────────────────── */
+#agent-status { position: absolute; left: var(--right-x); top: calc(var(--status-h) + var(--pad-y)); width: var(--span4); height: var(--agent-h); z-index: 20; display: flex; flex-direction: column; border-radius: var(--radius-l); overflow: hidden; color: var(--white); background: var(--anchor-bg); box-shadow: var(--anchor-shadow); transition: height .45s var(--ease); }
+#agent-status::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgba(var(--rgb-white), .08), inset 0 0 0 1px rgba(var(--rgb-white), .05); }
+#agent-status[data-expanded="true"] { height: calc(1200px - var(--status-h) - var(--controls-h) - 2 * var(--pad-y)); }
+
+/* ── 02. SUMMARY ─────────────────────────────────────────────── */
+.agent-summary { flex-shrink: 0; height: 128px; display: grid; grid-template-columns: 92px 1fr 28px; align-items: center; gap: 16px; padding: 18px 24px 0 18px; text-align: left; color: inherit; }
+.agent-orb-button { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
+.agent-copy { display: grid; gap: 4px; min-width: 0; }
+.agent-name { display: flex; align-items: baseline; gap: 10px; font: var(--t-c1-m); letter-spacing: .02em; color: var(--b300); }
+.agent-name span { font: var(--t-c2); letter-spacing: var(--ls-c2); color: var(--g400); }
+.agent-message { display: grid; gap: 2px; min-width: 0; }
+.agent-message-primary { font: var(--t-body-l); letter-spacing: var(--ls-body-l); color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agent-message-secondary { font: var(--t-c1-r); letter-spacing: var(--ls-c1); color: var(--g300); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agent-accordion { color: var(--g400); transition: transform .35s var(--ease); }
+#agent-status[data-expanded="true"] .agent-accordion { transform: rotate(180deg); }
+
+/* ── 03. TRIP STRIP ──────────────────────────────────────────── */
+#agent-status[data-trip="false"] .agent-summary { padding-bottom: 18px; }
+.agent-trip { flex-shrink: 0; height: 88px; margin: 0 24px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-top: 1px solid rgba(var(--rgb-white), .08); }
+.agent-trip > div { display: flex; align-items: baseline; gap: 12px; }
+.agent-trip > div + div { padding-left: 24px; border-left: 1px solid rgba(var(--rgb-white), .08); height: 48px; align-items: center; }
+.agent-trip span { font: var(--t-c2); letter-spacing: var(--ls-c2); color: var(--g400); }
+.agent-trip b { font: var(--num-m); letter-spacing: var(--ls-num); font-weight: 500; color: var(--white); display: inline-flex; align-items: baseline; }
+.agent-trip b small { font: var(--t-c1-m); color: var(--g400); margin-left: 4px; }
+.checking-dots { display: inline-flex; gap: 4px; margin-left: 8px; }
+.checking-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--alert); animation: sero-blink 1.2s infinite; }
+.checking-dots i:nth-child(2) { animation-delay: .2s; }
+.checking-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes sero-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* ── 04. CONVERSATION ────────────────────────────────────────── */
+#voice-layer { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+/* 접힌 상태에서는 대화 화면(큰 Orb 포함)을 그리지 않는다 — 높이 0 영역 밖으로 내용이 비치는 문제 방지 */
+#agent-status:not([data-expanded="true"]) #voice-layer { display: none; }
+.voice-dialog { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 24px; border-top: 1px solid rgba(var(--rgb-white), .06); }
+.voice-intro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; min-height: 0; }
+.voice-orb-stage { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+.voice-dialog[data-preview="true"] .voice-orb-stage { width: 120px; height: 120px; }
+.voice-dialog[data-preview="true"] .voice-orb-stage canvas { transform: scale(.72); }
+.orb-aura { display: none; }
+#voice-title { font: var(--t-heading-sb); letter-spacing: var(--ls-heading); color: var(--white); text-wrap: balance; }
+.voice-conversation { display: grid; gap: 10px; max-width: 460px; }
+.voice-user { font: var(--t-body-l); letter-spacing: var(--ls-body-l); color: var(--b200); }
+.voice-answer { font: var(--t-body); letter-spacing: var(--ls-body); color: var(--g100); }
+.voice-hint { font: var(--t-c1-r); color: var(--g400); }
+.voice-journey-preview { width: 100%; display: grid; gap: 12px; padding: 18px; border-radius: 20px; background: rgba(var(--rgb-white), .05); box-shadow: inset 0 0 0 1px rgba(var(--rgb-white), .08); }
+.voice-eta { display: flex; align-items: center; justify-content: space-between; color: var(--b300); }
+.voice-eta > div { display: grid; text-align: left; }
+.voice-eta span { font: var(--t-c2); color: var(--g400); }
+.voice-eta b { font: var(--num-m); letter-spacing: var(--ls-num); font-weight: 500; color: var(--white); }
+.voice-eta > div:last-child b { color: var(--b300); }
+.voice-preview-delta { display: flex; justify-content: space-between; font: var(--t-c1-m); color: var(--g300); }
+.voice-review { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border-radius: 14px; font: var(--t-c1-m); color: var(--b300); background: rgba(var(--rgb-white), .06); }
+.voice-review .icon { width: 18px; height: 18px; }
+.voice-confirm-slot:empty { display: none; }
+.voice-confirm { width: 100%; background: var(--blue); color: var(--white); }
+.voice-bottom { display: grid; gap: 12px; }
+.voice-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.voice-examples button { height: 52px; padding: 0 14px; border-radius: 16px; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: var(--b200); background: rgba(var(--rgb-white), .05); box-shadow: inset 0 0 0 1px rgba(var(--rgb-white), .08); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.voice-examples button:hover { background: rgba(var(--rgb-white), .1); }
+.voice-input { display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 8px 0 20px; border-radius: 20px; background: rgba(var(--rgb-white), .06); box-shadow: inset 0 0 0 1px rgba(var(--rgb-white), .12); }
+.voice-input:focus-within { box-shadow: inset 0 0 0 2px var(--b400); }
+.voice-input input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: var(--t-body); letter-spacing: var(--ls-body); color: var(--white); }
+.voice-input input::placeholder { color: var(--g400); }
+.voice-input button { width: 52px; height: 52px; flex-shrink: 0; display: grid; place-items: center; border-radius: 16px; background: var(--blue); color: var(--white); }
+
+/* ── 05. PARTICLE ORB ────────────────────────────────────────── */
+.sero-orb { display: block; pointer-events: none; }
+.agent-orb-canvas, #voice-orb { display: block; }
+/* WebGL을 쓸 수 없을 때: 같은 토큰 색의 정적 파티클 구 느낌 */
+.sero-orb-fallback { border-radius: 50%; transform: scale(.84);
+  background: radial-gradient(circle at 50% 46%, var(--white) 0 3%, var(--b300) 6%, transparent 20%), radial-gradient(circle at 50% 50%, rgba(var(--rgb-b900), .5) 0 70%, transparent 71%);
+  box-shadow: inset 0 0 0 1px rgba(var(--rgb-b200), .7), inset 0 0 18px rgba(var(--rgb-b400), .45), 0 0 28px rgba(var(--rgb-blue), .3); }
+
+/* v117: 펼친 대화 화면에서는 위 요약 줄의 작은 Orb·메시지를 숨긴다 (가운데 큰 Orb·질문과 겹치지 않게) */
+#agent-status[data-expanded="true"] .agent-summary { height: 64px; grid-template-columns: 1fr 28px; padding: 0 24px; }
+#agent-status[data-expanded="true"] .agent-orb-button,
+#agent-status[data-expanded="true"] .agent-message { display: none; }
+
+/* v118 코멘트 반영: 예시 요청은 테두리·바탕 없이 글자만 */
+.voice-examples button { height: 44px; background: none !important; box-shadow: none !important; color: var(--b200); font: var(--t-c1-m); }
+
+.voice-examples button:hover { color: var(--white); }
+/* 목적지 변경 미리보기: 상자 대신 수치 두 개를 가운데에 나란히, 자세히 보기는 글자 링크로 */
+.voice-dialog[data-preview="true"] .voice-orb-stage { width: 168px; height: 168px; }
+.voice-dialog[data-preview="true"] .voice-orb-stage canvas { transform: none; }
+.voice-intro { gap: 18px; }
+.voice-journey-preview { width: auto; display: grid; justify-items: center; gap: 18px; padding: 6px 0 0; background: none; box-shadow: none; }
+.voice-figures { display: flex; align-items: flex-start; gap: 0; margin: 0; }
+.voice-figures > div { display: grid; justify-items: center; gap: 6px; padding: 0 32px; }
+.voice-figures > div + div { border-left: 1px solid rgba(var(--rgb-white), .1); }
+.voice-figures dt { font: var(--t-c2); color: var(--g400); }
+.voice-figures dd { margin: 0; font: var(--num-m); letter-spacing: var(--ls-num); color: var(--white); display: flex; align-items: baseline; gap: 4px; }
+.voice-figures dd small { font: var(--t-c1-m); color: var(--g400); }
+.voice-figures em { font: var(--t-c2); font-style: normal; font-weight: 600; color: var(--b300); }
+.voice-review { height: auto; padding: 4px 6px; background: none; font: var(--t-c1-m); color: var(--b300); }

@@ -1,0 +1,674 @@
+/* 주행 화면 세 열 (v358) — 시안(Codex)에서 세 열 구조와 날씨·음악 위젯만 가져왔다.
+   왼쪽 3칸(424px) 위젯 · 가운데 5칸(728px) 주행 장면 · 오른쪽 4칸 목적지 정보(원래 자리, AI 카드 아래).
+   주행 장면은 원래처럼 위에서 아래까지(stage-h) 차고, 다음 안내 박스도 장면 안 왼쪽 아래 — 시안에서 장면이 AI 카드 아래로 줄고
+   '주행 상황' 제목이 생기고 안내 박스가 장면 밖으로 나갔던 것은 되돌렸다(사용자 요청). 12열: 120×n + 32×(n−1) */
+#device { --drive-wcol: 424px; --drive-scene-x: calc(var(--margin) + var(--drive-wcol) + 32px); --drive-scene-w: calc(var(--span8) - var(--drive-wcol) - 32px); }
+.drive-panel-title {
+  margin: 0;
+  font: var(--t-body-l);
+  font-weight: 600;
+  letter-spacing: var(--ls-body-l);
+  color: var(--g900);
+}
+html:not(.m) .stage-driving .driving-widgets { position: absolute; left: var(--margin); top: var(--stage-top); width: var(--drive-wcol); height: var(--stage-h); z-index: 4; }
+html:not(.m) .stage-driving .ride-cinema { left: var(--drive-scene-x) !important; width: var(--drive-scene-w) !important; }
+html:not(.m) .stage-driving > .nav-box { left: calc(var(--drive-scene-x) + 24px); }
+
+.driving-widgets {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-width: 0;
+}
+.drive-widget {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  min-width: 0;
+  padding: 28px;
+}
+.drive-widget > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+/* v371~372: 날씨 — 도착지 하늘 카드. 하늘(그라데이션) 위 구름 두 층이 천천히 흐르고, 아래는 흰 바탕으로 녹아든다. 비 버전은 회색 하늘·빗줄기 */
+.drive-weather { position: relative; display: flex !important; flex-direction: column; justify-content: space-between; padding: 28px; border: 0; overflow: hidden; box-shadow: none !important; cursor: pointer; isolation: isolate;
+  background: linear-gradient(180deg, #4A8ADE 0%, #77AAE8 45%, #A7C8EE 75%, #C3D9F2 100%) !important; }
+.drive-weather[data-kind="rain"] { background: linear-gradient(180deg, #56616D 0%, #727D89 45%, #8E98A3 75%, #9CA5AF 100%) !important; }
+.dw-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* v373: 아래 수치 뒤는 꽉 찬 흰 바탕 대신 글자가 읽힐 만큼만 덮는다 — 맑을 땐 흰 딤, 비 올 땐 검은 딤(사용자) */
+.dw-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(255, 255, 255, .32) 72%, rgba(255, 255, 255, .5) 100%); }
+.drive-weather[data-kind="rain"] .dw-sky::after { background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .2) 72%, rgba(0, 0, 0, .36) 100%); }
+.drive-weather[data-kind="rain"] .dw-bottom span { color: rgba(255, 255, 255, .82); }
+.drive-weather[data-kind="rain"] .dw-bottom b { color: #fff; }
+.dw-cloud { position: absolute; inset: 0; background-repeat: repeat-x; background-size: auto 100%; will-change: background-position; }
+.dw-cloud-a { background-image: url("../assets/images/weather-cloud-a.png"); animation: dw-drift 150s linear infinite; }
+.dw-cloud-b { background-image: url("../assets/images/weather-cloud-b.png"); animation: dw-drift 240s linear infinite; opacity: .9; }
+@keyframes dw-drift { from { background-position-x: 0; } to { background-position-x: -848px; } }   /* 한 장(1696px 그림 = 카드 높이에 맞춰 848px) */
+.drive-weather[data-kind="rain"] .dw-cloud { filter: brightness(.78) saturate(.2); }
+.drive-weather[data-kind="rain"] .dw-cloud-a { animation-duration: 90s; }
+.drive-weather[data-kind="rain"] .dw-cloud-b { animation-duration: 140s; opacity: 1; }
+.dw-rain { position: absolute; inset: 0; display: none; background: url("../assets/images/weather-rain.png") 0 0 / 160px 160px repeat; opacity: .55; animation: dw-fall .55s linear infinite;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent); mask-image: linear-gradient(180deg, #000 30%, transparent); }
+.dw-rain-far { background-size: 110px 110px; opacity: .3; animation-duration: .8s; }
+.drive-weather[data-kind="rain"] .dw-rain { display: block; }
+@keyframes dw-fall { from { background-position: 0 0; } to { background-position: -19px 160px; } }
+.dw-rain-far { animation-name: dw-fall-far; }
+@keyframes dw-fall-far { from { background-position: 0 0; } to { background-position: -13px 110px; } }
+@media (prefers-reduced-motion: reduce) { .dw-cloud, .dw-rain { animation: none; } }
+.dw-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; color: #fff; }
+.dw-where { display: grid; gap: 2px; min-width: 0; }
+.dw-where small { margin-bottom: 2px; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: rgba(255, 255, 255, .82); }
+.dw-where b { font: 600 22px/1.36 var(--font); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dw-where span { font: var(--t-c1-r); letter-spacing: var(--ls-c1); color: rgba(255, 255, 255, .86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dw-top > span { flex-shrink: 0; margin-top: 2px; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: rgba(255, 255, 255, .92); font-variant-numeric: tabular-nums; }
+.dw-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.dw-bottom > div { display: grid; gap: 6px; }
+.dw-bottom .dw-right { text-align: right; justify-items: end; }
+.dw-bottom span { font: var(--t-body); letter-spacing: var(--ls-body); color: var(--g600); }
+.dw-bottom b { font: 500 56px/1 var(--font); letter-spacing: -0.035em; color: var(--g900); font-variant-numeric: tabular-nums; }
+
+/* v372: 음악 — 앨범 표지가 카드 전체에 깔린 형태(사용자 레퍼런스). 표지는 크게 흐리게 깔고, 글자·조작은 흰색 */
+.drive-music { position: relative; display: flex !important; flex-direction: column; justify-content: space-between; padding: 28px; border: 0; overflow: hidden; box-shadow: none !important; isolation: isolate; background: #2E3236 !important; color: #fff; }
+.drive-music .dm-art { position: absolute; inset: -40px; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; filter: blur(18px) saturate(1.1); transform: scale(1.1); }
+.drive-music::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .12) 34%, rgba(0, 0, 0, .58) 100%); }   /* v373: 실제 표지는 밝은 것도 있어 흰 글자가 읽히게 조금 더 어둡게 */
+.dm-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.dm-src { display: inline-flex; align-items: center; gap: 8px; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: rgba(255, 255, 255, .92); }
+.dm-src .icon { width: 22px; height: 22px; }
+.dm-pill { height: 36px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(255, 255, 255, .78); color: var(--g900); font: var(--t-c1-m); letter-spacing: var(--ls-c1); font-variant-numeric: tabular-nums; }
+.dm-mid { display: flex; align-items: center; gap: 20px; margin-top: auto; }
+.dm-copy { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.dm-copy b { font: 500 28px/1.3 var(--font); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-copy > span { font: var(--t-body); letter-spacing: var(--ls-body); color: rgba(255, 255, 255, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-play { flex: none; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 24px; background: rgba(255, 255, 255, .82); color: var(--g900); }
+.dm-play .icon { width: 30px; height: 30px; }
+.dm-bar { display: flex; align-items: center; gap: 4px; margin-top: 24px; }
+.dm-bar > button { flex: none; display: grid; place-items: center; width: 56px; height: 56px; margin: 0 -8px; border-radius: 50%; color: #fff; }
+.dm-bar > button .icon { width: 24px; height: 24px; }
+.dm-bar > button:last-child { margin-left: 8px; }
+.dm-progress { position: relative; flex: 1; height: 4px; margin: 0 14px; border-radius: 2px; background: rgba(255, 255, 255, .32); }
+.dm-progress i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: #fff; border-radius: inherit; transition: transform 1s linear; }
+.dm-progress::after { content: ""; position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 6px; height: 22px; border-radius: 3px; background: #fff; translate: -50% -50%; transition: left 1s linear; }
+.dm-play:active, .dm-bar > button:active { scale: .94; }
+
+
+
+/* v372: 탑승 확인 → 주행 전환에서 글자가 흔들리던 문제 — 두 카드의 목적지 이름(주행 +14px)·도착 예정/요금(+43px)이 같은 크기 상자 안에서
+   위치만 달라, 옛 글자와 새 글자가 겹쳐 흐려지며 좌우로도 움찔거려 보였다. 주행·차량 환경 카드의 안쪽 여백을 탑승 카드와 똑같이 맞춰
+   글자는 제자리에 그대로 있고 카드만 아래로 늘어난다(진행 막대는 맨 아래 margin-top:auto) */
+html:not(.m) :is(.stage-driving, .stage-environment) .drive-route-copy { padding-top: 24px !important; padding-bottom: 16px !important; }
+html:not(.m) :is(.stage-driving, .stage-environment) .drive-journey .journey-metrics { padding: 4px 28px 32px !important; }
+/* v372: 표지가 '사진'처럼 보이게 — 흐린 피사체 덩어리(어두운 것·밝은 것) + 필름 입자 */
+.drive-music .dm-art { background:
+  radial-gradient(28% 34% at 62% 46%, hsl(var(--h2) 35% 22% / .75), transparent 70%),
+  radial-gradient(22% 26% at 30% 30%, hsl(var(--h1) 80% 82% / .8), transparent 70%),
+  radial-gradient(60% 50% at 80% 90%, hsl(var(--h2) 55% 40%), transparent 70%),
+  radial-gradient(70% 60% at 15% 10%, hsl(var(--h1) 60% 62%), transparent 72%),
+  hsl(var(--h1) 35% 42%); background-size: cover !important; background-position: center !important; filter: blur(7px) saturate(1.05); }
+.drive-music::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .22; mix-blend-mode: overlay; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.dw-where { text-shadow: 0 1px 10px rgba(0, 0, 0, .16); }
+.drive-music :is(.dm-src, .dm-copy) { text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
+
+/* v375: 주행·차량 환경 카드 아래 경로 — 출발지(왼쪽)·도착지(오른쪽) 이름과 시각, 막대, 남은 거리 */
+.dp-route .dp-ends { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 14px; }
+.dp-route .dp-ends > div { display: grid; gap: 2px; min-width: 0; }
+.dp-route .dp-ends > div:last-child { text-align: right; justify-items: end; }
+.dp-route .dp-ends b { font: var(--t-body); letter-spacing: var(--ls-body); font-weight: 600; color: var(--g900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.dp-route .dp-ends span { font: var(--t-c1-r); letter-spacing: var(--ls-c1); color: var(--g600); font-variant-numeric: tabular-nums; }
+.dp-route .dp-labels { margin-top: 10px; }
+
+
+/* v378: 오른쪽 열을 카드 두 장(+탑승 확인은 출발 카드)으로 — 지도·목적지 / 도착 예정·요금. 주행·차량 환경에선 수치 카드가 아래까지 늘어나 경로를 함께 담는다.
+   지도 카드는 두 화면에서 크기가 같아 그대로 이어지고, 수치 카드는 글자 위치가 같은 채로 아래만 늘어난다(effects.css v378) */
+html:not(.m) #device { --jmap-h: 260px; }
+html:not(.m) :is(.boarding-island, .journey-stack) { gap: 16px !important; }
+html:not(.m) :is(.boarding-island, .journey-stack) .journey-overview { position: static !important; flex: none !important; height: auto !important; display: block !important; }
+html:not(.m) :is(.boarding-island .boarding-map-view, .journey-stack .drive-route-map) { height: var(--jmap-h) !important; flex: none !important; min-height: 0 !important; }
+html:not(.m) :is(.boarding-island .boarding-map-place, .journey-stack .drive-route-copy) { height: auto !important; padding: 24px 28px !important; }
+html:not(.m) .journey-figures { flex: none; display: flex; flex-direction: column; overflow: hidden; padding: 0 !important; }
+html:not(.m) .journey-figures .journey-details { border: 0 !important; flex: none !important; }
+html:not(.m) #device .journey-figures .journey-metrics { padding: 24px 28px 28px !important; }
+html:not(.m) .journey-stack .journey-figures { flex: 1 1 auto; min-height: 0; }
+html:not(.m) .journey-stack .journey-figures .drive-progress { margin-top: auto !important; padding: 0 28px 28px !important; }
+html:not(.m) .boarding-island .ready-card { flex: 1 1 auto !important; min-height: 0; padding: 24px 28px !important; }
+
+/* v378: 목적지 변경 비교 — 변경 전 / 화살표 / 변경 후 사이 간격을 같게(사용자). 고정 칸 대신 글자 폭만큼, 사이는 모두 16px */
+html:not(.m) #device .change-compare .change-row { grid-template-columns: 52px max-content 18px max-content 1fr !important; column-gap: 16px !important; }
+
+/* v388: 긴급 단계 — 설명 자리는 처음부터 잡아 두어(보이지만 않게) 단계 사이 간격이 바뀌지 않는다. 지금 단계가 되면 그 빈자리에
+   글자가 왼쪽부터 하나씩 흐릿함에서 또렷하게 나타나고(micro-fx.js가 글자를 .mx-ch로 나눔), 지나간 뒤에도 남는다(사용자) */
+html:not(.m) .emergency-steps .route-step.next > div > span { visibility: hidden; }
+.mx-ch { display: inline-block; white-space: pre; animation: mx-ch .5s cubic-bezier(.3, 0, .2, 1) calc(var(--i) * 22ms) both; }
+@keyframes mx-ch { from { opacity: 0; filter: blur(5px); } }
+@media (prefers-reduced-motion: reduce) { .mx-ch { animation: none; } }
+
+/* v378: 긴급 주행 장면의 빨간(재출발 땐 파란) 안내 띠 — 좌우·아래 여백 없이 장면 아래에 꽉 붙인다(사용자). 모서리는 장면 카드가 깎는다 */
+html:not(.m) #device .halt-warning { left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; border-radius: 0 !important; }
+/* v381: 출발 카드는 원래 여백(28px)·제 높이로 되돌리고, 남는 높이는 지도에 준다(사용자). 주행·차량 환경 지도도 같은 높이(전환 때 그대로 이어지게) */
+html:not(.m) .boarding-island .ready-card { flex: none !important; padding: 28px !important; }
+html:not(.m) .boarding-island .ready-card .bottom-note { margin-top: 20px !important; }
+html:not(.m) #device { --jmap-h: 307px; }   /* 812(열 높이) − 출발 카드 202 − 수치 카드 157 − 목적지 줄 114 − 사이 16×2 */
+
+/* v385: 승객 확인 — 문구 / PIN 칸 / 숫자판 사이를 같은 간격으로, 조금 더 넓게(56px). 숫자판 줄 높이는 110 → 104로 덜어 전체 높이를 지킨다 */
+html:not(.m) #device .pin-slots { margin: 56px 0 56px !important; }
+html:not(.m) #device .pin-pad { grid-template: repeat(4, 104px) / repeat(3, 1fr) !important; }
+
+/* v385: 예상 요금 왼쪽 · 도착 예정 오른쪽(오른쪽 정렬) — 두 덩어리가 카드 안쪽 양끝선에 붙고, 가운데는 비워 둔다(사이 여백 = 카드 폭 − 두 숫자). */
+html:not(.m) #device .journey-metrics .jf-eta { align-items: flex-end !important; text-align: right; }
+html:not(.m) #device .journey-metrics { grid-template-columns: auto auto !important; justify-content: space-between !important; }
+/* 지도 목적지 이름표: "목적지  계원예술대학교" — 출발 전 작은 지도에서만 */
+.map-destination-label:has(> span) { display: flex; gap: 10px; }
+.map-destination-label > span:first-child { color: var(--g600); }
+.live-map-compact .live-map-current-marker .map-destination-label:has(> span) { left: auto; right: calc(100% + 8px); top: 50%; bottom: auto; transform: translateY(-50%); padding: 7px 14px; }   /* 오른쪽 끝 목적지라 이름표는 점 왼쪽에 */
+.live-map-compact .live-map-current-marker .map-destination-label:has(> span)::after { display: none; }
+/* v385: 목적지 변경 비교 줄 — 글자 아래 맞춤 대신 세로 가운데 */
+html:not(.m) #device .change-compare .change-row { align-items: center !important; }
+
+/* v385: 날씨 — 맑을 때도 아래 수치는 흰 글자. 흰 글자가 구름 위에서 읽히게 아래쪽을 옅게 어둡힌다(비 올 때보다 옅게) */
+.dw-sky::after { background: linear-gradient(180deg, transparent 48%, rgba(20, 40, 70, .16) 72%, rgba(20, 40, 70, .34) 100%) !important; }
+.drive-weather .dw-bottom span { color: rgba(255, 255, 255, .88) !important; }
+.drive-weather .dw-bottom b { color: #fff !important; }
+.drive-weather .dw-bottom { text-shadow: 0 1px 12px rgba(0, 0, 0, .14); }
+
+/* v385: 음악 — 순위 칩은 "TOP 100"으로 고정. 곡이 바뀌면 표지는 디졸브, 곡·가수는 글자 리빌(micro-fx.js musicSwap) */
+.drive-music .dm-art-old { position: absolute; inset: -40px; z-index: -1; animation: dm-dissolve .7s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes dm-dissolve { to { opacity: 0; } }
+
+/* v388: 날씨 아래 — 왼쪽 강수 확률은 작게(36px), 오른쪽 기온은 크게(80px) */
+.drive-weather .dw-bottom .dw-rainp b { font-size: 32px;   /* v407: 36 → 32 */ letter-spacing: -0.03em; }
+.drive-weather .dw-bottom .dw-right b { font-size: 80px; letter-spacing: -0.04em; }
+/* 음악 — 곡 정보와 재생 버튼의 세로 가운데를 글자 실제 높이로 맞추고(줄 높이 여유를 덜어 냄), 아래 조작 줄과 사이를 좁힌다 */
+.dm-copy b { line-height: 1.2 !important; }
+.dm-copy > span { line-height: 1.3 !important; }
+.dm-bar { margin-top: 12px !important; }
+/* 목적지 변경 — 경유지로 들르기 / 이 목적지로 변경 버튼 같은 크기 */
+html:not(.m) #device .edit-actions { grid-template-columns: 1fr 1fr !important; }
+.dw-where { text-shadow: 0 1px 10px rgba(0, 0, 0, .22) !important; }   /* 구름 위 흰 주소가 읽히게 */
+
+/* v389: 날씨 아래 — 수치가 위, 글씨가 아래. 두 칸의 글씨(강수 확률 · 구름 조금)가 같은 줄에 놓이게 아래 맞춤. 기온은 Medium(500) 96px,
+   굵어 보이게 하던 글자 그림자는 숫자에선 뺀다 */
+.drive-weather .dw-bottom { align-items: flex-end !important; text-shadow: none !important; }
+.drive-weather .dw-bottom > div { display: flex !important; flex-direction: column-reverse; gap: 8px !important; }
+.drive-weather .dw-bottom .dw-right { align-items: flex-end; }
+.drive-weather .dw-bottom span { line-height: 1.3 !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .18); }
+.drive-weather .dw-bottom .dw-right b { font-size: 96px !important; font-weight: 500 !important; line-height: .9 !important; letter-spacing: -0.045em !important; }
+.drive-weather .dw-bottom .dw-rainp b { line-height: 1 !important; }
+/* 음악 곡 제목 다시 크게 */
+.dm-copy b { font-size: 32px !important;   /* v407: 34 → 32 */ line-height: 1.2 !important; letter-spacing: -0.03em !important; }
+/* v390: 승객 확인 제목 "김민지님 맞으신가요?" — 이름만 시그니처 파랑 */
+.pin-name { font-style: normal; color: var(--blue); }   /* v391: 도착 결제 제목의 목적지 이름에도 */
+
+/* v392: 숫자는 모두 가변폭(Pretendard 기본) — 고정폭(tabular-nums)이 51곳에 흩어져 1 양옆이 벌어진 숫자와 붙은 숫자가 섞여 있었다(사용자) */
+*, *::before, *::after { font-variant-numeric: proportional-nums lining-nums !important; }
+/* v393: 날씨 상태는 위 오른쪽 끝 — "도착지" 라벨과 같은 줄, 같은 글자 */
+.drive-weather .dw-top > .dw-cond { margin-top: 0 !important; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: rgba(255, 255, 255, .92); text-shadow: 0 1px 10px rgba(0, 0, 0, .22); white-space: nowrap; }
+/* v394: 기온 라벨 없이 숫자만, 두께 Regular(400). 숫자 아래끝을 왼쪽 "강수 확률" 글줄 아래끝에 맞춘다 */
+.drive-weather .dw-bottom .dw-right b { font-weight: 400 !important; line-height: .76 !important; }
+/* v395: 강수 확률은 라벨이 위, 수치가 아래(사용자) — 수치 아래끝이 오른쪽 기온 아래끝과 같은 선 */
+.drive-weather .dw-bottom > .dw-rainp { flex-direction: column !important; gap: 6px !important; }
+.drive-weather .dw-bottom .dw-rainp b { line-height: .8 !important; }
+.drive-weather .dw-bottom .dw-right b { line-height: .8 !important; }
+
+/* v395: 음악 재생 중 표시 — 왼쪽 위가 "음표 Apple Music"에서 움직이는 막대 넷 + "재생 중"으로, 흐린 표지가 천천히 다가왔다 물러나고(숨쉬기),
+   진행 막대 끝 손잡이가 은은하게 빛난다. 멈추면 모두 그친다 */
+.dm-eq { display: inline-flex; align-items: flex-end; gap: 3px; width: 22px; height: 18px; }
+.dm-eq i { flex: 1; height: 100%; border-radius: 2px; background: #fff; transform-origin: bottom; animation: dm-eq 1s ease-in-out infinite; }
+.dm-eq i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.dm-eq i:nth-child(3) { animation-duration: 1.15s; animation-delay: -.6s; }
+.dm-eq i:nth-child(4) { animation-duration: .9s; animation-delay: -.15s; }
+@keyframes dm-eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.drive-music.is-playing .dm-art:not(.dm-art-old) { animation: dm-breathe 9s ease-in-out infinite alternate; }
+@keyframes dm-breathe { from { transform: scale(1.1); } to { transform: scale(1.2); } }
+.drive-music.is-playing .dm-progress::after { box-shadow: 0 0 0 4px rgba(255, 255, 255, .22), 0 0 12px rgba(255, 255, 255, .6); }
+@media (prefers-reduced-motion: reduce) { .dm-eq i, .drive-music.is-playing .dm-art { animation: none !important; } }
+/* v398: 재생 전/후 왼쪽 위 — 막대 상자를 음표 아이콘과 같은 22×22 칸으로, 글자 시작점·높이가 그대로 */
+.dm-src { height: 22px; line-height: 22px; }
+.dm-src > .icon, .dm-src > .dm-eq { flex: none; width: 22px !important; height: 22px !important; }
+.dm-eq { box-sizing: border-box; padding: 3px 2px; }
+/* v399: 목적지 줄 — 채운 핀(파랑), 핀 가운데를 목적지 이름 줄 가운데에 맞춘다(주소 줄과는 무관) */
+html:not(.m) :is(.boarding-map-place, .drive-route-copy) { align-items: flex-start !important; }
+html:not(.m) :is(.boarding-map-place, .drive-route-copy) > .icon-pinFill { width: 30px !important; height: 30px !important; margin-top: 4px !important; margin-left: -3px !important; color: var(--blue) !important; flex: none; }
+
+/* v400: 긴급 — 정차 위치 카드(지도 + "○○에 정차") / 진행 단계 카드(단계 + 버튼) 두 장. 지도는 단계가 들어가게 241px */
+html:not(.m) .halt-stack .drive-route-map { height: 241px !important; }
+html:not(.m) .halt-stack .halt-steps { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0 !important; }
+html:not(.m) .halt-stack .halt-steps .halt-body { flex: 1 1 auto; border-top: 0 !important; }
+html:not(.m) .halt-stack .drive-route-copy > .icon-pinFill { color: var(--alert) !important; }
+html:not(.m) .stage-situation[data-resume-ready="true"] .halt-stack .drive-route-copy > .icon-pinFill { color: var(--blue) !important; }
+/* v401: 차 안내 박스의 방향 아이콘에도 휴대폰처럼 옅은 상자(흰 16%) */
+.nav-box > .icon { box-sizing: border-box; width: 60px !important; height: 60px !important; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .16); flex: none; }
+
+/* ── v402: 점 아이콘 통일 ─────────────────────────────────────
+   ① 현재 위치(진행 막대 손잡이) = 지도의 내 위치 점과 같게: 파랑 채움 + 흰 테두리 3px + 옅은 파랑 번짐
+   ② 지점(출발·목적지·변경 전/후·결제 경로 양끝·아직 안 온 단계) = 흰 바탕 + 3.5px 링, 14px. 출발·지난 자리 회색(#AFB2B5), 목적지·바뀐 곳 파랑
+   ③ 지난 단계 = 회색 채움 10px. 긴급 '지금' 단계의 빨간 구슬은 따로(알림) */
+:root { --dot-grey: #AFB2B5; }
+.dp-track b { width: 16px !important; height: 16px !important; margin: -8px 0 0 -8px !important; background: var(--blue) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(var(--rgb-blue), .16), 0 1px 4px rgba(var(--rgb-g900), .18) !important; }
+.change-places li::before { width: 14px !important; height: 14px !important; background: #fff !important; box-shadow: inset 0 0 0 3.5px var(--dot-grey) !important; }
+.change-places li.to::before { box-shadow: inset 0 0 0 3.5px var(--blue) !important; }
+.pay-trip > i::before, .pay-trip > i::after { width: 14px !important; height: 14px !important; top: -6px !important; background: #fff !important; }
+.pay-trip > i::before { box-shadow: inset 0 0 0 3.5px var(--dot-grey) !important; }
+.pay-trip > i::after { box-shadow: inset 0 0 0 3.5px var(--blue) !important; }
+.route-step > i::before { width: 14px !important; height: 14px !important; background: #fff !important; box-shadow: inset 0 0 0 3.5px var(--dot-grey) !important; }
+.route-step.done > i::before { width: 10px !important; height: 10px !important; background: var(--dot-grey) !important; box-shadow: none !important; }
+.route-step.now:not(.alert) > i::before { width: 16px !important; height: 16px !important; background: var(--blue) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(var(--rgb-blue), .16) !important; }
+
+/* v402: 긴급 장면 외곽 1px 선 — 장면 틀(.halt-screen)의 어두운 바탕·빨간/파란 2px 안쪽 테두리가 살아 있는 장면(둥근 모서리, 기기 축소로 소수 픽셀)
+   가장자리로 비쳐 보였다. 장면이 틀을 다 덮으므로 틀 바탕·테두리는 뺀다(빨간 번짐 ::before는 장면 위라 그대로) */
+html:not(.m) .halt-screen.has-3d { background: none !important; box-shadow: none !important; }
+html:not(.m) .stage-situation[data-resume-ready="true"] .halt-screen.has-3d { box-shadow: none !important; }
+/* v402: 다른 1px 선들 — 흰 카드(지도·수치·출발·긴급 단계·목적지 변경 등)의 회색 1px 테두리, 어두운 실내 온도 카드의 흰 안쪽 테두리.
+   날씨·음악 위젯처럼 테두리 없이 면만 */
+html:not(.m) #device .card { border: 0 !important; }   /* 투명 테두리도 1px 자리를 남겨 지도 둘레에 흰 띠가 보였다 — 아예 없앤다 */
+html:not(.m) #device .env-control { box-shadow: none !important; border: 0 !important; }   /* 격자 구분선(오른쪽·아래 1px)도 남아 있었다 */
+
+/* ── v402: 모서리 곡률 규칙(차 화면) — 토큰 세 단계 + 알약·원 ─────────────
+   L 28 (--radius-l): 화면에 바로 놓이는 면 — 카드·위젯·주행 장면·패널·차량 환경 카드·결제 상자
+   M 20 (--radius-m): 조작과 떠 있는 상자 — 버튼·숫자판·안내 박스·재생 버튼·검색칸·장소 칩·지도 조작·도착 요약
+   S 14 (--radius-s): 상자 안의 작은 칸 — 방향 아이콘 상자·PIN 칸·목록 아이콘
+   알약(999px): 칩·이름표·세그먼트, 원(50%): 동그란 버튼 */
+html:not(.m) #device :is(.drive3d, .halt-screen, .halt-screen .drive3d, .ride-sight) { border-radius: var(--radius-l) !important; }
+html:not(.m) #device :is(.nav-box, .dm-play, .search, .place-presets button, .live-map-controls, .live-map-message, .fin-trip) { border-radius: var(--radius-m) !important; }
+html:not(.m) #device :is(.nav-box > .icon, .pin-slots i, .option-icon) { border-radius: var(--radius-s) !important; }
+
+/* v403: 남은 구분선 — 목적지 변경 패널 테두리, 차량 환경 격자 위아래 선. (윗바·아랫바 경계선, 테두리 버튼, 입력칸·세그먼트 테두리는 조작 표시라 둔다) */
+html:not(.m) #device .panel { border: 0 !important; }
+html:not(.m) #device .environment-grid { border: 0 !important; }
+
+/* v405: 차 지도 이름표도 휴대폰(v65)과 같게 — 현재 위치 = 흰 바탕, 목적지 = 파란 바탕. "현재 · 이름", "목적지 · 이름" 간격 12px */
+html:not(.m) .map-origin-label { background: var(--white); color: var(--g900); box-shadow: 0 1px 2px rgba(var(--rgb-g900), .12), 0 4px 10px rgba(var(--rgb-g900), .10); }
+html:not(.m) .map-origin-label > span:first-child { color: var(--g600); opacity: 1; }
+html:not(.m) .live-map-current-marker .map-destination-label:has(> span) { gap: 12px; background: var(--b600); color: var(--white); box-shadow: 0 4px 12px rgba(var(--rgb-blue), .28); }
+html:not(.m) .live-map-current-marker .map-destination-label > span:first-child { color: rgba(var(--rgb-white), .78); }
+
+/* v406: 자간 -3.5% 하나로(사용자) — 흩어진 자간 선언(약 250곳, !important 포함)을 한 번에 덮는다. id 세 번으로 어떤 규칙보다 앞선다.
+   예외: SERO 워드마크(로고 고유 자간 .26em), 휴대폰 승객 확인 PIN 숫자(사용자가 넓혀 달라고 한 +0.06em) */
+#device#device#device *:not(.wordmark, .wordmark *, .m-pin-code > span) { letter-spacing: -0.035em !important; }
+
+/* ── v407: 디스플레이 글자 규칙(사용자) ─────────────────────────────
+   크기: 62·61·56 → 56, 48·44·40 → 40, 36·34 → 32 (선언 자리에서 바꿈 — aesthetic.css·climate-controls.css·위 날씨·음악)
+   행간: 숫자 1.0 / 제목 1.35 / 본문 1.6 — 본문·제목은 tokens.css 글자 토큰에서, 아래는 토큰 밖에서 따로 정해져 있던 것들 */
+html:not(.m) #device#device :is(.solo h2, .solo h2 .pin-name, .dm-copy > b, .halt-warning strong) { line-height: 1.35 !important; }
+html:not(.m) #device#device :is(.dw-rainp > b, .dw-right > b, .env-shade-state, .env-number small) { line-height: 1 !important; }
+html:not(.m) #device#device :is(.status-time > span, .dw-rainp > span, .dm-src, .dm-copy > span, .nav-box > div > span) { line-height: 1.6 !important; }
+
+/* ── v408: 아이콘 규칙(차) — 크기 24 기본 / 32 강조 / 40 크게. 선 굵기는 크기와 상관없이 화면에서 1.75px ─────────
+   (아이콘은 24 칸 그림이라 그대로 키우면 선도 굵어졌다 — 18px 1.3px ~ 40px 2.9px. non-scaling-stroke로 그림 칸 확대만 빼고, 기기 축소는 그대로 따른다) */
+html:not(.m) #device#device .icon { stroke-width: 1.75 !important; }
+html:not(.m) #device#device .icon :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }
+/* 24: 18·22 → 24 (목적지 변경 비교 화살표, 음악 출처, 차량 환경 프리셋, 장소 칩) */
+html:not(.m) #device#device :is(.change-compare .arw .icon, .presets button .icon, .preset-save .icon, .place-presets button .icon) { width: 24px !important; height: 24px !important; }
+html:not(.m) #device#device .dm-src { height: 24px; line-height: 24px !important; }
+html:not(.m) #device#device :is(.dm-src > .icon, .dm-src > .dm-eq) { width: 24px !important; height: 24px !important; }
+/* 32: 30·34·36 → 32 (목적지 핀, 재생, 긴급 문, 탑승 확인 체크 — 체크는 파란 원 32 안 그림 24) */
+html:not(.m) #device#device :is(.boarding-map-place, .drive-route-copy) > .icon-pinFill { width: 32px !important; height: 32px !important; margin-top: 3px !important; }
+html:not(.m) #device#device :is(.dm-play .icon, .halt-warning .icon, .fin-tile .icon) { width: 32px !important; height: 32px !important; }
+html:not(.m) #device#device .ready-done .icon { width: 32px !important; height: 32px !important; padding: 4px !important; }
+/* 40: 숫자판 지우기(그대로), 길 안내 좌회전 그림 36 → 40(상자 60 그대로, 안쪽 여백 12 → 10) */
+html:not(.m) #device#device .pin-pad .icon { width: 40px !important; height: 40px !important; }
+html:not(.m) #device#device .nav-box > .icon { padding: 10px !important; }
+
+/* v409: 목적지 변경 지도에서는 "현재 위치" 이름표를 뺀다(사용자) — 파란 점만. 휴대폰은 목적지 이름표와 겹쳤다 */
+#device .stage-edit .map-origin-label { display: none !important; }
+
+/* ── v413: 간격은 4의 배수만(사용자) — 토큰 없이, 늘이거나 줄일 땐 4·8px. 4의 배수가 아니던 값을 맞춤:
+   큰 덩어리 사이·상자 안쪽 여백은 키우고, 글줄·아이콘과 글자 사이는 줄인다 ─────────────────── */
+html:not(.m) #device#device .pin-pad { gap: 16px !important; }                                   /* 숫자판 칸 사이 14 → 16 */
+html:not(.m) #device#device .status-time { gap: 4px !important; }                                /* 날짜·시계 5 → 4 */
+html:not(.m) #device#device :is(.drive-route-copy, .boarding-map-place) { gap: 12px !important; } /* 핀·목적지 이름 14 → 12 */
+html:not(.m) #device#device .journey-metrics .drive-figure { gap: 8px !important; }              /* 요금 라벨·숫자 10 → 8 */
+html:not(.m) #device#device .agent-summary { padding-top: 20px !important; padding-left: 20px !important; }
+html:not(.m) #device#device #agent-status[data-trip="false"] .agent-summary { padding-bottom: 20px !important; }   /* AI 카드 안쪽 18 → 20 */
+html:not(.m) #device#device :is(.agent-message, .dw-where, .route-step > div) { gap: 0 !important; }              /* 글줄 사이 2 → 0 */
+html:not(.m) #device#device .drive-weather .dw-bottom > .dw-rainp { gap: 4px !important; }       /* 강수 라벨·수치 6 → 4 */
+html:not(.m) #device#device .dm-pill { padding-left: 16px !important; padding-right: 16px !important; }   /* TOP 100 14 → 16 */
+html:not(.m) #device#device .env-board .preset-row { gap: 16px !important; }                     /* 프리셋 줄 14 → 16 */
+html:not(.m) #device#device .presets { gap: 4px !important; }                                    /* 프리셋 칸 사이 2 → 4 */
+html:not(.m) #device#device .env-board .presets button { gap: 8px !important; }                  /* 아이콘·글자 10 → 8 */
+html:not(.m) #device#device .env-controls { gap: 20px !important; }                              /* 차량 환경 카드 사이 18 → 20 */
+html:not(.m) #device#device .drive-progress { gap: 8px !important; }                             /* 경로 이름·막대 10 → 8 */
+html:not(.m) #device#device .search { gap: 12px !important; }                                    /* 검색 돋보기·글자 14 → 12 */
+html:not(.m) #device#device .destination-panel #destination-results { gap: 8px !important; }     /* 검색 결과 줄 사이 6 → 8 */
+html:not(.m) #device#device .destination-panel #destination-results .option { padding-left: 16px !important; padding-right: 16px !important; }   /* 14 → 16 */
+html:not(.m) #device#device .change-compare .change-row { padding-top: 12px !important; padding-bottom: 12px !important; }   /* 13 → 12 */
+html:not(.m) #device#device .halt-warning { gap: 16px !important; }                              /* 긴급 띠 아이콘·글자 18 → 16 */
+html:not(.m) #device#device .fin .fin-trip { padding-left: 32px !important; padding-right: 32px !important; }   /* 도착 요약 30 → 32 */
+#device#device .switch { padding: 4px !important; }                                              /* 스위치 손잡이 여백 3 → 4 */
+#device#device :is(.search, .m-search) input { padding: 0 !important; }                          /* 입력칸 브라우저 기본 1·2px */
+
+/* ── v416: 바깥 여백도 4의 배수(사용자). 숫자와 단위 사이는 모두 4px. 예외: auto, 화면 읽기 전용(.sr-only), 로고 자간 보정 ─── */
+html:not(.m) #device#device .dp-route .dp-labels { margin-top: 8px !important; }          /* 10 → 8 */
+html:not(.m) #device#device .dp-route .dp-ends { margin-bottom: 12px !important; }        /* 14 → 12 */
+html:not(.m) #device#device .dm-progress { margin-left: 12px !important; margin-right: 12px !important; }   /* 14 → 12 */
+html:not(.m) #device#device .pin-entry .solo-note { margin-top: 16px !important; }        /* 18 → 16 */
+html:not(.m) #device#device :is(.dw-where small, .boarding-map-place p, .drive-route-copy p) { margin-top: 0 !important; margin-bottom: 0 !important; }   /* 글줄 2 → 0 */
+html:not(.m) #device#device :is(.env-control .env-number small, .fin-amount b small, .journey-metrics .drive-figure dd small:not(.eta-in)) { margin-left: 4px !important; }   /* 숫자·단위 2·4.84 → 4 */
+html:not(.m) #device#device .fin .fin-trip { margin-top: 44px !important; }                 /* 42 → 44 */
+html:not(.m) #device#device :is(.env-control .env-image-readout, .env-shade .env-shade-state) { margin-top: 8px !important; }   /* 6 → 8 (둘 같이) */
+#device#device .setting-value small { margin-top: 0 !important; }                             /* 2 → 0 */
+
+/* ── v422: 주행·차량 환경 수치 카드 다시 그리기(사용자 레퍼런스) ─────────────────────
+   위: 출발 / 현재 / (경유지) / 목적지 타임라인 — 점 규칙 그대로(지난 자리 회색 링, 현재 = 파랑 채움 + 흰 테두리 + 번짐, 목적지·경유지 파란 링), 점 사이 점선
+   아래: B600 파란 띠에 예상 요금 | 도착 예정(흰 글자, 가운데 정렬, 가운데 흰 30% 세로선) — 띠는 위 모서리 28, 카드 아래에 붙음 */
+html:not(.m) #device#device .journey-figures.jt-card { display: flex !important; flex-direction: column !important; padding: 0 !important; overflow: hidden; }
+html:not(.m) #device#device .jt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: 28px 28px 32px; list-style: none; }
+html:not(.m) #device#device .jt-row { position: relative; display: grid; grid-template-columns: 24px 76px 1fr auto; align-items: center; column-gap: 12px; font: var(--t-body-l); }
+html:not(.m) #device#device .jt-row > i { position: relative; z-index: 1; justify-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 3.5px var(--g300); }
+html:not(.m) #device#device .jt-now > i { width: 16px; height: 16px; background: var(--blue); box-shadow: 0 0 0 3px var(--white), 0 0 0 7px rgba(var(--rgb-blue), .16); }
+html:not(.m) #device#device :is(.jt-dest, .jt-stop) > i { box-shadow: inset 0 0 0 3.5px var(--blue); }
+html:not(.m) #device#device .jt-row:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: calc(50% + 14px); height: var(--jt-gap, 40px); border-left: 2px dotted var(--g200); }
+html:not(.m) #device#device .jt-label { color: var(--g400); }
+html:not(.m) #device#device .jt-name { font-weight: 600; color: var(--g900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not(.m) #device#device .jt-past .jt-name { color: var(--g600); }
+html:not(.m) #device#device .jt-time { color: var(--g600); font-weight: 500; }
+html:not(.m) #device#device .jt-now .jt-time { color: var(--b600); }
+html:not(.m) #device#device .jt-band { flex: none; margin: 0 !important; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--b600); }
+html:not(.m) #device#device .jt-band .journey-metrics { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; padding: 28px 0 !important; }
+html:not(.m) #device#device .jt-band .drive-figure { position: relative; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; text-align: center !important; }
+html:not(.m) #device#device .jt-band .drive-figure + .drive-figure::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; border-left: 1px solid rgba(var(--rgb-white), .3); }
+html:not(.m) #device#device .jt-band dt { color: rgba(var(--rgb-white), .8) !important; font: var(--t-body-l) !important; }
+html:not(.m) #device#device .jt-band dd { margin: 0; color: var(--white) !important; font: 500 56px/1 var(--font) !important; }
+html:not(.m) #device#device .jt-band dd small { margin-left: 4px !important; color: rgba(var(--rgb-white), .8) !important; font: var(--t-body-l) !important; }
+html:not(.m) #device#device .jt-band .journey-metrics { grid-template-columns: 1fr 1fr !important; justify-content: stretch !important; justify-items: stretch !important; width: 100%; }
+html:not(.m) #device#device .jt-band .drive-figure { width: auto !important; min-width: 0; justify-self: stretch !important; }
+html:not(.m) #device#device .jt-band .drive-figure + .drive-figure::before { display: block !important; }   /* micro-fx.css가 수치 칸의 ::before를 숨긴다 */
+/* v426: 규칙 맞춤 — 22 세미볼드는 제목 역할이라 행간 1.35, 줄 라벨은 다른 카드 라벨(예상 요금 등)과 같은 보조 G600 */
+html:not(.m) #device#device .jt-name { line-height: 1.35 !important; }
+html:not(.m) #device#device .jt-label { color: var(--g600) !important; }
+
+/* ── v427: 카드 두 장으로(사용자) — 흰 타임라인 카드(남는 높이를 차지) / 파란 요금·도착 카드(제 높이) ───── */
+html:not(.m) #device#device .journey-stack .journey-figures.jt-fare { flex: none !important; padding: 0 !important; background: var(--b600) !important; box-shadow: none !important; overflow: hidden; }
+html:not(.m) #device#device .journey-stack .journey-timeline { flex: 1 1 auto; min-height: 0; }
+html:not(.m) #device#device .jt-fare .jt-band { border-radius: 0 !important; background: none !important; }
+html:not(.m) #device#device .jt-card { display: flex !important; flex-direction: column !important; padding: 0 !important; overflow: hidden; }
+
+/* 탑승 확인 → 주행: 흰 수치 카드가 아래 칸으로 내려가며 파랑으로 바뀌고(같은 카드), 탑승 확인 카드는 빠르게 사라지고, 그 자리에 타임라인 카드가 떠오른다 */
+html[data-journey-transition="departure"]::view-transition-group(sero-journey-figures) { animation-duration: 560ms !important; animation-delay: 60ms !important; animation-timing-function: cubic-bezier(.22,.75,.2,1) !important; border-radius: var(--radius-l); overflow: clip; }
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-figures) { animation: sero-fig-out 300ms ease 120ms both !important; opacity: 1; object-fit: fill; width: 100%; height: 100%; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-figures) { animation: sero-fig-in 360ms ease 120ms both !important; object-fit: fill; width: 100%; height: 100%; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-timeline) { animation: sero-timeline-in 420ms cubic-bezier(.22,.75,.2,1) 260ms both; }
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-timeline) { display: none; }
+@keyframes sero-fig-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sero-fig-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sero-timeline-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* v428: 겹쳐 보이지 않게 차례로 — 옛 내용이 먼저 빠지고(0.06~0.2초) 새 파란 카드가 들어온다(0.2~0.46초) */
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-figures) { animation: sero-fig-out 140ms ease 60ms both !important; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-figures) { animation: sero-fig-in 260ms ease 200ms both !important; }
+/* v429: 움직이는 동안 카드 모양이 보이게 — 카드 바탕을 파랑으로 깔아, 흰 카드가 내려가며 파랗게 바뀌고 새 글자가 들어온다(빈 순간 없음) */
+html[data-journey-transition="departure"]::view-transition-group(sero-journey-figures) { background: var(--b600); }
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-figures) { animation: sero-fig-out 220ms ease 60ms both !important; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-figures) { animation: sero-fig-in 240ms ease 340ms both !important; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-timeline) { animation: sero-timeline-in 420ms cubic-bezier(.22,.75,.2,1) 200ms both !important; }
+
+/* ── v431: 탑승 확인도 파란 요금·도착 카드, 주행은 파란 카드(가운데) → 타임라인(아래) 순서(사용자) ─────────────── */
+html:not(.m) #device#device .journey-figures.jt-fare { flex: none !important; padding: 0 !important; background: var(--b600) !important; box-shadow: none !important; overflow: hidden; }
+html:not(.m) #device#device .journey-figures.jt-fare .jt-band { border-radius: 0 !important; background: none !important; }
+/* 출발 전환: 파란 카드는 그대로(같은 카드·같은 자리), 탑승 확인 카드가 타임라인 카드로 — 창이 아래로 늘어나는 동안 옛 글자가 먼저 빠지고 새 줄이 들어온다 */
+html[data-journey-transition="departure"]::view-transition-group(sero-journey-figures) { background: none; }
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-figures) { animation: none !important; opacity: 0; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-figures) { animation: none !important; opacity: 1; }
+html[data-journey-transition="departure"]::view-transition-group(sero-journey-switch) { animation-duration: 560ms; animation-delay: 60ms; animation-timing-function: cubic-bezier(.22,.75,.2,1); border-radius: var(--radius-l); overflow: clip; background: var(--white); }
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-switch) { animation: sero-fig-out 180ms ease 40ms both; width: 100%; height: auto; object-fit: none; object-position: top; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-switch) { animation: sero-timeline-in 380ms cubic-bezier(.22,.75,.2,1) 240ms both; width: 100%; height: auto; object-fit: none; object-position: top; }
+/* v432: 빈 순간 없이 — 탑승 확인 글이 빠지는 끝과 타임라인이 들어오는 시작을 살짝 겹친다 */
+html[data-journey-transition="departure"]::view-transition-old(sero-journey-switch) { animation: sero-fig-out 220ms ease 40ms both !important; }
+html[data-journey-transition="departure"]::view-transition-new(sero-journey-switch) { animation: sero-timeline-in 380ms cubic-bezier(.22,.75,.2,1) 170ms both !important; }
+
+/* ── v445: 타임라인 위계 = 현재 > 목적지 > 출발(사용자). 출발은 이미 지나온 곳이라 줄 전체를 약한 글자(G400)로,
+   현재는 라벨까지 파랑(B600)으로 올리고, 목적지는 라벨·시각 G600 + 이름 G900 그대로. ── */
+html:not(.m) #device#device .jt-past :is(.jt-label, .jt-name, .jt-time) { color: var(--g300) !important; }   /* v446: G400 → G300(사용자) */
+html:not(.m) #device#device .jt-past .jt-name { font-weight: 500; }
+html:not(.m) #device#device .jt-now .jt-label { color: var(--b600) !important; }
+
+/* ── v447: 승객 확인·도착 결제 = 흰 바탕 + W200 요소(사용자 — 휴대폰 PIN 화면처럼). 그림자 없이 면 색으로만 나누고,
+   누르면 한 단계 진하게(G200). 다른 화면은 그대로 회색 바탕(--surface-page) + 흰 카드 ── */
+#device:is([data-screen="verify"], [data-screen="arrival"]) :is(#content, .stage) { background: var(--white) !important; }
+#device#device .pin-pad button:not(.quiet) { background: var(--w100); box-shadow: none !important; }   /* v448: W200 → W100(사용자) */
+#device#device .pin-pad button:not(.quiet):active { background: var(--g200); }
+#device#device .pin-slots i { background: var(--w200); }
+#device#device .pin-slots i.now { background: var(--white); }
+#device#device :is(.fin-trip, .fin-pay, .fin-tile) { background: var(--w100) !important; box-shadow: none !important; }   /* v449: W200 → W100(사용자) */
+#device#device .fin-tile:active { background: var(--g200) !important; }
+
+/* ── v450: 길 안내 상자 왼쪽 방향 아이콘 — 옅은 상자를 다시 뺌(v401 되돌림), 선 1.75 → 2.5px(사용자 — 너무 얇았다). 크기 40 그대로 ── */
+html:not(.m) #device#device .nav-box > .icon { width: 40px !important; height: 40px !important; padding: 0 !important; background: none !important; border-radius: 0 !important; stroke-width: 2.5 !important; }
+/* v451: 방향 아이콘을 오른쪽 두 줄 글자(거리 + 방면)와 같은 높이로(사용자). 그림은 24칸 중 세로 5~20이라 칸을 키우고 빈 여백은 음수 바깥 여백으로 상쇄 */
+html:not(.m) #device#device .nav-box > .icon { width: var(--nav-ic, 92px) !important; height: var(--nav-ic, 92px) !important; margin: calc(var(--nav-ic, 92px) * -5 / 24) calc(var(--nav-ic, 92px) * -4 / 24) calc(var(--nav-ic, 92px) * -4 / 24) calc(var(--nav-ic, 92px) * -5 / 24); }
+
+/* ── v451: 긴급 지침 = 장면 아래 꽉 찬 빨간 띠 대신 길 안내 상자와 같은 자리·모양의 빨간 상자(사용자).
+   주행 중 파란 안내 상자가 흐려지고(--halt-on) 같은 자리에 빨간 상자가 올라온다. 재출발 가능하면 파랑(B600).
+   장면 왼쪽·아래 24, 모서리 M(20), 안쪽 12 48 12 20, 아이콘은 두 줄 글자 높이(문 그림 24칸 중 세로 3~21) ── */
+html:not(.m) #device#device .halt-warning { left: 24px !important; right: auto !important; bottom: 24px !important; width: auto !important; height: auto !important; max-width: calc(100% - 48px); padding: 12px 48px 12px 20px !important; border-radius: var(--radius-m) !important; }
+html:not(.m) #device#device .halt-warning > div { gap: 0; }
+html:not(.m) #device#device .halt-warning .icon { width: 72px !important; height: 72px !important; margin: -9px -8px -9px -12px; stroke-width: 2.5 !important; }
+
+/* ── v451: 도착 요약 두 점 경로(사용자). 점 규칙 — 출발(지난 자리) 흰 바탕 + G300 링 14, 도착(지금 있는 곳) 파랑 채움 + 흰 테두리 + 번짐.
+   선은 타임라인과 같은 2px 점선 G200, 소요 시간은 선 위 가운데 ── */
+.fin-route { display: grid !important; grid-template-columns: 1fr 1fr; row-gap: 16px; text-align: left; }
+.fin-route .fr-track { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-top: 32px; }
+.fin-route .fr-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 3.5px var(--g300); }
+.fin-route .fr-to { width: 16px; height: 16px; background: var(--blue); box-shadow: 0 0 0 3px var(--white), 0 0 0 7px rgba(var(--rgb-blue), .16); }
+.fin-route .fr-line { position: relative; flex: 1; border-top: 2px dotted var(--g200); }
+.fin-route .fr-line em { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-style: normal; white-space: nowrap; }
+.fin-route .fr-end { display: grid; gap: 4px; }
+.fin-route .fr-end-to { text-align: right; justify-items: end; }
+.fin-route .fr-end span { color: var(--g600); }
+html:not(.m) #device#device .fin-route { padding: 28px 32px !important; margin-top: 40px !important; }
+html:not(.m) #device#device .fin-route .fr-track { padding-top: 32px; }
+html:not(.m) #device#device .fin-route .fr-line em { font: var(--t-body-l); font-weight: 600; color: var(--g900); }
+html:not(.m) #device#device .fin-route .fr-end b { font: var(--t-body-l); font-weight: 500; color: var(--g900); }
+html:not(.m) #device#device .fin-route .fr-end span { font: var(--t-c1-r); }
+
+/* ── v452: 긴급 카드 끝 — 상담원 연결 / 다시 출발하기 두 버튼을 같은 크기로(사용자, 전엔 1 : 1.4) ── */
+html:not(.m) #device#device .halt-route .halt-body { grid-template-columns: 1fr 1fr !important; }
+/* v453: 도착 요약에서 소요 시간 삭제(사용자) — 선 위 글자 자리 여백도 뺀다 */
+html:not(.m) #device#device .fin-route .fr-track { padding-top: 0; }
+/* v454: 도착 결제 — 출발·도착 상자 위아래 안쪽 28 → 32(사용자: 조금만), 상자 폭 800 → 720, 아래 요금 상자·문/트렁크 타일도 같은 폭 */
+html:not(.m) #device#device .fin-route { padding-top: 32px !important; padding-bottom: 32px !important; }
+html:not(.m) #device#device .fin > :is(.fin-trip, .fin-pay, .fin-exit) { width: 720px; }
+html:not(.m) #device#device .fin-pay { padding: 32px !important; }   /* 28 → 32: 위 출발·도착 상자와 같은 안쪽 여백 */
+html:not(.m) #device#device .fin-tile { padding-left: 32px !important; padding-right: 32px !important; }   /* 글자 시작선을 위 상자들과 맞춤 */
+
+/* ── v455: 타임라인 "현재 → 다음 지점" 점선이 목적지 쪽으로 천천히 흐른다(사용자 — 화려하지 않게). 테두리 점선은 움직일 수 없어
+   이 구간만 같은 2px 점·4px 주기 배경으로 그리고 한 주기씩 아래로 민다. 움직임 줄이기 설정이면 멈춤 ── */
+@keyframes jt-flow { to { background-position: 0 4px; } }
+html:not(.m) #device#device .jt-now:not(:last-child)::after { border-left: 0; width: 2px; background: radial-gradient(circle, var(--g200) 0.9px, transparent 1.1px) 0 0 / 2px 4px repeat-y; animation: jt-flow .5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { html:not(.m) #device#device .jt-now:not(:last-child)::after { animation: none; } }
+/* v456: 길 안내 방향 아이콘 한 단계 작게 92 → 84(그림 세로 약 58 → 53), 선 2.5 → 3px(사용자) */
+html:not(.m) #device#device .nav-box > .icon { --nav-ic: 84px; stroke-width: 3 !important; }
+/* v457: 길 안내 방향 아이콘 선 3 → 3.5px(사용자: 더 올려) */
+html:not(.m) #device#device .nav-box > .icon { stroke-width: 3.5 !important; }
+/* v458: 선 3.5 → 5.75px — 휴대폰과 같은 비율(선 ÷ 화살표 높이 = 3.25 ÷ 30 ≈ 10.8%, 차 화살표 높이 52.5)(사용자) */
+html:not(.m) #device#device .nav-box > .icon { stroke-width: 5.75 !important; }
+/* v459: 길 안내 상자 좌우 안쪽 +8(사용자) — 왼쪽 20 → 28, 오른쪽 48 → 56. 같은 자리·모양인 긴급 지침 상자도 같이 */
+html:not(.m) #device#device :is(.nav-box, .halt-warning) { padding-left: 28px !important; padding-right: 56px !important; }
+
+/* ── v460: 차량 환경 = 실내 사진 바탕 + 아래 한 줄 카드 네 장(사용자 시안, 카드 2번).
+   사진은 위아래 막대 사이를 꽉 채우고 값에 반응한다 — 조명 밝기(--light), 햇빛 가리개(위에서 어둠이 내려옴, --shade), 온도(22°에서 멀수록 파랑/주황 기운).
+   카드: 흰 바탕 L 28, 위 라벨 18 G600 / 큰 숫자 56 + 단위 22 / 아래 꽉 찬 두 칸 버튼 72(위·가운데 1px W200), 가리개는 열기 | 닫기(지금 상태 B600) ── */
+html:not(.m) #device .stage-environment .env-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+html:not(.m) #device .stage-environment .env-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: brightness(calc(.72 + .38 * var(--light))); transition: filter .6s var(--ease); }
+html:not(.m) #device .stage-environment .env-photo-shade { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: linear-gradient(180deg, rgba(var(--rgb-g900), .62), rgba(var(--rgb-g900), .38) 80%, rgba(var(--rgb-g900), 0)); transform-origin: 50% 0; transform: scaleY(var(--shade)); transition: transform .8s var(--ease); }
+html:not(.m) #device .stage-environment .env-photo-tint { position: absolute; inset: 0; background: rgba(var(--tint), var(--tint-a)); transition: background .6s var(--ease); }
+html:not(.m) #device .stage-environment > :not(.env-photo) { z-index: 1; }
+html:not(.m) #device#device .env-board.cabin-island { justify-content: space-between !important; background: none !important; box-shadow: none !important; }
+html:not(.m) #device#device .env-board .environment-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; grid-template-rows: auto !important; gap: 16px !important; height: auto !important; flex: none !important; margin: 0 !important; }
+html:not(.m) #device#device .env-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 24px 0 0; border-radius: var(--radius-l); background: var(--white); overflow: hidden; box-shadow: none; }
+html:not(.m) #device#device .env-card-label { padding: 0 28px; font: var(--t-body); font-weight: 500; color: var(--g600); }
+html:not(.m) #device#device .env-card-num { padding: 0 28px 24px; font: 500 56px/1 var(--font) !important; color: var(--g900); display: flex; align-items: baseline; gap: 4px; }
+html:not(.m) #device#device .env-card-num small { font: var(--t-body-l) !important; color: var(--g600); }
+html:not(.m) #device#device .env-card-word { font: var(--t-display-40, 500 40px/1 var(--font)) !important; height: 56px; align-items: flex-end; }
+html:not(.m) #device#device .env-card-split { display: grid; grid-template-columns: 1fr 1fr; height: 72px; border-top: 1px solid var(--w200); }
+html:not(.m) #device#device .env-card-btn { display: grid; place-items: center; color: var(--g900); font: var(--t-body-l); font-weight: 500; background: none; transition: background .15s; }
+html:not(.m) #device#device .env-card-btn + .env-card-btn { border-left: 1px solid var(--w200); }
+html:not(.m) #device#device .env-card-btn .icon { width: 32px !important; height: 32px !important; }
+html:not(.m) #device#device .env-card-btn:active:not(:disabled) { background: var(--w100); }
+html:not(.m) #device#device .env-card-btn:disabled { color: var(--g300); }
+html:not(.m) #device#device .env-card-btn.on { color: var(--b600); font-weight: 600; }
+html:not(.m) #device#device .env-card { align-items: stretch !important; text-align: left !important; justify-content: flex-start !important; color: var(--g900); }
+html:not(.m) #device#device .env-card > * { margin: 0 !important; }
+html:not(.m) #device#device .env-card-split { width: 100%; margin-top: auto !important; }
+html:not(.m) #device#device .env-card-word { display: block !important; height: auto !important; padding: 14px 28px 26px !important; line-height: 1 !important; }   /* "열림" 글자 기준선을 옆 카드 숫자(56)와 맞춤, 카드 높이 같게 */
+/* v461: 카드 네 장을 흰 판 하나로(사용자 — 쪼개진 게 싫다). 판 L 28, 칸 사이·버튼 사이는 1px W200 선만, 아래 버튼 줄은 한 줄로 이어짐 */
+html:not(.m) #device#device .env-board .environment-grid { gap: 0 !important; border-radius: var(--radius-l); background: var(--white); overflow: hidden; }
+html:not(.m) #device#device .env-card { border-radius: 0 !important; background: none !important; }
+html:not(.m) #device#device .env-card + .env-card { border-left: 1px solid var(--w200); }
+/* v462: 조절 판 높이 = 오른쪽 타임라인 카드(screen-hooks.js가 --env-h를 넣는다). 내용이 들어가도록 숫자 아래 24 → 16, 남는 높이는 버튼 줄 위로 */
+html:not(.m) #device#device .env-board .environment-grid { height: var(--env-h, auto) !important; }
+html:not(.m) #device#device .env-card-num { padding-bottom: 16px !important; }
+html:not(.m) #device#device .env-card-word { padding-bottom: 18px !important; }
+/* v464: 조절 판 이름 앞 아이콘(사용자) — 24 기본, 이름과 같은 G600, 사이 8 */
+html:not(.m) #device#device .env-card-label { display: flex; align-items: center; gap: 8px; }
+html:not(.m) #device#device .env-card-label .icon { width: 24px !important; height: 24px !important; flex: none; color: var(--g600); }
+/* v465: 프리셋 줄을 조절 판 바로 위로(사용자 — 추천안) — 보드 아래쪽에 프리셋 줄 + 16 + 조절 판 한 덩어리.
+   사진은 1.36배로 키우고 왼쪽으로 304px — 가운데 콘솔·앞좌석이 오른쪽 열이 가리지 않는 왼쪽 영역 가운데(약 656px)에 온다 */
+html:not(.m) #device#device .env-board.cabin-island { justify-content: flex-end !important; gap: 16px !important; }
+html:not(.m) #device#device .env-board .preset-row { padding-bottom: 0 !important; margin: 0 !important; }
+html:not(.m) #device .stage-environment .env-photo img { transform-origin: 50% 40%; transform: translate(var(--photo-x, -304px), var(--photo-y, 0px)) scale(var(--photo-s, 1.36)); }
+/* v466: 사진 조금 더 크게 1.36 → 1.5(사용자 — 위끝이 천장이 아니라 바깥 풍경이 되게) */
+html:not(.m) #device .stage-environment .env-photo img { --photo-s: 1.5; --photo-y: -48px; }   /* 위끝에 걸리던 룸미러·천장 끝을 밀어 올림 */
+/* v467: 프리셋 줄도 조절 판과 한 판으로(사용자). 판 맨 위 프리셋 칸(안쪽 8, 높이 80) — 1px W200 선 — 조절 칸 네 개.
+   조절 칸 높이는 그대로 타임라인과 같아서, 가운데 선이 오른쪽 타임라인 위끝과 같은 높이 */
+html:not(.m) #device#device .env-board.cabin-island { gap: 0 !important; }
+html:not(.m) #device#device .env-board .preset-row { padding: 8px !important; background: var(--white); border-radius: var(--radius-l) var(--radius-l) 0 0; gap: 8px !important; }
+html:not(.m) #device#device .env-board .environment-grid { border-radius: 0 0 var(--radius-l) var(--radius-l) !important; border-top: 1px solid var(--w200); box-sizing: content-box; }
+html:not(.m) #device#device .env-board .presets { border-radius: 20px !important; }
+html:not(.m) #device#device .env-board .preset-save { background: var(--w200) !important; box-shadow: none !important; border-radius: 20px !important; }
+/* v468: 판 맨 위 프리셋 = 글자 탭(사용자 A안) — 회색 트랙·흰 선택 칸·+ 상자를 빼서 판 안에 상자가 겹치지 않게.
+   "기본  집중  휴식"은 왼쪽부터 글자만(아이콘 없음), 선택된 것만 B600 600, 나머지 G600. +는 아이콘만(24, G600). 줄 높이 64, 글자 시작선은 아래 칸과 같은 28 */
+html:not(.m) #device#device .env-board .preset-row { height: 64px; padding: 0 16px 0 28px !important; align-items: center; }
+html:not(.m) #device#device .env-board .presets { width: auto !important; flex: 1 !important; height: 64px !important; padding: 0 !important; gap: 32px !important; background: none !important; box-shadow: none !important; justify-content: flex-start !important; display: flex !important; }
+html:not(.m) #device#device .env-board .preset-pill { display: none !important; }
+html:not(.m) #device#device .env-board .presets button { flex: none !important; width: auto !important; height: 64px !important; padding: 0 !important; background: none !important; box-shadow: none !important; color: var(--g600) !important; font: var(--t-body-l) !important; font-weight: 500 !important; }
+html:not(.m) #device#device .env-board .presets button b { font: inherit !important; color: inherit !important; }
+html:not(.m) #device#device .env-board .presets button .icon, html:not(.m) #device#device .env-board .preset-manual .icon { display: none !important; }
+html:not(.m) #device#device .env-board .presets button.selected, html:not(.m) #device#device .env-board .presets button.selected b { color: var(--b600) !important; font-weight: 600 !important; }
+html:not(.m) #device#device .env-board .preset-manual { background: none !important; box-shadow: none !important; padding: 0 !important; height: 64px; display: flex; align-items: center; }
+html:not(.m) #device#device .env-board .preset-manual b { color: var(--b600) !important; font: var(--t-body-l) !important; font-weight: 600 !important; }
+html:not(.m) #device#device .env-board .preset-save { width: 48px !important; height: 48px !important; background: none !important; box-shadow: none !important; color: var(--g600) !important; }
+html:not(.m) #device#device .env-board .preset-save .icon { width: 24px !important; height: 24px !important; }
+html:not(.m) #device#device .env-board .preset-manual { position: static !important; margin: 0 !important; transform: none !important; width: auto !important; }   /* "직접 설정"도 탭 줄 끝에 이어서 */
+html:not(.m) #device#device .env-board .preset-manual { flex: none !important; min-width: 0 !important; justify-content: flex-start !important; }
+html:not(.m) #device#device .env-board .presets button { min-width: 0 !important; justify-content: flex-start !important; }   /* 탭 사이 간격을 모두 32로 */
+
+/* ── v470: 파란 요금·도착 카드 + 아래 카드(주행·차량 환경: 타임라인 / 탑승 확인: 출발 카드)를 한 장으로(사용자).
+   전환 효과가 두 요소를 따로 움직이므로 구조는 그대로 두고, 사이 16을 파란 칸이 위아래 8씩 넓혀 메우고 맞닿는 모서리를 없앤다.
+   아래 칸 위치·높이는 그대로(차량 환경 왼쪽 판의 가운데 선 = 파랑/흰 경계) ── */
+html:not(.m) #device#device :is(.journey-stack, .boarding-island) > .journey-figures.jt-fare { margin-bottom: -16px !important; padding-top: 8px !important; padding-bottom: 8px !important; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+html:not(.m) #device#device :is(.journey-stack, .boarding-island) > .journey-figures.jt-fare + :is(.journey-timeline, .ready-card) { position: relative; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+/* v471: 도착 결제 상자 폭 720 → 4열(576 = 4×120 + 3×32, 그리드 5~8열)(사용자) */
+html:not(.m) #device#device .fin > :is(.fin-trip, .fin-pay, .fin-exit) { width: var(--span4); }
+/* v472: 긴급 빨간 상자를 주행 파란 상자와 같은 크기로(사용자) — 높이 91 → 97(글자 덩어리 67 → 73, 위아래 12 그대로), 아이콘 선 2.5 → 5.75(파란 상자 화살표와 같은 굵기).
+   폭은 글자 길이만큼(파랑 309, 빨강 593 — 안쪽 여백 12 56 12 28·곡률 20·아이콘 그림 높이는 같다) */
+html:not(.m) #device#device .halt-warning { min-height: 97px; }
+html:not(.m) #device#device .halt-warning .icon { stroke-width: 5.75 !important; }
+/* v473: 차량 환경 프리셋 글자 22 → 18(사용자) — 아래 칸 이름과 같은 크기, 두께는 그대로(선택 600·나머지 500) */
+html:not(.m) #device#device .env-board .presets button, html:not(.m) #device#device .env-board .presets button b, html:not(.m) #device#device .env-board .preset-manual b { font-size: 18px !important; line-height: 1.6 !important; }
+/* v474: 선택 안 된 프리셋 글자 G600 → G400(사용자) */
+html:not(.m) #device#device .env-board .presets button:not(.selected), html:not(.m) #device#device .env-board .presets button:not(.selected) b { color: var(--g400) !important; }
+
+/* ── v475: 주행 ↔ 긴급 전환 중 안내 상자 두 개가 겹쳐 보이던 것(사용자).
+   주행 → 긴급: 장면이 넓어지는 동안(html[data-journey-transition="halt"]) 지침 상자는 숨기고, 전환이 끝나면 0.3초에 걸쳐 나타난다.
+     파란 길 안내 상자는 사고 인식(--halt-on) 앞쪽 절반 안에 다 빠진다(전엔 0.8초 내내 함께 흐려졌다).
+   긴급 → 주행: 전환 시작(html[data-resume])과 함께 지침 상자를 바로 숨겨, 옛 화면 사진에 남지 않게 ── */
+html:not(.m) #device .halt-warning { transition: opacity .3s var(--ease); }
+html:is([data-journey-transition="halt"], [data-resume]) #device .halt-warning { opacity: 0 !important; transition: none; }
+html:not(.m) #device .stage-situation .nav-box { opacity: clamp(0, calc(1 - 2 * var(--halt-on)), 1); }
+
+/* v477: 도착 결제 = 영수증 구조(사용자 레퍼런스) — 4열(576) 한 덩어리를 화면 가운데, 안은 왼쪽 맞춤.
+   제목 40 / 안내 18 / 큰 금액 56(400) / 굵은 두 줄 22(출발, 도착) / 옅은 세 줄 18 G600 / 할 일 상자(W100, 글자 왼쪽 + 흰 네모 화살표 오른쪽) */
+html:not(.m) #device#device .fin-receipt { align-items: center; justify-content: center; text-align: left; }
+html:not(.m) #device#device .fin-receipt .fin-col { width: var(--span4); display: flex; flex-direction: column; align-items: stretch; }
+html:not(.m) #device#device .fin-receipt h2 { margin: 0; font-size: 40px; font-weight: 500; }
+html:not(.m) #device#device .fin-receipt .solo-note { margin-top: 8px !important; font-size: 18px; }
+html:not(.m) #device .fin-rc-amt { margin: 48px 0 0; font: 400 56px/1 var(--font); color: var(--g900); }
+html:not(.m) #device .fin-rc-amt small { margin-left: 4px; font: 500 22px/1.6 var(--font); color: var(--g600); }
+html:not(.m) #device .fin-rc-rows { margin: 48px 0 0; display: grid; gap: 12px; }
+html:not(.m) #device .fin-rc-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 400 18px/1.6 var(--font); color: var(--g600); }
+html:not(.m) #device .fin-rc-rows > div dd { margin: 0; text-align: right; }
+html:not(.m) #device .fin-rc-rows > .strong { font: 500 22px/1.6 var(--font); color: var(--g900); }
+html:not(.m) #device .fin-rc-rows > .strong + .strong { margin-top: 4px; }
+html:not(.m) #device .fin-rc-rows > .strong + div:not(.strong) { margin-top: 20px; }
+html:not(.m) #device .fin-acts { margin-top: 48px; display: grid; gap: 12px; }
+html:not(.m) #device .fin-acts:empty { display: none; }
+.fin-act { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; cursor: pointer; text-align: left; font-family: var(--font); color: var(--g900); background: var(--w100); }
+html:not(.m) #device .fin-act { height: 96px; padding: 0 16px 0 28px; border-radius: 20px; font: 500 22px/1.6 var(--font); }
+.fin-act:active:not(:disabled) { background: var(--g200); }
+.fin-act:disabled { cursor: default; }
+.fin-act-go { display: grid; place-items: center; flex: none; background: #fff; color: var(--g900); }
+html:not(.m) #device .fin-act-go { width: 64px; height: 64px; border-radius: 14px; }
+html:not(.m) #device .fin-act-go svg { width: 24px; height: 24px; }
+.fin-spin { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--g200); border-top-color: var(--g900); animation: fin-spin .8s linear infinite; }
+@keyframes fin-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .fin-spin { animation-duration: 2.4s; } }
+/* v478: 제목·안내는 다시 가운데, 금액 줄 = 왼쪽 이용 요금 · 오른쪽 금액(아래끝 맞춤), 출발·도착도 옅은 줄 모양 */
+html:not(.m) #device#device .fin-receipt :is(h2, .solo-note) { text-align: center; }
+html:not(.m) #device .fin-rc-amt { display: flex; justify-content: space-between; align-items: baseline; font: 500 22px/1.6 var(--font); color: var(--g600); }
+html:not(.m) #device .fin-rc-amt b { font: 400 56px/1 var(--font); color: var(--g900); }
+/* v479: 금액 줄 세로 가운데, 할 일은 원래 버튼(.btn) — 하나면 꽉 찬 폭, 둘이면 같은 폭 두 칸 */
+html:not(.m) #device .fin-rc-amt { align-items: center; }
+html:not(.m) #device .fin-acts.two { grid-template-columns: 1fr 1fr; }
+html:not(.m) #device .fin-acts .btn { width: 100%; }
+/* v480: 출발지·도착지 이름만 파란 글씨(B600) */
+#device .fin-rc-rows > .place dd { color: var(--b600); }
+/* v481: 출발지·도착지 이름 두께 한 단계 400 → 500 */
+#device .fin-rc-rows > .place dd { font-weight: 500; }
+/* v482: 금액도 파랑(B600) + 두께 400 → 500 (단위 "원"은 G600 그대로) */
+html:not(.m) #device .fin-rc-amt b { color: var(--b600); font-weight: 500; }
+/* v483: 이용 요금~결제 상태를 W100 상자 하나로(차만, 휴대폰은 그대로) — 곡률 L 28, 안쪽 32, 상자 안 금액 → 줄 32 */
+html:not(.m) #device .fin-rc-box { margin-top: 48px; padding: 32px; border-radius: 28px; background: var(--w100); }
+html:not(.m) #device .fin-rc-box .fin-rc-amt { margin-top: 0; }
+html:not(.m) #device .fin-rc-box .fin-rc-rows { margin-top: 32px; }
+/* v484: 결제 중(꺼진 결제 버튼) 바탕 G100 → W200(사용자), 글자·돌림은 G400 그대로 */
+#device .btn.primary.pay-busy:disabled { background: var(--w200) !important; }
+
+/* v485: 차량 환경 — 지도·타임라인을 치우고 그 자리(오른쪽 4열)에 조절 판을 세로 한 줄로(사용자).
+   오른쪽 열 = AI 카드 / 파란 요금·도착 카드(모서리 다시 둥글게) / 흰 조절 판(프리셋 탭 + 온도·좌석·조명·가리개 네 줄). 왼쪽 8열은 실내 사진만.
+   한 줄 = 왼쪽 라벨·숫자, 오른쪽 −/+ 두 칸(88×줄 높이, 1px W200 선) */
+html:not(.m) #device#device#device .stage-environment .env-stack > .journey-figures.jt-fare { margin-bottom: 0 !important; border-radius: var(--radius-l) !important; }
+html:not(.m) #device#device#device .stage-environment .env-stack > .env-board.cabin-island { position: static !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; flex: 1 1 auto !important; min-height: 0; display: flex !important; flex-direction: column !important; gap: 0 !important; justify-content: flex-start !important; border-radius: var(--radius-l) !important; overflow: hidden; background: var(--white) !important; }
+html:not(.m) #device#device#device .stage-environment .env-board .preset-row { border-radius: 0 !important; flex: none; }
+html:not(.m) #device#device#device .stage-environment .env-board .environment-grid { grid-template-columns: 1fr !important; grid-template-rows: repeat(4, 1fr) !important; height: auto !important; flex: 1 1 auto !important; min-height: 0; border-radius: 0 !important; box-sizing: border-box; }
+html:not(.m) #device#device#device .stage-environment .env-card { display: grid !important; grid-template-columns: 1fr 176px; grid-template-rows: 1fr auto auto 1fr; padding: 0 !important; gap: 0 !important; }
+html:not(.m) #device#device#device .stage-environment .env-card + .env-card { border-left: 0 !important; border-top: 1px solid var(--w200); }
+html:not(.m) #device#device#device .stage-environment .env-card-label { grid-column: 1; grid-row: 2; }
+html:not(.m) #device#device#device .stage-environment :is(.env-card-num, .env-card-word) { grid-column: 1; grid-row: 3; padding: 8px 28px 0 !important; }
+html:not(.m) #device#device#device .stage-environment .env-card-split { grid-column: 2; grid-row: 1 / -1; width: auto !important; height: auto !important; margin: 0 !important; border-top: 0 !important; border-left: 1px solid var(--w200); }
+html:not(.m) #device#device#device .stage-environment .env-board .environment-grid { border-top: 1px solid var(--w200) !important; }   /* 프리셋 탭과 첫 줄 사이 선 */
+
+/* v487: 차량 환경 조절 판 = 휴대폰 UI 그대로(사용자) — 흰 판(안쪽 24, 사이 16): 프리셋 세그먼트(W200 트랙 + 흰 알약) /
+   어두운 온도 카드(#2E3236, − 120 숫자 +, 남는 높이) / 상자 전체 슬라이더 좌석·조명(W200 바탕, 끈 만큼 어두운 면이 차오르고 그 위 글자는 흰색) / 햇빛 가리개 스위치 줄. 줄 높이 96 */
+html:not(.m) #device#device#device .stage-environment .env-stack > .env-board.cabin-island.envm { padding: 24px !important; gap: 16px !important; }
+html:not(.m) #device .envm-seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 20px; background: var(--w200); }
+html:not(.m) #device .envm-seg button { position: relative; z-index: 1; height: 64px; border-radius: 16px; font: 500 22px/1.6 var(--font); color: var(--g600); transition: color .3s var(--ease); }
+html:not(.m) #device .envm-seg button[aria-pressed="true"] { color: var(--g900); }
+html:not(.m) #device .envm-pill { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) / 3); border-radius: 16px; background: var(--white); box-shadow: 0 1px 4px rgba(var(--rgb-g900), .14); translate: calc(var(--i) * 100%) 0; transition: translate .35s var(--ease), opacity .2s; }
+html:not(.m) #device .envm-seg[data-manual="true"] .envm-pill { opacity: 0; }
+html:not(.m) #device .envm-temp { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 80px 1fr 80px; align-content: center; align-items: center; justify-items: center; row-gap: 16px; padding: 32px 28px; border-radius: 28px; background: #2E3236; color: var(--white); }
+html:not(.m) #device .envm-temp-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font: 500 22px/1.6 var(--font); color: rgba(var(--rgb-white), .8); }
+html:not(.m) #device .envm-temp-label .icon { width: 24px; height: 24px; }
+html:not(.m) #device .envm-step { width: 80px; height: 80px; display: grid; place-items: center; border-radius: 50%; background: rgba(var(--rgb-white), .1); color: var(--white); transition: background .15s var(--ease), transform .15s var(--ease); }
+html:not(.m) #device .envm-step .icon { width: 32px; height: 32px; }
+html:not(.m) #device .envm-step:active:not(:disabled) { background: rgba(var(--rgb-white), .2); transform: scale(.94); }
+html:not(.m) #device .envm-step:disabled { color: rgba(var(--rgb-white), .25); }
+html:not(.m) #device .envm-temp > b { position: relative; font: 500 120px/1 var(--font); color: var(--white); }
+html:not(.m) #device .envm-temp > b small { position: absolute; left: 100%; top: 8px; margin-left: 4px; font: 400 40px/1 var(--font); color: rgba(var(--rgb-white), .7); }
+html:not(.m) #device .envm-group { flex: none; display: grid; gap: 12px; }
+html:not(.m) #device .envm-hs { position: relative; display: block; width: 100%; height: 96px; padding: 0; border-radius: 20px; background: var(--w200); overflow: hidden; touch-action: none; cursor: ew-resize; text-align: left; }
+html:not(.m) #device .envm-on { position: absolute; inset: 0; background: #2E3236; clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0); }
+html:not(.m) #device .envm-hs:not(.dragging) .envm-on { transition: clip-path .4s var(--ease); }
+html:not(.m) #device .envm-line { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 0 28px; color: var(--g900); font: 500 22px/1.6 var(--font); }
+html:not(.m) #device .envm-on .envm-line { color: var(--white); }
+html:not(.m) #device .envm-line .icon { width: 24px; height: 24px; flex: none; }
+html:not(.m) #device .envm-line b { font: inherit; }
+html:not(.m) #device .envm-line em { margin-left: auto; font: 500 28px/1.35 var(--font); font-style: normal; }
+html:not(.m) #device .envm-shade { cursor: pointer; touch-action: auto; }
+html:not(.m) #device .envm-shade .switch { margin-left: auto; }
+html:not(.m) #device .envm-shade:active { scale: .98; }
+html:not(.m) #device .envm-shade .switch { width: 72px; height: 40px; }
+html:not(.m) #device .envm-shade .switch i { width: 34px; height: 34px; }
+html:not(.m) #device .envm-shade .switch.on i { transform: translateX(32px); }
