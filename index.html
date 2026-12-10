@@ -18,7 +18,7 @@
 :root{color-scheme:light;--white:#fff;--white-200:#f0f0f0;--black:#151515;--gray-200:#c7c7c7;--gray-300:#b3b3b3;--gray-500:#767676;--gray-900:#202020;--thumb:#d9d9d9;--nohemi:Nohemi,'Pretendard',system-ui,sans-serif;--pret:'Pretendard',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--white-200);color:var(--black);font:16px/1.6 var(--pret);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--white);color:var(--black);font:16px/1.6 var(--pret);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .trim{text-box:trim-both cap alphabetic}
 .no{font-family:var(--nohemi);font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
 .pr{font-family:var(--pret);font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
@@ -31,7 +31,7 @@ p{margin:0}
 
 <style>
 html.loading{overflow:hidden}
-#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--white-200);transition:opacity .6s cubic-bezier(.76,0,.24,1)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--white);transition:opacity .6s cubic-bezier(.76,0,.24,1)}
 #loader.out{opacity:0;pointer-events:none}
 #ldn{display:flex;font:400 16px/1 var(--nohemi);letter-spacing:-.24px;color:var(--black)}
 #ldn span{width:.64em;text-align:center}
@@ -107,36 +107,36 @@ window.LOAD = (() => {
 .side{justify-content:flex-end}
 .cat a,.resume{color:#fff;text-decoration:none}
 .cat a{font-weight:400;display:flex;justify-content:center}
-.roll,.resume{display:block;position:relative;top:1.5px;height:22px;overflow:hidden;line-height:22px}
+.roll,.resume{display:block;position:relative;top:1px;height:22px;overflow:hidden;line-height:22px}
 .roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
 .roll>span+span{font-weight:500}
 .cat a.on .roll>span{transform:translateY(-100%)}
 .clock{font-variant-numeric:tabular-nums}
 .clock .roll{text-align:right}
-.clock .roll>span+span{font-weight:400}
-.clock.alt .roll>span{transform:translateY(-100%)}
+.clock .roll>span{font-weight:400;transform:translateY(calc(-100% * var(--i, 0)))}
+.clock .roll.snap>span{transition:none}
+.resume .arr{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;overflow:visible}
 .cat a:hover,.resume:hover,.top:hover{opacity:.55}
-.hero{display:flex;flex-direction:column;align-items:center;gap:32px;padding:218px 32px 150px;text-align:center}
+.hero{display:flex;flex-direction:column;align-items:center;gap:32px;padding:196px 32px 128px;text-align:center}
 .hero .en{width:min(474px,100%);font-size:18px;line-height:1.55;letter-spacing:-.27px;color:#000}
 .hero .ko{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300);word-break:keep-all}
 .top{position:fixed;z-index:20;right:32px;bottom:32px;border:0;background:none;padding:0;cursor:pointer;color:#fff;mix-blend-mode:difference;font-size:16px;line-height:1.55;letter-spacing:-.24px}
 @media(max-width:1000px){.cat,.side{gap:24px}}
-@media(max-width:700px){.cat,.clock{display:none}.nav{grid-template-columns:auto 1fr;padding:20px 16px}.side{font-size:16px}.hero{padding:168px 16px 120px}.top{right:16px;bottom:20px}}
+@media(max-width:700px){.cat,.clock{display:none}.nav{grid-template-columns:auto 1fr;padding:20px 16px}.side{font-size:16px}.hero{padding:124px 16px 64px}.top{right:16px;bottom:20px}}
 </style>
 <header class="nav">
   <nav class="cat no" id="cat">
     <a href="#works" data-sec="works" class="on" aria-current="true"><span class="roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
     <a href="#about" data-sec="about"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
-    <a href="#contact" data-sec="contact"><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
     <a href="#labs" data-sec="labs"><span class="roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
   </nav>
   <a href="#" class="home" aria-label="BEEN.TC home"><svg class="logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
   <div class="side no">
-    <p class="clock" id="clock" aria-label="Local time in Seoul and Tokyo"><span class="roll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span><span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span></span></p>
-    <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="resume no">Resume ↗</a>
+    <p class="clock" id="clock" aria-label="Local time in Seoul and Tokyo"><span class="roll" id="clockRoll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span><span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span><span aria-hidden="true">KOR <span data-tz="Asia/Seoul">4:06 AM</span></span></span></p>
+    <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="resume no">Resume<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
   </div>
 </header>
-<section class="hero" id="about">
+<section class="hero" id="intro">
   <p class="en no trim">I'm Hansup Lee, a UX designer who starts from a clear problem definition and designs simple experiences that keep only what users truly need.</p>
   <p class="ko pr trim">정확한 문제 정의에서 출발해, 꼭 필요한 것만 남긴<br>명료한 경험을 설계하는 UX 디자이너 이한숲입니다.</p>
 </section>
@@ -144,7 +144,7 @@ window.LOAD = (() => {
 
 <style>
 .works{display:flex;flex-direction:column;gap:32px;padding:32px}
-.whead{display:flex;align-items:center;justify-content:space-between;gap:32px;width:calc(50% - 16px);font-size:clamp(36px,3.33vw,64px);line-height:1.55;letter-spacing:-.015em;white-space:nowrap}
+.whead{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;width:calc(50% - 16px);font-size:clamp(32px,2.08vw,40px);line-height:1.55;letter-spacing:-.015em;white-space:nowrap}
 .whead .a{font-weight:400;color:var(--gray-300)}
 .whead .b{font-weight:500;color:var(--black)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:128px 32px}
@@ -153,7 +153,7 @@ window.LOAD = (() => {
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 a.proj{color:inherit;text-decoration:none}
 a.proj:hover .thumb img{transform:scale(1.03)}
-.info{display:flex;align-items:flex-start}
+.info{display:flex;align-items:flex-start;gap:32px}
 .meta{flex:1 0 0;display:flex;flex-direction:column;gap:16px}
 .meta .t{font-family:var(--nohemi);font-weight:500;font-size:18px;line-height:1.55;letter-spacing:-.27px;color:#000;font-feature-settings:"lnum" 1,"pnum" 1}
 .meta .c{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300)}
@@ -162,14 +162,105 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 @media(max-width:560px){.info{flex-direction:column;gap:20px}}
 </style>
 <section class="works" id="works">
-  <div class="whead no"><p class="a trim">Selected Works</p><p class="b trim">05</p></div>
+  <div class="whead no"><p class="a trim">Selected Works</p><p class="b trim" id="wcount">05</p></div>
   <div class="list" id="list"></div>
 </section>
 
 <style>
+/* About: 128px above, between and below; heading row on the works grid, 이력 list right-aligned at 440px */
+.about{display:flex;flex-direction:column;align-items:flex-end;gap:128px;padding:128px 32px}
+.ahead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;width:100%;align-items:start}
+.atitle{font-size:clamp(32px,2.08vw,40px);line-height:1.55;letter-spacing:-.015em;color:var(--gray-300)}
+.aright{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.aname{display:flex;flex-direction:column;gap:32px;font-size:clamp(32px,2.08vw,40px);color:var(--black);white-space:nowrap}
+.aname .en{line-height:1.55;letter-spacing:-.015em}
+.aname .ko{font-family:var(--pret);font-weight:500;line-height:1.6;letter-spacing:-.03em}
+.abio{flex:1 1 320px;max-width:440px;font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-500);word-break:keep-all}
+.cv{width:440px;max-width:100%;display:flex;flex-direction:column;gap:32px}
+.cvh{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;border:0;background:none;cursor:pointer;color:var(--black);font-size:22px;line-height:1.55;letter-spacing:-.33px;text-align:left;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
+.cvh:hover{opacity:.55}
+.cvh:focus-visible{outline:1px solid var(--black);outline-offset:8px}
+.cvb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.76,0,.24,1),margin-bottom .5s cubic-bezier(.76,0,.24,1)}
+.cvi.open .cvb{grid-template-rows:1fr;margin-bottom:-8px}
+.cvin{min-height:0;overflow:hidden}
+.cvl{display:flex;flex-direction:column;gap:32px;padding:32px 0 8px}
+.cve{display:flex;flex-direction:column;gap:20px;font-size:16px;line-height:1.6;letter-spacing:-.48px;word-break:keep-all;text-wrap:pretty}
+.cve .d{color:var(--gray-300)}
+.cve .t{font-weight:500;color:var(--black)}
+.cve .x{color:var(--gray-500)}
+/* below 1200px the bio no longer fits beside the name (320px minimum): it drops under the name, and bio and 이력 both fill the right column */
+@media(max-width:1199px){.aright{flex-direction:column}.abio{flex:none;width:100%;max-width:none}.cv{width:calc(50% - 16px)}}
+@media(max-width:900px){.about{gap:64px;padding:96px 16px}.ahead{grid-template-columns:minmax(0,1fr);gap:32px}.cv{width:100%}}
+</style>
+<section class="about" id="about">
+  <div class="ahead">
+    <p class="atitle no trim">About</p>
+    <div class="aright">
+      <div class="aname"><p class="en no trim">LEE, HANSUP</p><p class="ko trim">이한숲</p></div>
+      <p class="abio pr trim">저에게 디자인은 정확한 문제 정의에서 시작해 덜어냄으로써 해답을 찾아가는 과정입니다. 시각적인 완성도만큼이나 사용자의 불편을 해결하고 사용성을 높이는 일이 중요하다고 믿습니다. 그래서 무언가를 덧붙이기 전에 사용자를 방해하는 요소부터 걷어내려 노력합니다. 꼭 필요한 것만 남겨 사용성을 먼저 확보한 뒤 새로운 기능을 더하는 설계를 지향합니다.</p>
+    </div>
+  </div>
+  <div class="cv" id="cv">
+    <div class="cvi">
+      <button type="button" class="cvh no" id="cvh-edu" aria-expanded="false" aria-controls="cvb-edu"><span class="trim">Education</span><span class="sign trim" aria-hidden="true">+</span></button>
+      <div class="cvb" id="cvb-edu" role="region" aria-labelledby="cvh-edu"><div class="cvin"><div class="cvl">
+          <div class="cve pr"><p class="d trim">2027. 02</p><p class="t trim">계원예술대학교 졸업 예정</p><p class="x trim">디지털미디어디자인과 전문학사</p></div>
+          <div class="cve pr"><p class="d trim">2020. 02</p><p class="t trim">군포e비즈니스고등학교 졸업</p><p class="x trim">그래픽디자인과</p></div>
+      </div></div></div>
+    </div>
+    <div class="cvi">
+      <button type="button" class="cvh no" id="cvh-exp" aria-expanded="false" aria-controls="cvb-exp"><span class="trim">Experience</span><span class="sign trim" aria-hidden="true">+</span></button>
+      <div class="cvb" id="cvb-exp" role="region" aria-labelledby="cvh-exp"><div class="cvin"><div class="cvl">
+          <div class="cve pr"><p class="d trim">2026. 11</p><p class="t trim">계원조형예술제 학과 최우수상 &amp; 공로상</p><p class="x trim">디지털미디어디자인과 졸업전시 브랜딩</p></div>
+          <div class="cve pr"><p class="d trim">2026. 07</p><p class="t trim">커뮤니케이션 디자인 국제 어워드 입선</p><p class="x trim">AI 기반 목표성취 지속 보조 서비스</p></div>
+          <div class="cve pr"><p class="d trim">2026. 01</p><p class="t trim">계원예술대학교 성적 우수 장학생 선발</p><p class="x trim">평균학점 4.37 / 4.5</p></div>
+          <div class="cve pr"><p class="d trim">2025. 12</p><p class="t trim">학과 콘텐츠디자인 전공교과 우수작 PT</p><p class="x trim">알제리 역사 및 건축물 소개 사이트</p></div>
+          <div class="cve pr"><p class="d trim">2025. 06</p><p class="t trim">학과 전과목 전공교과 우수작 PT</p><p class="x trim">KREAM 서비스 홍보 모션그래픽</p><p class="x trim">LED 미디어 월 콘텐츠 기획 및 제작</p><p class="x trim">에니어그램 유형 소개 사이트</p><p class="x trim">Unity 3D 과제 포트폴리오 콘텐츠</p></div>
+      </div></div></div>
+    </div>
+    <div class="cvi open">
+      <button type="button" class="cvh no" id="cvh-act" aria-expanded="true" aria-controls="cvb-act"><span class="trim">Campus Activities</span><span class="sign trim" aria-hidden="true">-</span></button>
+      <div class="cvb" id="cvb-act" role="region" aria-labelledby="cvh-act"><div class="cvin"><div class="cvl">
+          <div class="cve pr"><p class="d trim">2026. 09 - 12</p><p class="t trim">졸업준비위원회 홍보/브랜딩 팀장</p><p class="x trim">온/오프라인 전시 경험 설계,</p><p class="x trim">졸업전시 사이트 기획 및 디자인 등</p></div>
+          <div class="cve pr"><p class="d trim">2026. 03 - 06</p><p class="t trim">학과 툴 멘토링 멘토</p><p class="x trim">신입생 대상 PPT 및 Figma 기초 가이드 제작</p><p class="x trim">타이포그래피 특성, 시지각 이론 등 교육</p></div>
+          <div class="cve pr"><p class="d trim">2025 - 2026</p><p class="t trim">1, 2학년 반대표</p><p class="x trim">학생-교수 간 의견 조율 및 커뮤니케이션,</p><p class="x trim">학과 주요 공지사항 관리 및 전반적인 행사 진행 보조</p></div>
+      </div></div></div>
+    </div>
+    <div class="cvi">
+      <button type="button" class="cvh no" id="cvh-tool" aria-expanded="false" aria-controls="cvb-tool"><span class="trim">Tools &amp; Skills</span><span class="sign trim" aria-hidden="true">+</span></button>
+      <div class="cvb" id="cvb-tool" role="region" aria-labelledby="cvh-tool"><div class="cvin"><div class="cvl">
+          <div class="cve pr"><p class="d trim">AI Creation</p><p class="t trim">Midjourney, Higgsfield, Nano Banana</p><p class="x trim">무드보드 및 그래픽 에셋 생성, 이미지 합성/보정</p></div>
+          <div class="cve pr"><p class="d trim">AI Assistant</p><p class="t trim">ChatGPT, Claude, Gemini, Antigravity</p><p class="x trim">콘셉트 시안 도출, 프로토타입 구현</p></div>
+          <div class="cve pr"><p class="d trim">Design</p><p class="t trim">Figma, Photoshop, Illustrator</p><p class="x trim">디자인 시스템 구축, 프로토타이핑, UI 그래픽 리소스 제작 등</p></div>
+          <div class="cve pr"><p class="d trim">ETC.</p><p class="t trim">Visual Studio Code, Blender 3D</p><p class="x trim">HTML/CSS 이해 및 3D 모델링을 통한 그래픽 에셋 제작 등</p></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+<script>
+// 이력 드롭다운: 하나를 열면 열려 있던 것은 접힌다. 열린 것을 다시 누르면 접힌다.
+{
+  // 이력 목록은 언제나 위의 본문과 같은 폭(좌우 끝이 맞는다). CSS 폭은 스크립트가 돌기 전의 기본값
+  const bio = document.querySelector('.abio'), cv = document.getElementById('cv');
+  new ResizeObserver(() => { cv.style.width = bio.getBoundingClientRect().width + 'px'; }).observe(bio);
+  const items = [...document.querySelectorAll('#cv .cvi')];
+  const set = (it, on) => {
+    it.classList.toggle('open', on);
+    const h = it.querySelector('.cvh');
+    h.setAttribute('aria-expanded', on);
+    h.querySelector('.sign').textContent = on ? '-' : '+';
+  };
+  for (const it of items) it.querySelector('.cvh').addEventListener('click', () => {
+    const on = !it.classList.contains('open');
+    for (const o of items) set(o, o === it && on);
+  });
+}
+</script>
+
+<style>
 .contact{display:flex;flex-direction:column;padding:32px}
 .bc{display:flex;flex-direction:column;align-items:center}
-.carea{position:relative;width:100%;height:clamp(260px,20.21vw,388px);margin:100px 0;display:grid;place-items:center}
+.carea{position:relative;width:100%;height:clamp(260px,20.21vw,388px);margin:128px 0;display:grid;place-items:center}
 .carea{overflow:visible}
 /* the canvas reaches 80px past the area top and bottom: headroom so a spinning or dragged card never clips */
 #stage{position:absolute;inset:-80px 0;touch-action:pan-y}
@@ -209,19 +300,26 @@ a.proj:hover .thumb img{transform:scale(1.03)}
     ['SERO (2026)', 'UX/UI', '자율주행 택시가 기술 검증을 넘어, 사람들이 직접 이용하는 이동 서비스로 가까워지고 있습니다. SERO는 운전자가 없는 자율주행 택시를 승객이 직접 제어할 수 있도록 서비스를 제공합니다.', 'sero/', 'sero/img/d-cover.jpg', '50% 50%', '원형 무대 위의 SERO 차량'],
     ['Naver Cafe Redesign (2026)', 'UX/UI', '최근 네이버는 기존 서비스 구조를 개편하고 있지만, 네이버 카페는 이러한 변화 속에서도 2030 연령층이 계속 이탈하고 있습니다. 현재 네이버 카페가 가진 문제점을 분석하고 개선합니다.'],
     ['Shiro Awareness Campaign (2026)', 'BX, Web', 'Shiro는 홋카이도에서 시작된 일본의 코스메틱 브랜드입니다. 새롭게 제안하는 Every Used. 캠페인을 통해 소비자에게 Shiro의 진정한 브랜드 가치를 전달하고, 이미지를 확립합니다.', 'shiro/', 'shiro/img/thumb.jpg', '30% 50%', 'Every ( ) Used. 포스터가 걸린 골목의 콘크리트 벽'],
-    ['LET’S SYNC! (2026)', 'Graduation Exhibition Experience', 'LET’S SYNC!는 계원예술대학교 디지털미디어디자인과의 33번째 졸업전시 브랜딩 프로젝트입니다. 학생들의 모습을 졸업전시에 녹여내 모두가 공감할 수 있는 이야기를 풀어냅니다.'],
     ['Bricolage Grotesque, 2026', 'Typography, Website Design', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a lectus dolor. Donec efficitur, lectus eu consequat.'],
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('toTop').addEventListener('click', () => scrollTo({ top: 0 }));
-  // 서울과 도쿄 시각, 3초마다 KOR와 JPN이 번갈아 굴러간다
+  // 서울과 도쿄 시각. 3초마다 위로만 굴러간다: KOR → JPN → KOR(복사본), 복사본에 닿으면 보이지 않게 처음으로 되돌린다
   const clock = document.getElementById('clock');
   const zones = [...clock.querySelectorAll('[data-tz]')].map(el => [el, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true })]);
   const tick = () => { const now = new Date(); for (const [el, f] of zones) el.textContent = f.format(now); setTimeout(tick, 60000 - Date.now() % 60000); };
   tick();
-  setInterval(() => clock.classList.toggle('alt'), 3000);
+  const roll = document.getElementById('clockRoll');
+  let step = 0;
+  setInterval(() => {
+    roll.style.setProperty('--i', ++step);
+    if (step === 2) setTimeout(() => {
+      roll.classList.add('snap'); roll.style.setProperty('--i', step = 0);
+      roll.offsetHeight; roll.classList.remove('snap');
+    }, 700);
+  }, 3000);
   const links = [...document.querySelectorAll('#cat a')];
-  const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(s => s && !s.hidden && s.id !== 'about')
+  const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(s => s && !s.hidden)
     .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   let current = 'works', queued = false;
   function setActive() {
@@ -241,6 +339,7 @@ a.proj:hover .thumb img{transform:scale(1.03)}
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(setActive); } }, { passive: true });
   addEventListener('resize', setActive);
   // 링크가 있는 작업(SERO, Shiro)은 카드 전체가 그 쇼케이스 페이지로 이어진다(같은 저장소의 sero/, shiro/)
+  document.getElementById('wcount').textContent = String(projects.length).padStart(2, '0');
   document.getElementById('list').innerHTML = projects.map(([t, c, d, href, img, pos, alt]) => `
     <${href ? `a href="${href}"` : 'article'} class="proj">
       <div class="thumb">${img ? `<img src="${img}" alt="${esc(alt)}" loading="lazy" style="object-position:${pos}">` : ''}</div>
