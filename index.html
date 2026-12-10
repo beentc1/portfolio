@@ -18,7 +18,7 @@
 :root{color-scheme:light;--white:#fff;--white-200:#f0f0f0;--black:#151515;--gray-200:#c7c7c7;--gray-300:#b3b3b3;--gray-500:#767676;--gray-900:#202020;--thumb:#d9d9d9;--nohemi:Nohemi,'Pretendard',system-ui,sans-serif;--pret:'Pretendard',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--white);color:var(--black);font:16px/1.6 var(--pret);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--white-200);color:var(--black);font:16px/1.6 var(--pret);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .trim{text-box:trim-both cap alphabetic}
 .no{font-family:var(--nohemi);font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
 .pr{font-family:var(--pret);font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
@@ -31,7 +31,7 @@ p{margin:0}
 
 <style>
 html.loading{overflow:hidden}
-#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--white);transition:opacity .6s cubic-bezier(.76,0,.24,1)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--white-200);transition:opacity .6s cubic-bezier(.76,0,.24,1)}
 #loader.out{opacity:0;pointer-events:none}
 #ldn{display:flex;font:400 16px/1 var(--nohemi);letter-spacing:-.24px;color:var(--black)}
 #ldn span{width:.64em;text-align:center}
@@ -100,43 +100,53 @@ window.LOAD = (() => {
 </script>
 
 <style>
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;mix-blend-mode:difference;display:flex;align-items:center;justify-content:space-between;padding:24px 32px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;mix-blend-mode:difference;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;padding:24px 32px}
+.home{display:block}
 .logo{display:block;width:100px;height:20px;color:#fff}
-.cat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:64px;font-size:14px;line-height:1.55;letter-spacing:-.49px;text-align:center}
+.cat,.side{display:flex;align-items:center;gap:32px;font-size:18px;line-height:1.55;letter-spacing:-.63px;white-space:nowrap}
+.side{justify-content:flex-end}
 .cat a,.resume{color:#fff;text-decoration:none}
 .cat a{font-weight:400;display:flex;justify-content:center}
-.roll{display:block;position:relative;top:.5px;height:17px;overflow:hidden;line-height:17px}
+.roll{display:block;position:relative;top:.5px;height:22px;overflow:hidden;line-height:22px}
 .roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
 .roll>span+span{font-weight:500}
 .cat a.on .roll>span{transform:translateY(-100%)}
-.resume{width:155px;text-align:right;font-size:14px;line-height:1.55;letter-spacing:-.49px}
+.clock{font-variant-numeric:tabular-nums}
 .cat a:hover,.resume:hover,.top:hover{opacity:.55}
-.hero{position:relative;height:100vh;min-height:560px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:32px;padding:218px 32px 150px;text-align:center}
+.hero .en{width:min(474px,100%);font-size:18px;line-height:1.55;letter-spacing:-.27px;color:#000}
+.hero .ko{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300);word-break:keep-all}
 .top{position:fixed;z-index:20;right:32px;bottom:32px;border:0;background:none;padding:0;cursor:pointer;color:#fff;mix-blend-mode:difference;font-size:16px;line-height:1.55;letter-spacing:-.24px}
-@media(max-width:1000px){.cat{gap:40px}}
-@media(max-width:700px){.cat{display:none}.nav{padding:20px 16px}.top{right:16px;bottom:20px}.resume{width:auto}}
+@media(max-width:1000px){.cat,.side{gap:24px}}
+@media(max-width:700px){.cat,.clock{display:none}.nav{grid-template-columns:auto 1fr;padding:20px 16px}.side{font-size:16px}.hero{padding:168px 16px 120px}.top{right:16px;bottom:20px}}
 </style>
 <header class="nav">
-  <a href="#" aria-label="BEEN.TC home"><svg class="logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
   <nav class="cat no" id="cat">
-    <a href="#about" data-sec="about" class="on" aria-current="true"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
     <a href="#works" data-sec="works"><span class="roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+    <a href="#about" data-sec="about" class="on" aria-current="true"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
     <a href="#contact" data-sec="contact"><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
     <a href="#labs" data-sec="labs"><span class="roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
   </nav>
-  <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="resume no trim">Resume ↗</a>
+  <a href="#" class="home" aria-label="BEEN.TC home"><svg class="logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
+  <div class="side no">
+    <p class="clock trim" id="clock" aria-label="Seoul local time">KOR <span id="clockT">4:06 AM</span></p>
+    <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="resume no trim">Resume</a>
+  </div>
 </header>
-<section class="hero" id="about"></section>
+<section class="hero" id="about">
+  <p class="en no trim">I'm Hansup Lee, a UX designer who starts from a clear problem definition and designs simple experiences that keep only what users truly need.</p>
+  <p class="ko pr trim">정확한 문제 정의에서 출발해, 꼭 필요한 것만 남긴<br>명료한 경험을 설계하는 UX 디자이너 이한숲입니다.</p>
+</section>
 <button class="top no trim" id="toTop">Scroll Top</button>
 
 <style>
-.works{display:flex;flex-direction:column;gap:32px;padding:32px;margin-top:200px}
+.works{display:flex;flex-direction:column;gap:32px;padding:32px}
 .whead{display:flex;align-items:center;justify-content:space-between;gap:32px;width:calc(50% - 16px);font-size:clamp(36px,3.33vw,64px);line-height:1.55;letter-spacing:-.015em;white-space:nowrap}
 .whead .a{font-weight:400;color:var(--gray-300)}
 .whead .b{font-weight:500;color:var(--black)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:128px 32px}
 .proj{display:flex;flex-direction:column;gap:16px}
-.thumb{aspect-ratio:1;background:var(--thumb);overflow:hidden}
+.thumb{aspect-ratio:3/2;background:var(--thumb);overflow:hidden}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 a.proj{color:inherit;text-decoration:none}
 a.proj:hover .thumb img{transform:scale(1.03)}
@@ -145,7 +155,7 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 .meta .t{font-family:var(--nohemi);font-weight:500;font-size:18px;line-height:1.55;letter-spacing:-.27px;color:#000;font-feature-settings:"lnum" 1,"pnum" 1}
 .meta .c{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300)}
 .script{flex:1 0 0;font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-500);word-break:keep-all}
-@media(max-width:900px){.list{grid-template-columns:minmax(0,1fr);gap:72px}.works{padding:32px 16px;margin-top:120px}.whead{width:100%}}
+@media(max-width:900px){.list{grid-template-columns:minmax(0,1fr);gap:72px}.works{padding:32px 16px}.whead{width:100%}}
 @media(max-width:560px){.info{flex-direction:column;gap:20px}}
 </style>
 <section class="works" id="works">
@@ -154,10 +164,9 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 </section>
 
 <style>
-.contact{display:flex;flex-direction:column;gap:32px;padding:32px;margin-top:200px}
-.chead{font-weight:400;color:var(--gray-300);font-size:clamp(36px,3.33vw,64px);line-height:1.55;letter-spacing:-.015em;white-space:nowrap}
-.bc{display:flex;flex-direction:column;align-items:center;gap:96px}
-.carea{position:relative;width:100%;height:clamp(420px,35.83vw,688px);display:grid;place-items:center}
+.contact{display:flex;flex-direction:column;padding:32px}
+.bc{display:flex;flex-direction:column;align-items:center}
+.carea{position:relative;width:100%;height:clamp(260px,20.21vw,388px);margin:100px 0;display:grid;place-items:center}
 .carea{overflow:visible}
 /* the canvas reaches 80px past the area top and bottom: headroom so a spinning or dragged card never clips */
 #stage{position:absolute;inset:-80px 0;touch-action:pan-y}
@@ -166,13 +175,12 @@ a.proj:hover .thumb img{transform:scale(1.03)}
 .tip{position:fixed;left:0;top:0;z-index:30;pointer-events:none;padding:7px 11px;border-radius:999px;background:var(--black);color:#fff;font:500 13px/1 var(--pret);letter-spacing:-.2px;white-space:nowrap;opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) scale(.92);transform-origin:0 0;transition:opacity .15s,transform .15s}
 .tip.on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0) scale(1)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.foot{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
-.flogo{display:block;width:100px;height:20px;color:var(--black)}
+.foot{align-self:stretch;display:flex;align-items:flex-end;gap:4px}
+.flogo{display:block;width:60px;height:12px;color:var(--black)}
 .copy{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300);white-space:nowrap}
-@media(max-width:900px){.contact{padding:32px 16px;margin-top:120px}.bc{gap:80px}.foot{padding:0}#stage{inset:-64px 0}}
+@media(max-width:900px){.contact{padding:32px 16px}.carea{margin:64px 0}.foot{padding:0}#stage{inset:-64px 0}}
 </style>
 <section class="contact" id="contact">
-  <p class="chead no trim">Contact</p>
   <div class="bc">
   <div class="carea">
     <div id="stage" role="img" aria-label="3D business card of LEE, HANSUP, UX Designer. Click to flip, drag to rotate, double-click to reset. On the back, each contact line can be clicked."></div>
@@ -184,8 +192,8 @@ a.proj:hover .thumb img{transform:scale(1.03)}
     </ul>
   </div>
   <div class="foot">
-    <svg class="flogo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg>
-    <p class="copy pr trim">© 2026. BEENTC. All rights reserved.</p>
+    <svg class="flogo" width="60" height="12" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg>
+    <p class="copy pr trim">© 2026. All rights reserved.</p>
   </div>
   </div>
 </section>
@@ -200,12 +208,16 @@ a.proj:hover .thumb img{transform:scale(1.03)}
     ['Shiro Awareness Campaign (2026)', 'BX, Web', 'Shiro는 홋카이도에서 시작된 일본의 코스메틱 브랜드입니다. 새롭게 제안하는 Every Used. 캠페인을 통해 소비자에게 Shiro의 진정한 브랜드 가치를 전달하고, 이미지를 확립합니다.', 'shiro/', 'shiro/img/thumb.jpg', '30% 50%', 'Every ( ) Used. 포스터가 걸린 골목의 콘크리트 벽'],
     ['LET’S SYNC! (2026)', 'Graduation Exhibition Experience', 'LET’S SYNC!는 계원예술대학교 디지털미디어디자인과의 33번째 졸업전시 브랜딩 프로젝트입니다. 학생들의 모습을 졸업전시에 녹여내 모두가 공감할 수 있는 이야기를 풀어냅니다.'],
     ['Bricolage Grotesque, 2026', 'Typography, Website Design', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a lectus dolor. Donec efficitur, lectus eu consequat.'],
-    ['SERO, 2026', 'Meta', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a lectus dolor. Donec efficitur, lectus eu consequat.'],
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('toTop').addEventListener('click', () => scrollTo({ top: 0 }));
+  const clockT = document.getElementById('clockT');
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: 'numeric', minute: '2-digit', hour12: true });
+  const tick = () => { clockT.textContent = fmt.format(new Date()); setTimeout(tick, 60000 - Date.now() % 60000); };
+  tick();
   const links = [...document.querySelectorAll('#cat a')];
-  const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(s => s && !s.hidden);
+  const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(s => s && !s.hidden)
+    .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   let current = 'about', queued = false;
   function setActive() {
     queued = false;
@@ -519,7 +531,7 @@ stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { m
    so the whole card (diagonal ≈ 1.15 × width) always fits while it turns */
 const area = stage.parentElement;
 function cardPx() {
-  return Math.min(607, area.clientHeight / 1.13, (area.clientWidth - 32) / 1.2);
+  return Math.min(607, area.clientHeight * 607 / 388, (area.clientWidth - 32) / 1.2);
 }
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
