@@ -111,3 +111,14 @@
   }
   requestAnimationFrame(step);
 })();
+
+/* 방문 통계: Vercel Web Analytics. 이 파일을 모든 페이지가 불러오므로 여기서 한 번만 붙인다.
+   스크립트는 Vercel 주소에만 있으므로(GitHub Pages, 로컬에서는 404) Vercel에서만 불러온다. */
+(() => {
+  if (!location.hostname.endsWith('vercel.app')) return;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
