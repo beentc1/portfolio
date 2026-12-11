@@ -516,5 +516,14 @@ paint();
 function step(){i=(i+1)%w.length;paint()}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!t)t=setInterval(step,2400)}else{clearInterval(t);t=null}},{threshold:.3}).observe(r)}}</script>
 </div>
+<!-- pf-foot -->
+<style>
+#pf-foot{display:flex;align-items:flex-end;gap:4px;width:100%;margin:0;padding:32px;box-sizing:border-box;background:#fff}
+#pf-foot .pff-logo{display:block;flex:none;width:60px;height:12px;color:#151515}
+#pf-foot p{margin:0;font:400 16px/1.6 Pretendard,'Pretendard Variable',system-ui,sans-serif;letter-spacing:-.48px;color:#b3b3b3;white-space:nowrap;text-box:trim-both cap alphabetic;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
+@media(max-width:900px){#pf-foot{padding:32px 16px}}
+</style>
+<footer id="pf-foot"><svg class="pff-logo" width="60" height="12" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg><p>© 2026. All rights reserved.</p></footer>
+<!-- /pf-foot -->
 </body>
 </html>

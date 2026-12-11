@@ -6,14 +6,16 @@
   하위 페이지 스타일과 부딪히지 않게 #pf-gnb 아래 pfg- 클래스로 넣는다. 값은 메인과 같다.
 - 링크는 메인 페이지로: 로고 → ../, 메뉴 → ../#…, Resume 그대로. 하위 페이지는 작업 상세라 Works가 늘 선택 상태.
 - 화면 전환(<!-- pf-transition --> 블록): 첫 화면의 001–100 카운터와 ../transition.js.
-- 두 표시(<!-- pf-gnb -->, <!-- pf-transition -->) 사이를 바꾸므로 몇 번 돌려도 같다.
+- 마무리 푸터(<!-- pf-foot --> 블록, </body> 앞): 메인 맨 아래와 같은 로고 + 저작권 줄. SERO는 원본의 크레딧과 꼬리 푸터를 뺀다.
+- 표시(<!-- pf-gnb -->, <!-- pf-transition -->, <!-- pf-foot -->) 사이를 바꾸므로 몇 번 돌려도 같다.
   쇼케이스를 다시 복사(rsync)한 뒤에 한 번 돌리면 된다:  python3 tools/gnb.py
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["sero/index.html", "shiro/index.html", "naver/index.html"]
+PAGES = ["sero/index.html", "shiro/index.html", "naver/index.html", "bricolage/index.html"]
+NO_FOOT = {"bricolage/index.html"}   # 임시 페이지: 시안 이미지 맨 아래에 이미 저작권 줄이 있다
 START, END = "<!-- pf-gnb -->", "<!-- /pf-gnb -->"
 
 main = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -121,6 +123,22 @@ html.pf-loading{{overflow:hidden}}
 {T_END}"""
 
 
+# 마무리 푸터: 피그마 2026-2 #Contact(1850:7946)와 메인 맨 아래 줄과 같다. 로고 + © 2026. All rights reserved.
+# 캔버스 밖에 실제 크기로 두어 휴대폰에서도 줄어들지 않는다. 메인처럼 좁은 화면에서는 좌우 16px.
+flogo = re.search(r'<svg class="flogo".*?</svg>', main, re.S).group(0).replace('class="flogo"', 'class="pff-logo"')
+copy = re.search(r'<p class="copy[^"]*">([^<]+)</p>', main).group(1)
+F_START, F_END = "<!-- pf-foot -->", "<!-- /pf-foot -->"
+f_block = f"""{F_START}
+<style>
+#pf-foot{{display:flex;align-items:flex-end;gap:4px;width:100%;margin:0;padding:32px;box-sizing:border-box;background:#fff}}
+#pf-foot .pff-logo{{display:block;flex:none;width:60px;height:12px;color:#151515}}
+#pf-foot p{{margin:0;font:400 16px/1.6 Pretendard,'Pretendard Variable',system-ui,sans-serif;letter-spacing:-.48px;color:#b3b3b3;white-space:nowrap;text-box:trim-both cap alphabetic;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}}
+@media(max-width:900px){{#pf-foot{{padding:32px 16px}}}}
+</style>
+<footer id="pf-foot">{flogo}<p>{copy}</p></footer>
+{F_END}"""
+
+
 def put(s, start, end, blk):
     """두 표시 사이를 바꾸고, 없으면 <body> 바로 뒤에 넣는다."""
     if start in s:
@@ -128,10 +146,36 @@ def put(s, start, end, blk):
     return re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + blk, s, count=1)
 
 
+def put_end(s, start, end, blk):
+    """두 표시 사이를 바꾸고, 없으면 </body> 바로 앞에 넣는다."""
+    if start in s:
+        return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda m: blk, s, flags=re.S)
+    return s.replace("</body>", blk + "\n</body>", 1)
+
+
+def sero_tail(s):
+    """SERO 원본의 크레딧(데이터 정보)과 꼬리 푸터를 빼고, 캔버스를 프로토타입 버튼 줄 300px 아래에서 끝낸다.
+    원본을 다시 복사해도 이 스크립트가 같은 상태로 만든다(이미 빠져 있으면 그대로)."""
+    m = re.search(r'\n<!-- 크레딧 · 꼬리 -->\n<div class="credit.*?\n<div class="foot a"[^>]*>.*?\n</div>\n', s, re.S)
+    if not m:
+        return s
+    s = s[:m.start()] + "\n" + s[m.end():]
+    head = re.search(r'class="proto-head a" style="--x:\d+;--y:(\d+);--w:\d+;--h:(\d+)"', s)
+    end = int(head.group(1)) + int(head.group(2)) + 300      # 블록 사이 간격 300(SERO 원본 리듬)
+    s, n = re.subn(r"height: calc\(\(\d+ \+ var\(--cdy-after\)\) \* 1px\)",
+                   f"height: calc(({end} + var(--cdy-after)) * 1px)", s, count=1)
+    assert n == 1, "SERO 캔버스 높이 선언이 바뀌었다: tools/gnb.py를 맞춰야 한다"
+    return s
+
+
 for rel in PAGES:
     p = ROOT / rel
     s = p.read_text(encoding="utf-8")
+    if rel.startswith("sero/"):
+        s = sero_tail(s)
     s = put(s, START, END, block)
     s = put(s, T_START, T_END, t_block)   # 나중에 넣으므로 <body> 바로 뒤, GNB보다 앞
+    if rel not in NO_FOOT:
+        s = put_end(s, F_START, F_END, f_block)
     p.write_text(s, encoding="utf-8")
-    print("GNB, 화면 전환 →", rel)
+    print("GNB, 화면 전환, 푸터 →", rel)
