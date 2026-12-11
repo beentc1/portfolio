@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["sero/index.html", "shiro/index.html"]
+PAGES = ["sero/index.html", "shiro/index.html", "naver/index.html"]
 START, END = "<!-- pf-gnb -->", "<!-- /pf-gnb -->"
 
 main = (ROOT / "index.html").read_text(encoding="utf-8")

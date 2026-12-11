@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naver Cafe Redesign | BEEN.TC</title>
+<meta name="description" content="네이버 카페 앱 리디자인. 모든 세대를 아우르는 효율적 쉼터.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+/* Naver Cafe Redesign — Figma "Desgin Showing#1"(jm66LQ7EOXN31JuUycQ3TK 815:28866) 이식.
+   1920 캔버스를 화면 폭에 맞춰 축소(zoom)한다. 값은 피그마 그대로 옮기되, 하우스 규칙에 따라
+   간격(여백, gap, 패딩)은 4의 배수로 맞췄다: 118→120, 86→88, 225→224, 230→232 등. 크기(이미지, 상자 폭)는 그대로. */
+:root{
+  color-scheme:light;
+  --black:#1b1b1b; --white:#fff; --green:#00de5a; --ngreen:#03c75a;
+  --g100:#202020; --g150:#262626; --g250:#454545; --g350:#767676;
+  --ws:"Wanted Sans Variable","Wanted Sans","Pretendard",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--white);color:var(--black);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none}
+p{margin:0}
+a{color:inherit}
+.cv{width:1920px;margin:0 auto;font-family:var(--ws);font-weight:500;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;position:relative}
+.cv p,.tx{text-box:trim-both cap alphabetic}
+
+/* 글자 스타일(피그마 텍스트 스타일) */
+.num{font-size:20px;font-weight:500;line-height:1.2;letter-spacing:-.6px;text-transform:uppercase}
+.eyebrow{font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.72px;text-transform:uppercase;white-space:nowrap}
+.h48{font-size:48px;font-weight:700;line-height:1.2;letter-spacing:-.72px}
+.h48s{font-size:48px;font-weight:600;line-height:1.1;letter-spacing:-1.44px;text-transform:uppercase}
+.b20{font-size:20px;font-weight:500;line-height:1.6;letter-spacing:-.6px}
+.b16{font-size:16px;font-weight:500;line-height:1.6;letter-spacing:-.48px}
+.just{text-align:justify}
+.green{color:var(--green)}
+
+/* 섹션 사이: 피그마 225 → 224 */
+.sec+.sec{margin-top:224px}
+
+/* 등장 효과: 화면에 들어오면 아래에서 떠오른다(--k: 순서 지연) */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease var(--k,0ms),transform .9s var(--ease) var(--k,0ms)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* ===== 00 표지 ===== */
+.cover{position:relative;height:1268px;overflow:hidden;background:#111}
+.cover .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:cv-zoom 14s var(--ease) both}
+.cover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.cover .phones{position:absolute;left:1048px;top:-479px;width:2261px;height:2261px;z-index:1;animation:cv-float 1.6s var(--ease) .2s both;will-change:transform}
+@keyframes cv-zoom{from{transform:scale(1.08)}to{transform:none}}
+@keyframes cv-float{from{opacity:0;transform:translate3d(48px,96px,0)}to{opacity:1;transform:none}}
+
+/* ===== 01 Our Service ===== */
+.svc{display:flex;justify-content:space-between;align-items:flex-start;padding:0 120px;margin-top:232px}
+.svc .hd{display:flex;gap:88px;align-items:flex-start;white-space:nowrap}
+.svc .txt{width:826px}
+
+/* ===== 02-04 Analysis (검은 둥근 카드) ===== */
+.ana{position:relative;margin:232px 32px 0;background:var(--black);border-radius:32px;overflow:hidden;color:var(--white);padding:128px 0 224px}
+.ana .bg{position:absolute;left:0;top:0;width:1856px;height:717px;border-radius:32px;overflow:hidden}
+.ana .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.ana .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,27,0),#1b1b1b)}
+.blk{position:relative;display:flex;gap:68px;align-items:flex-start;padding-left:88px}
+.blk>.num{width:40px;flex:none;color:var(--green)}
+.blk>.body{display:flex;flex-direction:column;gap:96px;align-items:flex-start}
+.ana .ov .lead{display:flex;flex-direction:column;gap:36px;width:576px}
+.ana .ov .lead .h48{width:max-content}
+.ana .desk{margin-top:352px}
+.ana .desk .body{width:1468px}
+.cols{display:flex;gap:32px;align-items:flex-start;width:100%}
+.col{display:flex;flex-direction:column;gap:48px;width:718px}
+.col .boxes{display:flex;flex-direction:column;gap:32px;width:100%}
+.chart{position:relative;height:433px;background:var(--g100);border-radius:16px;overflow:hidden}
+.chart .ttl{position:absolute;left:28px;top:48px;width:645px;display:flex;gap:12px;align-items:flex-start}
+.chart .ttl .num{width:40px;flex:none;color:var(--green)}
+.chart .ttl .t{display:flex;flex-direction:column;gap:24px;white-space:nowrap}
+.chart .ttl .t32{font-size:32px;font-weight:600;line-height:1.6;letter-spacing:-.96px}
+.chart .src{font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.48px;color:var(--g250)}
+.chart .src a{text-decoration:underline;text-underline-position:from-font}
+.note{background:var(--g100);border-radius:16px;padding:32px;color:var(--g350)}
+.note p{text-align:justify}
+.pt{position:absolute}
+.ax{position:absolute;font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--g250);text-align:center;white-space:nowrap;transform:translate(-50%,50%)}
+.ax.on{color:var(--green)}
+/* 차트 등장: 선은 그려지고, 점과 값은 차례로, 막대는 아래에서 자란다 */
+.draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .2s}
+.chart.in .draw{clip-path:inset(0 0 0 0)}
+.pop{opacity:0;transform:translateY(8px);transition:opacity .5s ease var(--k,0ms),transform .5s var(--ease) var(--k,0ms)}
+.chart.in .pop{opacity:1;transform:none}
+.bar{position:absolute;top:154px;width:64px;height:224px;border-radius:8px;overflow:hidden;opacity:.8;background:linear-gradient(180deg,rgba(38,38,38,0),var(--g150) 15%);display:flex;flex-direction:column;justify-content:flex-end}
+.bar i{display:block;border-radius:8px;background:var(--green);transform:scaleY(0);transform-origin:50% 100%;transition:transform 1.1s var(--ease) var(--k,0ms)}
+.chart.in .bar i{transform:none}
+.yax{bottom:166.5px;width:225px;height:5.77px;transform:translate(-50%,50%) rotate(-90deg)}
+.dot{display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:flex-end;width:64px}
+.dot img{width:16px;height:16px}
+.dot .v{font-size:14px;line-height:1.6;letter-spacing:-.42px;color:var(--g350);text-align:center;white-space:nowrap}
+.dot.hi .v{font-size:20px;font-weight:700;letter-spacing:-.6px;color:var(--green)}
+.big{font-size:20px;font-weight:700;line-height:1.6;letter-spacing:-.6px;color:var(--green);white-space:nowrap;translate:-50% -50%}
+.legend{position:absolute;left:50%;top:393px;transform:translateX(-50%);display:flex;gap:96px;align-items:center}
+.legend .ax2{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--g250);white-space:nowrap}
+.legend .ax2.on{color:var(--green)}
+.chip{position:absolute;left:314px;top:234px;padding:16px 12px;border-radius:8px;background:var(--green);color:var(--black);font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.48px;white-space:nowrap}
+
+/* 04 리뷰: 세 줄이 서로 반대 방향으로 천천히 흐른다 */
+.ana .user .body{width:1684px}
+.ana .user .head{display:flex;gap:36px;align-items:flex-start;width:1468px}
+.ana .user .head>*{flex:1 0 0}
+.reviews{position:relative;width:1920px;margin-left:-208px;height:637px;overflow:hidden;display:flex;flex-direction:column;gap:32px}
+.reviews::after{content:"";position:absolute;left:0;right:0;bottom:0;height:159px;background:linear-gradient(180deg,rgba(27,27,27,0),var(--black));pointer-events:none}
+.rrow{display:flex;gap:32px;width:max-content;animation:rv-run var(--d,80s) linear infinite}
+.rrow.rev{animation-direction:reverse}
+.reviews:hover .rrow{animation-play-state:paused}
+@keyframes rv-run{from{transform:translateX(var(--x0,0))}to{transform:translateX(calc(var(--x0,0px) - 50%))}}
+.rcard{width:718px;flex:none;background:var(--g100);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:48px}
+.rcard .top{display:flex;justify-content:space-between;align-items:center}
+.rcard .stars{display:flex}
+.rcard .stars img{width:24px;height:24px;margin-right:-3px}
+.rcard .who{font-size:20px;line-height:1.6;letter-spacing:-.6px;color:var(--g250)}
+.rcard .q{display:flex;flex-direction:column;gap:24px}
+.rcard .t24{font-size:24px;font-weight:600;line-height:1.6;letter-spacing:-.72px;color:var(--white)}
+.rcard .b20{color:var(--g350)}
+
+/* ===== 05 Problem Analysis (흰 배경) ===== */
+.in-c{padding:0 120px}
+.lt .num,.lt .eyebrow,.lt .g{color:var(--ngreen)}
+.prob{display:flex;flex-direction:column;gap:96px;align-items:center}
+.prob .blk{padding-left:0;width:100%}
+.prob .grid{display:flex;flex-wrap:wrap;gap:32px;width:1468px}
+.pcard{position:relative;width:718px;height:712px;background:var(--black);border-radius:32px;overflow:hidden}
+.pcard .ph{position:absolute;left:125px;width:468px;height:957.055px;object-fit:cover;will-change:transform}
+.pcard .num{position:absolute;left:32px;top:32px;color:var(--green)}
+.plist{display:flex;flex-direction:column;gap:16px;width:718px;height:712px}
+.pitem{flex:1 0 0;display:flex;align-items:center;padding:32px;background:#fdfdfd;border:1px solid #d9d9d9}
+.pitem:first-child{border-radius:32px 32px 0 0}.pitem:last-child{border-radius:0 0 32px 32px}
+.pitem .in{display:flex;gap:12px;align-items:flex-start;flex:1 0 0}
+.pitem .num{width:40px;flex:none}
+.pitem .tx2{display:flex;flex-direction:column;gap:24px;flex:1 0 0}
+.t32{font-size:32px;font-weight:600;line-height:1.6;letter-spacing:-.96px}
+
+/* ===== 06 Direction + Project Goal (검은 판 위 초록 판) ===== */
+.dir{position:relative;background:var(--black);border-radius:32px;overflow:hidden;color:var(--white);padding-top:224px}
+.dir .wrap{display:flex;flex-direction:column;gap:96px;align-items:center;padding:0 120px}
+.dir .blk{padding-left:0;width:100%}
+.dir .cards{display:flex;gap:32px;align-items:center;width:1468px}
+.dcard{position:relative;flex:1 0 0;aspect-ratio:718/712;border-radius:32px;overflow:hidden}
+.dcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.dcard::after{content:"";position:absolute;inset:0;background:rgba(32,32,32,.8);transition:background .6s ease}
+.dcard:hover>img{transform:scale(1.05)}
+.dcard:hover::after{background:rgba(32,32,32,.68)}
+.dcard>*:not(img){position:absolute;z-index:1}
+.dcard>.num{left:32px;top:32px;color:var(--green)}
+.dcard .tx3{left:32px;top:264px;width:404px;display:flex;flex-direction:column;gap:32px}
+.dcard .kw{display:flex;flex-direction:column;gap:16px}
+.dcard .kw .t32{color:var(--green)}
+.dcard .kw .r24{font-size:24px;font-weight:400;line-height:1.6;letter-spacing:-.72px;color:#9f9f9f}
+.goal{position:relative;margin-top:224px;height:745px;background:var(--green);border-radius:32px;color:var(--black);display:grid;place-items:center;text-align:center}
+.goal .in{display:flex;flex-direction:column;gap:56px;align-items:center}
+.goal .hd{display:flex;flex-direction:column;gap:64px;align-items:center}
+.goal .ct{display:flex;flex-direction:column;gap:36px;align-items:center}
+.goal .spark{width:16px;height:16px;animation:spin 6s linear infinite}
+.tile{display:grid;width:331.5px;height:201px;animation:bob 4s ease-in-out infinite}
+.tile>*{grid-area:1/1}
+.tile .sh{width:300.847px;height:39px;margin:81px 0 0 15.32px;animation:shadow 4s ease-in-out infinite}
+.tile .sd{width:300.84px;height:156.59px;margin:41.7px 0 0 15.32px}
+.tile .tp{width:300.838px;height:156.575px;margin:2.7px 0 0 15.32px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes shadow{50%{transform:translateY(12px) scaleX(.92);opacity:.7}}
+
+/* ===== 08 Competitor Analysis ===== */
+.lsec{padding:0 120px;display:flex;flex-direction:column;gap:96px;align-items:center}
+.lsec .blk{padding-left:0;width:100%}
+.lsec .blk>.body{flex:1 0 0}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+.hrow .h48{width:716px}
+.hrow .b20{width:538px}
+.comp{display:flex;gap:32px;align-items:flex-start;width:100%}
+.ccard{flex:1 0 0;display:flex;flex-direction:column;gap:12px;padding-bottom:24px;background:#fdfdfd;border:1px solid #d9d9d9;border-radius:16px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.ccard:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(27,27,27,.08)}
+.ccard .id{display:flex;gap:12px;align-items:center;padding:24px}
+.ccard .logo{width:72px;height:72px;flex:none;border-radius:16px;overflow:hidden;background:#fff;position:relative}
+.ccard .logo.bd{border:1px solid #d9d9d9}
+.ccard .logo img{width:100%;height:100%;object-fit:cover}
+.ccard .logo img.in{position:absolute;left:11.72%;top:11.72%;width:76.56%;height:76.56%}
+.ccard .nm{display:flex;flex-direction:column;gap:16px;padding:4px 0;white-space:nowrap}
+.ccard .nm .k{font-size:14px;line-height:1.6;letter-spacing:-.42px;color:var(--ngreen)}
+.ccard .nm .n{font-size:24px;font-weight:600;line-height:1.6;letter-spacing:-.72px}
+.ccard .sw{display:flex;flex-direction:column;gap:48px;padding:0 24px}
+.ccard .grp{display:flex;flex-direction:column;gap:24px}
+.ccard .lab{font-size:16px;font-weight:700;line-height:1.6;letter-spacing:-.48px;color:var(--ngreen)}
+.ccard .lab.w{color:#9f9f9f}
+.ccard .its{display:flex;flex-direction:column;gap:32px}
+.ccard .it{display:flex;flex-direction:column;gap:20px}
+.ccard .it .t{font-size:20px;font-weight:600;line-height:1.6;letter-spacing:-.6px}
+.ccard .it .d{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:#bdbdbd;text-align:justify}
+
+/* ===== 09 Benchmarking ===== */
+.bench{display:flex;gap:32px;align-items:flex-start;width:100%}
+.box{background:#fdfdfd;border:1px solid #d9d9d9;border-radius:16px}
+.crit{flex:1 0 0;display:flex;flex-direction:column;gap:32px;justify-content:flex-end;padding:32px 16px;white-space:nowrap}
+.crit div{display:flex;flex-direction:column;gap:16px}
+.crit .t{font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.48px;color:#27c97b}
+.crit .t.k{color:var(--black)}
+.crit .d{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:#9f9f9f}
+.mtx{width:674px;flex:none;display:grid;grid-template-columns:repeat(6,75px);grid-template-rows:35px repeat(5,75px);gap:24px 32px;padding:32px}
+.mtx .h{display:flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:8px;font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.48px;color:#27c97b;white-space:nowrap}
+.mtx .h.k{color:var(--black)}
+.mtx .lg{place-self:center;width:48px;height:48px;border-radius:8px;overflow:hidden;position:relative;background:#fff}
+.mtx .lg.bd{border:1px solid #eaeaea}
+.mtx .lg img{width:100%;height:100%;object-fit:cover}
+.mtx .lg img.in{position:absolute;left:11.72%;top:11.72%;width:76.56%;height:76.56%}
+.mtx .c{width:75px;height:75px;opacity:0;transform:scale(.6);transition:opacity .4s ease var(--k,0ms),transform .5s cubic-bezier(.34,1.56,.64,1) var(--k,0ms)}
+.mtx.in .c{opacity:1;transform:none}
+/* 포지셔닝 맵: 화면에 들어오면 네이버 카페 아이콘이 As-Is 자리에서 To-Be 자리로 옮겨 간다(피그마 Variant3 → Variant2 1.25s → Default 0.3s) */
+.map{position:relative;width:688px;height:594px;flex:none;overflow:hidden}
+.map>*{position:absolute}
+.map .lb{font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.48px;color:var(--green);white-space:nowrap}
+.map .sm{font-size:12px;font-weight:500;line-height:1.6;letter-spacing:-.36px;color:#9f9f9f;white-space:nowrap;translate:-50% -50%}
+.map .ar{font-size:16px;font-weight:500;line-height:1.6;letter-spacing:-.48px;color:var(--green);translate:-50% -50%}
+.map .lo{width:48px;height:48px;border-radius:8px;overflow:hidden;background:#fff}
+.map .lo.bd{border:1px solid #d9d9d9}
+.map .lo img{width:100%;height:100%;object-fit:cover}
+.map .lo img.in{position:absolute;left:11.72%;top:11.72%;width:76.56%;height:76.56%}
+.map .lo::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.6)}
+.map .chip2{height:19px;padding:4px 12px;border-radius:19px;background:var(--black);color:var(--green);font-size:12px;font-weight:700;line-height:1.6;letter-spacing:-.36px;display:flex;align-items:center;text-transform:uppercase}
+.map .ghost{left:260px;top:194px;width:32px;height:32px;border:1px solid #eaeaea;border-radius:4px;overflow:hidden;opacity:0}
+.map .ghost img{width:100%;height:100%;object-fit:cover}
+.map .ghost::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.6)}
+.map .mover{left:435px;top:95px;width:48px;height:48px;border-radius:8px;overflow:hidden;transform-origin:0 0;transform:translate(-175px,99px) scale(.6667)}
+.map .mover img{width:100%;height:100%;object-fit:cover}
+.map .trail,.map .glow,.map .tobe{opacity:0}
+.map.go .mover{transform:none;transition:transform 1.25s cubic-bezier(.65,0,.35,1)}
+.map.go .ghost{opacity:1;transition:opacity .6s ease .2s}
+.map.go .trail{opacity:1;transition:opacity 1.25s cubic-bezier(.65,0,.35,1)}
+.map.go .glow{opacity:1;transition:opacity .8s ease .6s}
+.map.go .tobe{opacity:1;transition:opacity .3s cubic-bezier(0,0,.58,1) 1.25s}
+
+/* ===== 10 Persona & Journey Map ===== */
+.pjs{display:flex;flex-direction:column;gap:48px;width:100%}
+.pj{position:relative;height:775px;border:1px solid #d9d9d9;border-radius:16px;overflow:hidden;background:#fff}
+.pj>*{position:absolute}
+.pj .photo{left:-1px;top:-1px;width:485px;height:775px;overflow:hidden}
+.pj .photo img{position:absolute;transition:transform 1.6s var(--ease)}
+.pj .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,27,0),rgba(27,27,27,.6))}
+.pj.in .photo img{transform:scale(1.04)}
+.pj .tag{left:31px;top:31px;padding:12px 24px;border-radius:38px;background:var(--green);font-size:20px;line-height:1.2;letter-spacing:-.3px;text-transform:uppercase;white-space:nowrap}
+.pj .tag.sub{background:#fff;border:1px solid #d9d9d9;color:var(--ngreen)}
+.pj .who{left:31px;top:596px;display:flex;gap:12px;align-items:flex-end;white-space:nowrap;line-height:1.2}
+.pj .who b{font-size:24px;font-weight:600;letter-spacing:-.36px;color:#fff}
+.pj .who span{font-size:20px;letter-spacing:-.3px;color:#bdbdbd}
+.pj .say{left:31px;top:637px;font-size:20px;line-height:1.6;letter-spacing:-.6px;color:#d9d9d9;white-space:nowrap}
+.pj .chips{left:31px;top:707px;display:flex;gap:8px}
+.pj .chips p{padding:12px 16px;border-radius:8px;background:var(--black);color:var(--green);font-size:16px;line-height:1.2;letter-spacing:-.48px;white-space:nowrap}
+.pj .story{left:516px;top:31px;width:1135px;display:flex;gap:32px;align-items:center;padding:32px 24px;border-radius:16px;background:#fafafa}
+.pj .story>div{display:flex;flex-direction:column;gap:20px}
+.pj .story>div:first-child{flex:1 0 0}
+.pj .story>div+div{width:215px;flex:none}
+.pj .lab{font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.24px;color:var(--ngreen);text-transform:uppercase}
+.pj ul{margin:0;padding:0;list-style:disc;font-size:20px;line-height:1.6;letter-spacing:-.6px;white-space:nowrap}
+.pj li{margin-left:28px}
+.pj .rl{left:540px}
+.pj .st{top:242px;font-size:16px;line-height:1.2;letter-spacing:-.48px;white-space:nowrap}
+.pj .pt2,.pj .so{font-size:16px;line-height:1.6;letter-spacing:-.48px;text-align:center;white-space:nowrap;translate:-50% -50%}
+.pj .pt2{top:596.5px;color:var(--g350)}
+.pj .so{top:698.5px;font-weight:600}
+.pj .bub{padding:8px;border:1px solid var(--g350);border-radius:28px;background:#fafafa;font-size:12px;line-height:1.6;letter-spacing:-.36px;color:var(--g350);white-space:nowrap}
+.pj .dt{width:11px;height:11px;border:2px solid var(--green);border-radius:11px;background:#fff}
+.pj .bub,.pj .dt{opacity:0;transform:translateY(8px);transition:opacity .5s ease var(--k),transform .5s var(--ease) var(--k)}
+.pj.in .bub,.pj.in .dt{opacity:1;transform:none}
+.pj .curve{left:643px;width:1007px;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1) .3s}
+.pj.in .curve{clip-path:inset(0 0 0 0)}
+
+/* ===== 11 Information Architecture: 피그마 좌표 그대로, 점선은 CSS(2px 선, 4px 틈) ===== */
+.ia{position:relative;width:1684px;height:1204px}
+.ia>*{position:absolute}
+.ia .n{display:flex;align-items:center;justify-content:center;height:60px;border-radius:8px;opacity:0;transform:translateY(8px);white-space:nowrap;transition:opacity .5s ease var(--k),transform .5s var(--ease) var(--k)}
+.ia.in .n{opacity:.8;transform:none}
+.ia .d1{width:254px;background:var(--ngreen);color:#fff;font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.72px}
+.ia .d1.p{background:var(--green)}
+.ia .d2{width:187px;background:#fafafa;border:1px solid #d9d9d9;color:var(--ngreen);font-size:20px;font-weight:600;line-height:1.1;letter-spacing:-.6px}
+.ia .d3{width:137px;background:#fff;border:1px solid #d9d9d9;font-size:16px;line-height:1.1;letter-spacing:-.48px}
+.ia .ln{--c:#d9d9d9;opacity:0;transition:opacity .6s ease var(--k)}
+.ia .ln.h{height:1px;background:repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 6px)}
+.ia .ln.v{width:1px;background:repeating-linear-gradient(180deg,var(--c) 0 2px,transparent 2px 6px)}
+.ia .ln.g{--c:var(--ngreen)}.ia .ln.p{--c:var(--green)}
+.ia.in .ln{opacity:1}
+.ia .dt{width:13px;height:13px;border:2px solid #d9d9d9;border-radius:50%;background:#fff;opacity:0;transition:opacity .4s ease var(--k)}
+.ia .dt.g{border-color:var(--ngreen)}.ia .dt.p{border-color:var(--green)}
+.ia.in .dt{opacity:1}
+.ia .cap{font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.72px;color:var(--ngreen);text-transform:uppercase;white-space:nowrap}
+.ia .legend2{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px dashed var(--green);border-radius:8px}
+.ia .legend2 .n{position:static;width:254px;text-transform:uppercase}
+.ia .legend2 .d3{font-size:20px;letter-spacing:-.6px;color:var(--g250)}
+
+/* ===== 잔디 띠: 세 가지 개선 요약 ===== */
+.field{position:relative;height:858px;overflow:hidden;display:grid;place-items:center}
+.field>.bgi{position:absolute;left:0;top:-198.61%;width:100%;height:298.56%;will-change:transform}
+.field .row{position:relative;display:flex;gap:32px;align-items:center}
+.fcard{position:relative;width:540px;height:407px;background:#fafafa;border:1px solid #eaeaea;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.fcard .in2{display:flex;flex-direction:column;gap:32px;align-items:center;text-align:center}
+.fcard .ob{width:200px;height:200px;overflow:hidden;position:relative;animation:float 5s ease-in-out infinite;animation-delay:var(--fd,0s)}
+.fcard .ob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard .tx{display:flex;flex-direction:column;gap:32px}
+.fcard .t32b{font-size:32px;font-weight:600;line-height:1.1;letter-spacing:-.96px;color:var(--ngreen)}
+.fcard .b20{color:#9f9f9f;white-space:nowrap}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* ===== 12 Design System ===== */
+.ds{display:flex;flex-direction:column;gap:96px;padding:0 120px}
+.ds .blk{padding-left:0}
+.ds .row2{display:flex;justify-content:space-between;align-items:flex-start}
+.ds .col2{display:flex;flex-direction:column;gap:48px}
+.ds .sub{font-size:24px;line-height:1.2;letter-spacing:-.72px;color:var(--ngreen);text-transform:uppercase;white-space:nowrap}
+.sw{display:flex;flex-direction:column;gap:16px;width:100%}
+.sw .bar{display:flex;height:150px;border-radius:16px;overflow:hidden}
+.sw .bar i{flex:1 0 0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .7s var(--ease) var(--k)}
+.sw.in .bar i{transform:none}
+.sw .bar i.w{flex:0 0 157px}
+.sw .lbs{display:flex;justify-content:space-between;align-items:flex-start;font-size:16px;line-height:1.2;letter-spacing:-.48px}
+.sw .lb{display:flex;flex-direction:column;gap:8px}
+.sw .lb .h{color:#bdbdbd;text-transform:uppercase}
+.sw .lb .c{font-family:Pretendard,sans-serif;font-weight:400;font-size:14px;line-height:1.6;letter-spacing:-.42px;color:#bdbdbd;white-space:nowrap}
+.typo .big{font-family:Pretendard,sans-serif;font-weight:700;font-size:48px;line-height:1.3;letter-spacing:-1.44px;white-space:nowrap}
+.typo .tbl{position:relative;width:683px;height:217px}
+.typo .tbl>*{position:absolute;white-space:nowrap}
+.typo .tbl .hd{font-size:16px;line-height:1.2;letter-spacing:-.48px;color:#9f9f9f}
+.typo .tbl hr{left:0;top:30px;width:683px;margin:0;border:0;border-top:1px solid #d9d9d9}
+.typo .tbl .r{font-family:Pretendard,sans-serif;font-feature-settings:"ss05" 1}
+.grid4{position:relative;width:929px;height:498px;background:#fafafa;border-radius:16px;overflow:hidden}
+.grid4>*{position:absolute}
+.grid4 .k{font-size:16px;line-height:1.2;letter-spacing:-.48px;text-align:center;white-space:nowrap;translate:-50% -50%}
+.grid4 .k.t{font-weight:600;color:#5c5c5c}.grid4 .k.s{color:#9f9f9f}
+.grid4 .guide{left:497px;top:147px;width:402px;height:351px;background:#fff;border:1px solid #d9d9d9;border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden}
+.grid4 .guide>*{position:absolute}
+.grid4 .col{top:0;height:356px;background:#e3ffee;border-left:1px solid var(--ngreen);border-right:1px solid var(--ngreen);opacity:0;transform:scaleY(0);transform-origin:50% 0;transition:opacity .5s ease var(--k),transform .8s var(--ease) var(--k)}
+.grid4.in .col{opacity:.5;transform:none}
+.grid4 .mm{font-size:12px;line-height:1.6;letter-spacing:-.36px;color:var(--ngreen);translate:-50% -50%;white-space:nowrap}
+.grid4 .mm.s{font-size:10px;letter-spacing:-.3px}
+.mood{position:relative;width:683px;height:498px;border-radius:16px;overflow:hidden}
+.mood>div{position:absolute;overflow:hidden}
+.mood img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mood>div:hover img{transform:scale(1.05)}
+
+/* ===== 13~ 검은 판(와이어프레임, UI 키트, 서비스, 목업): 피그마 Frame 1437을 그대로, 시작점은 4의 배수로 ===== */
+.dk{position:relative;margin-top:224px;background:var(--black);color:var(--white);padding:224px 0}
+.dk .hd2{display:flex;gap:68px;align-items:flex-start;padding:0 120px}
+.dk .hd2 .num{width:40px;color:var(--ngreen)}
+.dk .hd2 .eyebrow{color:var(--ngreen)}
+.wf{position:relative;width:1880px;height:951px;margin:96px auto 0;overflow:hidden}
+.wf>*{position:absolute}
+.wf .st{display:flex;flex-direction:column;gap:32px;opacity:0;transform:translateY(48px);transition:opacity .8s ease var(--k),transform 1s var(--ease) var(--k)}
+.wf.in .st{opacity:1;transform:none}
+.wf .lab{display:flex;gap:8px;align-items:center;font-family:Pretendard,sans-serif;font-weight:700;font-size:16px;line-height:1.3;letter-spacing:-.24px;white-space:nowrap}
+.wf .lab b{display:grid;place-items:center;width:24px;height:24px;border-radius:4px;background:var(--green);font-weight:700}
+.wf .st img{display:block;width:100%}
+.wf .stack{position:relative;display:grid}
+.wf .stack>img{grid-area:1/1}
+.wf .stack .sb{transform:translateX(-100%);opacity:0;transition:transform 1s var(--ease) calc(var(--k) + .8s),opacity .4s ease calc(var(--k) + .8s)}
+.wf.in .stack .sb{transform:none;opacity:1}
+.wf .dim{left:-20px;right:-20px;top:-294px;bottom:-1px;background:linear-gradient(180deg,rgba(27,27,27,0),rgba(27,27,27,.3) 80%,var(--black));pointer-events:none}
+.wf .lk{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.65,0,.35,1) var(--k)}
+.wf.in .lk{clip-path:inset(0 0 0 0)}
+
+/* ===== 14 UI Kit ~ 끝: 검은 판 나머지(피그마 Frame 1437 좌표, UI 키트 이후 -2px로 4의 배수 정렬) ===== */
+.dkb{position:relative;height:13725px;background:var(--black);color:var(--white)}
+.dkb>*{position:absolute}
+.dkb .hd2{left:0;right:0;padding:0 120px}
+.dkb .im{display:block}
+.svt{display:flex;flex-direction:column;gap:32px;white-space:nowrap}
+.svt .k{font-size:20px;font-weight:400;line-height:1.6;letter-spacing:-.6px}
+.svt .t{font-size:64px;font-weight:600;line-height:1.6;letter-spacing:-1.92px}
+.svt .b{font-size:20px;font-weight:500;line-height:1.6;letter-spacing:-.6px;white-space:normal;word-break:keep-all}
+.clip{overflow:clip}
+/* 사진, 목업: 화면에 들어오면 살짝 확대된 상태에서 제자리로 */
+.ph-in{overflow:hidden;border-radius:0}
+.ph-in img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.ph-in.in img{transform:none}
+
+/* 즐겨찾는 게시판: 피그마도 4쪽(1, 2, 3, 1 복사본) 트랙을 402px씩 옮긴 것. 트랙 하나로 그대로 */
+.fav{width:402px;background:#fff;border-radius:8px;padding:16px 0 8px;display:flex;flex-direction:column;gap:16px;color:var(--black);font-family:Pretendard,sans-serif;font-feature-settings:"ss05" 1}
+.fav .hd{display:flex;justify-content:space-between;align-items:center;padding:0 20px;white-space:nowrap}
+.fav .hd b{font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.24px}
+.fav .hd span{font-size:12px;line-height:1.6;letter-spacing:-.36px;color:var(--ngreen)}
+.fav .hd b,.fav .hd span,.rd .cap>span{display:block;text-box:trim-both cap alphabetic}
+.fav .vp{height:168px;overflow:hidden}
+.fav .tr{display:flex;width:1608px}
+.fav .pg{width:402px;padding:0 20px}
+.fav .row{display:flex;justify-content:space-between;align-items:center;height:56px;padding:8px 0 8px 8px}
+.fav .row div{display:flex;flex-direction:column;gap:10px;white-space:nowrap}
+.fav .row p{text-box:trim-both cap alphabetic}
+.fav .row .n{font-size:14px;line-height:1.6;letter-spacing:-.42px}
+.fav .row .m{font-size:12px;line-height:1.6;letter-spacing:-.36px;color:#9f9f9f}
+.fav .row img{width:16px;height:16px}
+.dots{display:flex;gap:6px;justify-content:center;padding:4px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:#eaeaea;transition:background-color 1.25s}
+.fav .dots i.on{background:var(--black)}
+
+/* 내가 읽던 게시글: 카드 다섯 장을 실제로 옮기고 키운다(가운데 1, 양옆 0.8에 50%, 그 바깥 0.8에 0%) */
+.rd{width:402px;background:#fff;border-radius:8px;padding:16px 0;display:flex;flex-direction:column;gap:16px;color:var(--black);font-family:Pretendard,sans-serif;font-feature-settings:"ss05" 1;overflow:hidden}
+.rd.r12{border-radius:12px}
+.rd>.hd{padding:0 20px;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.24px;text-box:trim-both cap alphabetic}
+.rd .band{position:relative;background:#fafafa;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0}
+.rd .card{position:absolute;left:71px;top:50%;width:260px;background:#fff;border:1px solid #f0f0f0;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding-bottom:16px;transform-origin:50% 50%;will-change:transform,opacity}
+.rd .card.mv{transition:transform 1.25s cubic-bezier(.7,0,.3,1),opacity 1.25s cubic-bezier(.7,0,.3,1)}
+.rd .cn{position:relative;height:150px;overflow:hidden}
+.rd .cn.tx{padding:12px 8px}
+.rd .cn.tx p{font-size:12px;line-height:1.6;letter-spacing:-.36px;color:#5c5c5c;white-space:pre-wrap}
+.rd .cn.tx .post{position:absolute;left:8px;right:8px;top:121px;text-box:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .cn img{width:100%;height:100%;object-fit:cover}
+.rd .bm{position:absolute;left:0;right:0;top:104px;display:flex;gap:17px;align-items:center;font-size:10px;line-height:1.6;letter-spacing:-.3px;color:#27c97b;white-space:nowrap;background:#fff}
+.rd .bm i{flex:1 0 0;height:1px;background:rgba(39,201,123,.3)}
+.rd .pb{display:flex;flex-direction:column;gap:8px}
+.rd .cap{display:flex;justify-content:space-between;align-items:center;padding:0 8px;font-size:10px;line-height:1.6;letter-spacing:-.3px}
+.rd .cap .pc{color:var(--ngreen)}
+.rd .cap .tm{color:#9f9f9f;white-space:nowrap}
+.rd .cap .tm img{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.rd .prog{position:relative;margin:0 8px;height:4px;border-radius:4px;background:#f0f0f0}
+.rd .prog i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#27c97b}
+.rd .bi{display:flex;flex-direction:column;gap:8px;padding:0 12px}
+.rd .bi .t{font-size:15px;line-height:1.6;letter-spacing:-.45px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .bi .m{font-size:10px;line-height:1.6;letter-spacing:-.3px;color:#9f9f9f}
+.rd .dots{padding:3px 20px}
+.rd .dots i.on{background:var(--ngreen)}
+
+/* 이미지 시퀀스(휴대폰 화면): 피그마 변형 화면을 겹쳐 두고, 바뀌는 띠만 옮기거나 겹쳐 바꾼다 */
+.seq{position:relative;overflow:clip}
+.seq .fr{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.seq .win{position:absolute;overflow:hidden}
+.seq .mv,.seq .cl{position:absolute;left:0;top:0}
+.seq .cl{overflow:hidden}
+.seq .cl img{position:absolute;max-width:none}
+</style>
+</head>
+<body>
+<!-- pf-transition -->
+<style>
+html.pf-loading{overflow:hidden}
+#pf-cover{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#fff}
+#pf-cover .pf-n{display:flex;font:400 16px/1 PfgNohemi,system-ui,sans-serif;letter-spacing:-.24px;color:#151515;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
+#pf-cover .pf-n span{width:.64em;text-align:center}
+#pf-cover .pf-n span.z{color:#b3b3b3}
+</style>
+<div id="pf-cover" class="pf-cv" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div class="pf-n"><span class="z">0</span><span class="z">0</span><span>1</span></div></div>
+<script>document.documentElement.classList.add('pf-loading');setTimeout(function(){document.documentElement.classList.remove('pf-loading');var c=document.getElementById('pf-cover');if(c)c.remove()},12000);</script>
+<script src="../transition.js"></script>
+<!-- /pf-transition -->
+<!-- pf-gnb -->
+<style>
+@font-face{font-family:PfgNohemi;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf) format('truetype')}
+@font-face{font-family:PfgNohemi;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
+#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-weight:400;font-style:normal;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-transform:none;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb *{box-sizing:border-box}
+#pf-gnb p{margin:0;text-box:none}
+#pf-gnb a{pointer-events:auto;color:#fff;text-decoration:none;font-family:inherit;padding:0;margin:0;background:none}
+#pf-gnb .pfg-home{display:block;line-height:0}
+#pf-gnb .pfg-logo{display:block;width:100px;height:20px;color:#fff;background:none;overflow:visible}
+#pf-gnb .pfg-cat,#pf-gnb .pfg-side{display:flex;align-items:center;gap:32px;font-size:18px;line-height:1.55;letter-spacing:-.63px;white-space:nowrap}
+#pf-gnb .pfg-side{justify-content:flex-end}
+#pf-gnb .pfg-cat a{font-weight:400;display:flex;justify-content:center}
+#pf-gnb .pfg-roll,#pf-gnb .pfg-resume{display:block;position:relative;top:1px;height:22px;overflow:hidden;line-height:22px;font-size:inherit;letter-spacing:inherit}
+#pf-gnb .pfg-roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+#pf-gnb .pfg-roll>span+span{font-weight:500}
+#pf-gnb .pfg-cat a.pfg-on .pfg-roll>span{transform:translateY(-100%)}
+#pf-gnb .pfg-clock{font-variant-numeric:tabular-nums}
+#pf-gnb .pfg-clock .pfg-roll{text-align:right}
+#pf-gnb .pfg-clock .pfg-roll>span{font-weight:400;transform:translateY(calc(-100% * var(--i, 0)))}
+#pf-gnb .pfg-clock .pfg-roll.snap>span{transition:none}
+#pf-gnb .pfg-arr{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;overflow:visible}
+#pf-gnb .pfg-cat a:hover,#pf-gnb .pfg-resume:hover{opacity:.55}
+@media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
+@media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+</style>
+<header id="pf-gnb">
+  <nav class="pfg-cat" aria-label="Portfolio">
+    <a href="../#works" class="pfg-on" aria-current="page"><span class="pfg-roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+    <a href="../#about"><span class="pfg-roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a href="../#labs"><span class="pfg-roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
+  </nav>
+  <a class="pfg-home" href="../" aria-label="BEEN.TC home"><svg class="pfg-logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
+  <div class="pfg-side">
+    <p class="pfg-clock" id="pfg-clock" aria-label="Local time in Seoul and Tokyo"><span class="pfg-roll" id="pfg-clockRoll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span><span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span><span aria-hidden="true">KOR <span data-tz="Asia/Seoul">4:06 AM</span></span></span></p>
+    <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume<svg class="pfg-arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  </div>
+</header>
+<script>
+(function(){
+  var clock = document.getElementById('pfg-clock'), roll = document.getElementById('pfg-clockRoll');
+  var zones = [].map.call(clock.querySelectorAll('[data-tz]'), function (el) {
+    return [el, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true })];
+  });
+  function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
+  tick();
+  var step = 0;
+  setInterval(function () {
+    roll.style.setProperty('--i', ++step);
+    if (step === 2) setTimeout(function () {
+      roll.classList.add('snap'); roll.style.setProperty('--i', step = 0);
+      roll.offsetHeight; roll.classList.remove('snap');
+    }, 700);
+  }, 3000);
+})();
+</script>
+<!-- /pf-gnb -->
+<main class="cv" id="cv">
+
+<!-- 00 표지: 카페 사진(40% 어둡게) 위로 휴대폰 목업이 떠오른다 -->
+<header class="cover" aria-label="Naver Cafe Redesign">
+  <img class="photo" src="img/cover.png" alt="" fetchpriority="high">
+  <img class="phones" src="img/cover-phones.png" alt="리디자인한 네이버 카페 앱 화면을 띄운 휴대폰 네 대" fetchpriority="high">
+</header>
+
+<!-- 01 Our Service -->
+<section class="svc">
+  <div class="hd rv"><p class="num">01</p><p class="h48s">Our Service</p></div>
+  <p class="txt b20 just rv" style="--k:120ms">네이버 카페는 2003년 12월 15일 정식 서비스를 시작한 이후, 대한민국 온라인 커뮤니티 문화를 선도해 온 대표적인 소셜 네트워크 서비스(SNS)이자 지식 공유 플랫폼이다. 현재는 수백만 명의 회원을 보유한 거대 커뮤니티들이 자리를 잡으며 단순한 동호회 수준을 넘어 국내 정보의 핵심 허브 역할을 수행하고 있다.</p>
+</section>
+
+<!-- 02-04 Analysis -->
+<section class="ana">
+  <div class="bg"><img src="img/analysis-bg.png" alt=""></div>
+
+  <div class="blk ov">
+    <p class="num rv">02</p>
+    <div class="body">
+      <p class="eyebrow green rv">Project Overview</p>
+      <div class="lead">
+        <p class="h48 rv">점차 탈바꿈해 나가는 네이버,<br>네이버 카페는 언제 바뀌나요?</p>
+        <p class="b20 just rv" style="--k:80ms">최근 네이버는 리브랜딩과 발견형 UX를 중심으로 서비스 구조를 개편하고 있다. 2023년 하반기부터 통합 검색과 메인 앱을 전면 개편했으며, 네이버 지도와 블로그도 현대적인 인터페이스와 탐색 구조를 반영해 리디자인했다.</p>
+        <p class="b20 just rv" style="--k:160ms">그러나 네이버 카페는 이러한 변화에도 기존 게시판 중심 구조와 탐색 방식을 유지하고 있으며, 복잡한 탐색 과정과 낮은 시각적 가독성으로 인해 사용자 피로도가 증가하고 있다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk desk">
+    <p class="num rv">03</p>
+    <div class="body">
+      <p class="eyebrow green rv">Desk Research</p>
+      <div class="cols">
+        <div class="col">
+          <p class="h48 rv">네이버 카페를<br>가장 많이 사용하는 연령대는?</p>
+          <div class="boxes">
+            <div class="chart c1 rv" data-chart>
+              <div class="ttl"><p class="num">(01)</p><div class="t"><p class="t32">연령대별 네이버 카페 앱 사용시간 비중</p><p class="src"><a href="https://www.wiseapp.co.kr/insight/detail/841/2025-sns-app-trend-messenger-network-community-search" target="_blank" rel="noopener">25년 8월 주요 SNS 앱 사용 동향,</a> 와이즈앱 리테일</p></div></div>
+              <!-- 축, 눈금선(피그마 좌표 그대로) -->
+              <img class="pt" src="img/chart-axis-x.svg" alt="" style="left:75px;bottom:51.36px;width:604px;height:5.78px">
+              <img class="pt yax" src="img/chart-axis-y.svg" alt="" style="left:75px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:75px;bottom:234.25px;width:599px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:75px;bottom:189.25px;width:599px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:75px;bottom:144.25px;width:599px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:75px;bottom:99.25px;width:599px;height:1px">
+              <div class="pt draw" style="left:75px;bottom:54.5px;width:599px;height:121.5px"><img src="img/chart1-area.svg" alt="" style="width:599px;height:121.5px"></div>
+              <div class="pt draw" style="left:75px;bottom:87px;width:599px;height:90px;overflow:visible"><img src="img/chart1-line.svg" alt="" style="width:599px;height:90px"></div>
+              <span class="ax" style="left:52.5px;bottom:100.5px">10</span><span class="ax" style="left:52px;bottom:144.5px">20</span><span class="ax" style="left:52px;bottom:188.5px">30</span><span class="ax" style="left:52px;bottom:232.5px">40</span>
+              <span class="ax" style="left:121px;bottom:34.5px">10대</span><span class="ax" style="left:247px;bottom:34.5px">20대</span><span class="ax on" style="left:373px;bottom:34.5px">30대</span><span class="ax on" style="left:499px;bottom:34.5px">40대</span><span class="ax" style="left:625px;bottom:34.5px">50대 이상</span>
+              <div class="pt dot pop" style="--k:500ms;left:89px;bottom:80px"><p class="v">7.4</p><img src="img/chart-dot-a.svg" alt=""></div>
+              <div class="pt dot pop" style="--k:750ms;left:215px;bottom:138px"><p class="v">20.3</p><img src="img/chart-dot-a.svg" alt=""></div>
+              <div class="pt dot pop hi" style="--k:1000ms;left:341px;bottom:168px"><p class="v">27.6</p><img src="img/chart-dot-a.svg" alt=""></div>
+              <div class="pt dot pop hi" style="--k:1250ms;left:467px;bottom:168px"><p class="v">27.2</p><img src="img/chart-dot-a.svg" alt=""></div>
+              <div class="pt dot pop" style="--k:1500ms;left:608px;bottom:124px;width:34px"><p class="v">17.5</p><img src="img/chart-dot-a.svg" alt=""></div>
+            </div>
+            <div class="note b20 rv"><p>네이버 카페 이용은 3040세대에 집중된 반면, <span class="green">10대 비중은 7.4%로 타 SNS 대비 현저히 낮다.</span> 또한 20대가 실시간, 발견형 플랫폼으로 이동하면서, 네이버 카페는 <span class="green">젊은 세대의 콘텐츠 소비 흐름과 점차 괴리</span>되고 있다.</p></div>
+          </div>
+        </div>
+        <div class="col">
+          <p class="h48 rv" style="--k:120ms">여전히 1등 커뮤니티지만...<br>파이는 점점 빼앗기고 있어요.</p>
+          <div class="boxes">
+            <div class="chart c2 rv" data-chart style="--k:120ms">
+              <div class="ttl"><p class="num">(02)</p><div class="t"><p class="t32">커뮤니티 시장 점유율 변화</p><p class="src">인터넷트렌드, 모바일인덱스, 오픈서베이 등의 자료 바탕으로 재구성</p></div></div>
+              <img class="pt" src="img/chart2-axis-x.svg" alt="" style="left:57px;bottom:53.75px;width:604px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:57px;bottom:234.25px;width:599px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:57px;bottom:189.25px;width:599px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:57px;bottom:144.25px;width:599px;height:1px">
+              <img class="pt" src="img/chart-grid.svg" alt="" style="left:57px;bottom:99.25px;width:599px;height:1px">
+              <img class="pt yax" src="img/chart-axis-y.svg" alt="" style="left:57px">
+              <span class="ax" style="left:33px;bottom:99.5px">20</span><span class="ax" style="left:33px;bottom:144.5px">40</span><span class="ax" style="left:33px;bottom:189.5px">60</span><span class="ax" style="left:33px;bottom:234.5px">80</span>
+              <div class="bar" style="left:219px"><i style="height:130.5px;--k:300ms"></i></div>
+              <div class="bar" style="left:435px"><i style="height:99px;--k:500ms"></i></div>
+              <p class="pt big pop" style="--k:900ms;left:250.5px;top:225px">58%</p>
+              <p class="pt big pop" style="--k:1100ms;left:466.5px;top:256px">44%</p>
+              <div class="chip pop" style="--k:1300ms">14%p 감소</div>
+              <div class="pt pop" style="--k:1300ms;left:403px;top:248px;width:16.39px;height:16.39px;display:grid;place-items:center"><img src="img/chart2-arrow.svg" alt="" style="width:8.93px;height:8px;transform:rotate(-30deg)"></div>
+              <div class="legend"><p class="ax2">과거(2020~2021)</p><p class="ax2 on">현재(2025~2026)</p></div>
+            </div>
+            <div class="note b20 rv" style="--k:120ms"><p>광고성 게시글 증가와 추천 콘텐츠 중심의 노출 구조는 <span class="green">사용자 이탈의 주요 요인</span>으로 작용하고 있다. 최근 확대된 AI 추천 콘텐츠와 커뮤니티 광고는 일반 게시글과의 구분이 명확하지 않아 탐색을 방해하며, 이는 <span class="green">정보 탐색 피로와 서비스 신뢰도 저하</span>로 이어지고 있다.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk user" style="margin-top:276px">
+    <p class="num rv">04</p>
+    <div class="body">
+      <p class="eyebrow green rv">User Research</p>
+      <div class="head">
+        <p class="h48 rv">양대 스토어 2.5점의 평균 별점과<br>불만 가득한 사용자 리뷰들</p>
+        <p class="b20 just rv" style="--k:120ms">네이버 카페 앱은 추천 콘텐츠 중심의 구조와 복잡한 인터페이스로 인해 사용자 불만이 지속되고 있다. 탐색 의도와 무관한 추천 게시글 노출, 성능 저하, 낮은 가독성 등의 문제는 핵심 사용자층의 피로도를 높이고 장기적인 이용률 감소로 이어질 수 있다.</p>
+      </div>
+      <div class="reviews" id="reviews" aria-label="앱 스토어 사용자 리뷰"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 05 Problem Analysis -->
+<section class="sec in-c lt prob" style="margin-top:224px">
+  <div class="blk">
+    <p class="num rv">05</p>
+    <div class="body">
+      <p class="eyebrow rv">Problem Analysis</p>
+      <p class="h48 rv">사용자 경험 전반에<br>피로가 누적되고 있어요.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="pcard rv"><img class="ph" data-par="40" src="img/problem-01.png" alt="기존 네이버 카페 홈: 광고와 추천 글이 먼저 보이는 화면" style="top:32px"><p class="num">(01)</p></div>
+    <div class="pcard rv" style="--k:120ms"><img class="ph" data-par="40" src="img/problem-02.png" alt="기존 네이버 카페 게시판 목록: 운영자 중심으로 길게 나열된 메뉴" style="bottom:31.94px"><p class="num">(02)</p></div>
+    <div class="plist">
+      <div class="pitem rv"><div class="in"><p class="num g">(01)</p><div class="tx2"><p class="t32 g">과도한 시각적 정보 밀도</p><p class="b20 just">네이버 카페는 홈 화면에서 AI 추천 게시글과 광고 콘텐츠를 주요 이용 콘텐츠보다 우선 노출하고 있다. 이로 인해 목적형 탐색 흐름이 방해받고, 모바일 환경에서는 시각적 피로와 정보 우선순위 혼란이 발생한다.</p></div></div></div>
+      <div class="pitem rv" style="--k:100ms"><div class="in"><p class="num g">(02)</p><div class="tx2"><p class="t32 g">비효율적인 탐색 구조</p><p class="b20 just">대형 카페는 게시판이 운영자 중심 구조로 길게 나열되어 있어 사용자가 동일한 탐색 과정을 반복하게 된다. 또한 자주 사용하는 게시판과 전체 게시판의 구분이 약해 모바일 환경에서 탐색 피로가 증가하고 있다.</p></div></div></div>
+      <div class="pitem rv" style="--k:200ms"><div class="in"><p class="num g">(03)</p><div class="tx2"><p class="t32 g">강요되는 ‘발견’ 경험</p><p class="b20 just">목록형, 앨범형, 피드형 등 게시글 리스트 UI마다 메타데이터 노출 기준이 다르고, 댓글과 대댓글의 시각적 구분도 약해 정보 흐름을 파악하기 어렵다. 이러한 정보 구조의 불일치는 서비스 경험의 일관성을 저하시킨다.</p></div></div></div>
+    </div>
+    <div class="pcard rv" style="--k:120ms"><img class="ph" data-par="40" src="img/problem-03.png" alt="기존 네이버 카페 추천 피드: 관심 없는 카페 글이 섞인 화면" style="bottom:-125.06px"><p class="num">(03)</p></div>
+  </div>
+</section>
+
+
+<!-- 06 Direction + Project Goal -->
+<section class="dir" style="margin-top:224px">
+  <div class="wrap">
+    <div class="blk">
+      <p class="num rv">06</p>
+      <div class="body">
+        <p class="eyebrow green rv">Direction</p>
+        <p class="h48 rv">사용자의 편의성이<br>가장 우선시될 수 있도록</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="dcard rv"><img src="img/dir-01.jpg" alt=""><p class="num">(01)</p><div class="tx3"><p class="b20">사용자가 실제로 자주 사용하는<br>카페, 게시판, 읽던 게시글을 우선적으로 배치하여<br>정보 탐색 흐름의 우선순위를 재정렬한다.</p><div class="kw"><p class="t32">PRIORITY</p><p class="r24">우선순위</p></div></div></div>
+      <div class="dcard rv" style="--k:120ms"><img src="img/dir-02.jpg" alt=""><p class="num">(02)</p><div class="tx3"><p class="b20">게시글 리스트, 메타데이터, 댓글 구조 등<br>반복적으로 소비되는 정보 표현 방식을 통일하여<br>서비스 전반의 정보 인지 경험을 개선한다.</p><div class="kw"><p class="t32">CONSISTENCY</p><p class="r24">일관성</p></div></div></div>
+      <div class="dcard rv" style="--k:240ms"><img src="img/dir-03.jpg" alt=""><p class="num">(03)</p><div class="tx3"><p class="b20">대규모 게시판 구조와 높은 정보 밀도를<br>모바일 환경에 최적화하여 반복 탐색 과정에서<br>발생하는 피로를 최소화한다.</p><div class="kw"><p class="t32">OPTIMIZATION</p><p class="r24">최적화</p></div></div></div>
+    </div>
+  </div>
+  <div class="goal">
+    <div class="in">
+      <div class="hd">
+        <p class="eyebrow rv">Project Goal</p>
+        <div class="ct">
+          <p class="h48 rv">모든 세대를 아우르는 효율과 심미</p>
+          <p class="b20 rv" style="--k:120ms">네이버 카페의 정보 아카이브 구조는 유지하되, 사용자가 실제로 자주 소비하는 콘텐츠와 탐색 흐름을 중심으로 모바일 UX를 재구성한다.<br>반복적으로 사용되는 정보 구조와 인터페이스 표현 방식을 정리하여 시각적 피로를 줄이고, 목적형 커뮤니티 탐색 경험을 보다 효율적으로 개선하는 것을 목표로 한다.</p>
+        </div>
+      </div>
+      <img class="spark" src="img/goal-spark.svg" alt="">
+      <div class="tile rv" aria-hidden="true"><img class="sh" src="img/goal-tile-shadow.svg" alt=""><img class="sd" src="img/goal-tile-side.svg" alt=""><img class="tp" src="img/goal-tile-top.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 08 Competitor Analysis -->
+<section class="lsec lt" style="margin-top:224px">
+  <div class="blk">
+    <p class="num rv">08</p>
+    <div class="body">
+      <p class="eyebrow rv">Competitor Analysis</p>
+      <div class="hrow"><p class="h48 rv">커뮤니티마다<br>다른 경험을 제공해요.</p><p class="b20 just rv" style="--k:120ms">커뮤니티 플랫폼은 정보 아카이빙, 실시간 소통, 폐쇄형 관계 형성 등 각기 다른 사용자 경험을 중심으로 발전하고 있다. 이에 따라 플랫폼별로 활동성 강화 또는 정보 축적에 초점을 맞춘 차별화된 경험이 형성되고 있다.</p></div>
+    </div>
+  </div>
+  <div class="comp">
+    <article class="ccard rv" style="--k:0ms"><div class="id"><div class="logo bd"><img class="in" src="img/logo-daum-cafe.png" alt="다음 카페 로고"></div><div class="nm"><p class="k">방대한 아카이브 중심의 전통형 커뮤니티</p><p class="n">다음 카페</p></div></div>
+      <div class="sw"><div class="grp"><p class="lab">Strength</p><div class="its"><div class="it"><p class="t">정보 아카이빙이 강해요.</p><p class="d">오랜 기간 축적된 게시글과 커뮤니티 데이터는 높은 정보 가치를 지닌다. 이는 구조화된 정보 탐색 경험이 사용자 체류에 중요한 요소임을 보여준다.</p></div><div class="it"><p class="t">검색 탐색 구조가 안정적이에요.</p><p class="d">카테고리와 검색 중심의 탐색 구조가 비교적 명확하게 유지되고 있어 원하는 정보를 빠르게 찾을 수 있다. 방대한 게시판 구조 속 탐색 효율 유지의 중요성을 보여준다.</p></div></div></div><div class="grp"><p class="lab w">Weakness</p><div class="its"><div class="it"><p class="t">UI 노후화 피로가 커지고 있어요.</p><p class="d">오랜 기간 유지된 인터페이스 구조는 서비스 전반에 노후화된 인상을 남긴다. 특히 모바일 환경에서는 정보 밀도 대비 가독성이 낮아 피로도를 높이고 있다.</p></div><div class="it"><p class="t">신규 사용자 유입이 줄고 있어요.</p><p class="d">기존 사용자 중심 흐름이 강화되며 신규 사용자 유입과 활동성이 지속적으로 감소하고 있다. 이는 구조 유지뿐 아니라 현대적 탐색 경험 개선의 필요성을 보여준다.</p></div></div></div></div></article>
+    <article class="ccard rv" style="--k:100ms"><div class="id"><div class="logo"><img src="img/logo-band.png" alt="네이버 밴드 로고"></div><div class="nm"><p class="k">폐쇄형 그룹 운영에 최적화된 플랫폼</p><p class="n">네이버 밴드</p></div></div>
+      <div class="sw"><div class="grp"><p class="lab">Strength</p><div class="its"><div class="it"><p class="t">운영자 관리 경험이 체계적이에요.</p><p class="d">일정과 공지 등 운영 기능이 하나의 흐름 안에서 유기적으로 연결되어 있다. 이는 대형 커뮤니티 환경에서도 관리자 중심 UX 최적화가 중요함을 보여준다.</p></div><div class="it"><p class="t">폐쇄형 관계 형성이 안정적이에요.</p><p class="d">초대 기반의 폐쇄형 구조를 통해 사용자 간 신뢰도 높은 커뮤니티 경험을 제공한다. 이는 기존 커뮤니티의 결속력과 소속감 유지 필요성을 시사한다.</p></div></div></div><div class="grp"><p class="lab w">Weakness</p><div class="its"><div class="it"><p class="t">세대 확장성이 낮아지고 있어요.</p><p class="d">중장년층 중심의 사용자 구조가 고착화되며 젊은 세대 유입이 지속적으로 감소하고 있다. 이는 세대별 사용 경험 개선 필요성을 보여주는 사례로 작용한다.</p></div><div class="it"><p class="t">모바일 동선 피로가 발생해요.</p><p class="d">반복적인 이동 과정과 복잡한 화면 전환으로 인해 사용 흐름이 자주 단절된다. 모바일 환경에서는 정보 접근보다 조작 피로가 먼저 발생하는 문제가 나타난다.</p></div></div></div></div></article>
+    <article class="ccard rv" style="--k:200ms"><div class="id"><div class="logo"><img src="img/logo-discord.png" alt="디스코드 로고"></div><div class="nm"><p class="k">실시간 소통과 개인화에 특화된 커뮤니티</p><p class="n">디스코드</p></div></div>
+      <div class="sw"><div class="grp"><p class="lab">Strength</p><div class="its"><div class="it"><p class="t">실시간 반응성이 뛰어나요.</p><p class="d">음성 채널과 빠른 메시지 흐름을 기반으로 즉각적인 상호작용 경험을 제공한다. 최근 사용자들이 빠른 반응성과 참여 경험을 중요하게 여긴다는 점을 보여준다.</p></div><div class="it"><p class="t">커뮤니티 자유도가 높아요.</p><p class="d">채널 구조와 기능을 목적에 따라 자유롭게 구성할 수 있어 운영 방식 최적화가 가능하다. 이는 개인화된 탐색 경험 중요성이 커지고 있음을 보여준다.</p></div></div></div><div class="grp"><p class="lab w">Weakness</p><div class="its"><div class="it"><p class="t">정보 아카이빙이 어려워요.</p><p class="d">메시지 흐름이 매우 빠르기 때문에 원하는 정보를 다시 탐색하거나 장기적으로 축적하기 어렵다. 이는 게시판 기반 정보 구조의 필요성을 반대로 보여주는 사례다.</p></div><div class="it"><p class="t">기능 복잡도가 지나치게 높아요.</p><p class="d">다양한 기능과 설정 구조로 인해 초기 학습 피로도가 높은 편이다. 커뮤니티 규모가 커질수록 인터페이스 복잡도 역시 빠르게 증가하는 모습을 보인다.</p></div></div></div></div></article>
+    <article class="ccard rv" style="--k:300ms"><div class="id"><div class="logo bd"><img src="img/logo-everytime.png" alt="에브리타임 로고"></div><div class="nm"><p class="k">대학생 타겟의 초고밀도 익명 커뮤니티</p><p class="n">에브리타임</p></div></div>
+      <div class="sw"><div class="grp"><p class="lab">Strength</p><div class="its"><div class="it"><p class="t">실시간 커뮤니티 활성도가 높아요.</p><p class="d">동일한 소속 기반 사용자들이 빠르게 반응하고 소통하는 구조가 형성되어 있다. 이는 젊은 세대가 즉각적인 참여 경험을 중요하게 여긴다는 점을 보여준다.</p></div><div class="it"><p class="t">타겟 경험 설계가 명확해요.</p><p class="d">대학생 사용자에 최적화된 정보 구조와 콘텐츠 흐름을 통해 높은 서비스 집중도를 유지하고 있다. 이는 목적 기반 UX 설계 중요성을 보여주는 사례로 작용한다.</p></div></div></div><div class="grp"><p class="lab w">Weakness</p><div class="its"><div class="it"><p class="t">익명 기반 피로도가 높아요.</p><p class="d">과도한 익명성은 공격적인 표현과 갈등을 유발하며 사용자 피로도를 높인다. 이는 커뮤니티 활성화뿐 아니라 건강한 운영 구조 설계 중요성을 보여준다.</p></div><div class="it"><p class="t">가입 접근성이 제한적이에요.</p><p class="d">학교 인증 중심 가입 절차는 강한 폐쇄성을 형성하지만 신규 사용자 접근성을 제한한다. 이는 커뮤니티 신뢰성과 개방성 균형의 중요성을 보여준다.</p></div></div></div></div></article>
+  </div>
+</section>
+
+
+<!-- 09 Benchmarking -->
+<section class="lsec lt" style="margin-top:224px">
+  <div class="blk">
+    <p class="num rv">09</p>
+    <div class="body">
+      <p class="eyebrow rv">Benchmarking</p>
+      <div class="hrow"><p class="h48 rv">우리의 서비스와<br>직접 비교했어요.</p><p class="b20 just rv" style="--k:120ms">각 커뮤니티 플랫폼은 정보 아카이빙, 실시간 소통, 폐쇄형 관계 형성 등 서로 다른 사용자 경험을 중심으로 발전 중이다. 일부는 활동성 강화에 집중하거나, 정보 축적 중심의 강점을 유지하며 차별화된 경험을 제공한다.</p></div>
+    </div>
+  </div>
+  <div class="bench">
+    <div class="box crit rv">
+      <div><p class="t">탐색성</p><p class="d">정보를 빠르게 찾을 수 있는가</p></div>
+      <div><p class="t">구조성</p><p class="d">정보가 체계적으로 축적되는가</p></div>
+      <div><p class="t">일관성</p><p class="d">정보 표현 방식이 일관되는가</p></div>
+      <div><p class="t k">앱 사용성</p><p class="d">모바일 사용 흐름이 직관적인가</p></div>
+      <div><p class="t k">피로도</p><p class="d">앱 사용으로 인한 피로도가 낮은가</p></div>
+    </div>
+    <div class="box mtx rv" data-chart style="--k:100ms" aria-label="플랫폼별 평가표"><div class="h" style="grid-area:1/2">탐색성</div><div class="h" style="grid-area:1/3">구조성</div><div class="h" style="grid-area:1/4">일관성</div><div class="h k" style="grid-area:1/5">앱 사용성</div><div class="h k" style="grid-area:1/6">피로도</div><div class="lg bd" style="grid-area:2/1"><img src="img/logo-naver-cafe.png" alt="네이버 카페"></div><img class="c" src="img/bm/r2c2.svg" alt="" style="grid-area:2/2;--k:0ms"><img class="c" src="img/bm/r2c3.svg" alt="" style="grid-area:2/3;--k:50ms"><img class="c" src="img/bm/r2c4.svg" alt="" style="grid-area:2/4;--k:100ms"><img class="c" src="img/bm/r2c5.svg" alt="" style="grid-area:2/5;--k:150ms"><img class="c" src="img/bm/r2c6.svg" alt="" style="grid-area:2/6;--k:200ms"><div class="lg bd" style="grid-area:3/1"><img class="in" src="img/logo-daum-cafe.png" alt="다음 카페"></div><img class="c" src="img/bm/r3c2.svg" alt="" style="grid-area:3/2;--k:120ms"><img class="c" src="img/bm/r3c3.svg" alt="" style="grid-area:3/3;--k:170ms"><img class="c" src="img/bm/r3c4.svg" alt="" style="grid-area:3/4;--k:220ms"><img class="c" src="img/bm/r3c5.svg" alt="" style="grid-area:3/5;--k:270ms"><img class="c" src="img/bm/r3c6.svg" alt="" style="grid-area:3/6;--k:320ms"><div class="lg" style="grid-area:4/1"><img src="img/logo-band.png" alt="네이버 밴드"></div><img class="c" src="img/bm/r4c2.svg" alt="" style="grid-area:4/2;--k:240ms"><img class="c" src="img/bm/r4c3.svg" alt="" style="grid-area:4/3;--k:290ms"><img class="c" src="img/bm/r4c4.svg" alt="" style="grid-area:4/4;--k:340ms"><img class="c" src="img/bm/r4c5.svg" alt="" style="grid-area:4/5;--k:390ms"><img class="c" src="img/bm/r4c6.svg" alt="" style="grid-area:4/6;--k:440ms"><div class="lg" style="grid-area:5/1"><img src="img/logo-discord.png" alt="디스코드"></div><img class="c" src="img/bm/r5c2.svg" alt="" style="grid-area:5/2;--k:360ms"><img class="c" src="img/bm/r5c3.svg" alt="" style="grid-area:5/3;--k:410ms"><img class="c" src="img/bm/r5c4.svg" alt="" style="grid-area:5/4;--k:460ms"><img class="c" src="img/bm/r5c5.svg" alt="" style="grid-area:5/5;--k:510ms"><img class="c" src="img/bm/r5c6.svg" alt="" style="grid-area:5/6;--k:560ms"><div class="lg bd" style="grid-area:6/1"><img src="img/logo-everytime.png" alt="에브리타임"></div><img class="c" src="img/bm/r6c2.svg" alt="" style="grid-area:6/2;--k:480ms"><img class="c" src="img/bm/r6c3.svg" alt="" style="grid-area:6/3;--k:530ms"><img class="c" src="img/bm/r6c4.svg" alt="" style="grid-area:6/4;--k:580ms"><img class="c" src="img/bm/r6c5.svg" alt="" style="grid-area:6/5;--k:630ms"><img class="c" src="img/bm/r6c6.svg" alt="" style="grid-area:6/6;--k:680ms"></div>
+    <div class="box map rv" id="map" style="--k:200ms" aria-label="포지셔닝 맵: 네이버 카페를 탐색 경험, 자율 중심의 As-Is에서 반응 경험, 구조 중심의 To-Be로 옮긴다">
+      <img src="img/bm/axis-x.svg" alt="" style="left:85px;top:293.32px;width:518px;height:7.36px">
+      <img src="img/bm/axis-y.svg" alt="" style="left:84px;top:293.32px;width:518px;height:7.36px;transform:rotate(-90deg)">
+      <img src="img/bm/diag-a.svg" alt="" style="left:84px;top:296.5px;width:518px;height:1px;transform:rotate(-45deg)">
+      <img src="img/bm/diag-b.svg" alt="" style="left:84px;top:296.5px;width:518px;height:1px;transform:rotate(-135deg)">
+      <img src="img/bm/ring-outer.png" alt="" style="left:103.92px;top:56.88px;width:480.25px;height:480.25px;opacity:.4">
+      <img src="img/bm/ring-inner.png" alt="" style="left:222.41px;top:176.41px;width:241.17px;height:241.17px;opacity:.8">
+      <img src="img/bm/ring-mid.png" alt="" style="left:163.69px;top:117.69px;width:358.62px;height:358.62px;opacity:.6">
+      <img class="trail" src="img/bm/trail.svg" alt="" style="left:230px;top:65px;width:282px;height:194px">
+      <p class="lb" style="left:349px;top:571.5px;translate:-50% -50%">자율 중심</p>
+      <p class="lb" style="left:349px;top:20.5px;translate:-50% -50%">구조 중심</p>
+      <p class="lb" style="left:73px;top:295.5px;translate:-100% -50%">탐색 경험</p>
+      <p class="lb" style="left:613px;top:295.5px;translate:0 -50%">반응 경험</p>
+      <p class="sm" style="left:628px;top:550px">커뮤니티 이용 방식</p><p class="sm" style="left:628px;top:572px">커뮤니티 운영 구조</p>
+      <p class="ar" style="left:569px;top:549.5px">↔</p><p class="ar" style="left:569px;top:571.5px">↕</p>
+      <div class="lo bd" style="left:115px;top:95px"><img class="in" src="img/logo-daum-cafe.png" alt="다음 카페"></div>
+      <div class="lo" style="left:185px;top:334px"><img src="img/logo-band.png" alt="네이버 밴드"></div>
+      <div class="lo" style="left:513px;top:427px"><img src="img/logo-discord.png" alt="디스코드"></div>
+      <div class="lo bd" style="left:453px;top:301px"><img src="img/logo-everytime.png" alt="에브리타임"></div>
+      <img class="glow" src="img/bm/glow.svg" alt="" style="left:339px;top:-.85px;width:240px;height:241.7px">
+      <div class="ghost"><img src="img/logo-naver-cafe.png" alt=""></div>
+      <div class="mover"><img src="img/logo-naver-cafe.png" alt="네이버 카페"></div>
+      <div class="chip2 tobe" style="left:429px;top:64px">To-Be</div>
+      <div class="chip2" style="left:248px;top:167px">As-Is</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 10 Persona & Journey Map -->
+<section class="lsec lt" style="margin-top:224px">
+  <div class="blk">
+    <p class="num rv">10</p>
+    <div class="body">
+      <p class="eyebrow rv">Persona &amp; Journey Map</p>
+      <p class="h48 rv">페르소나의 사용 패턴 속에서<br>문제 발생 지점을 도출합니다.</p>
+    </div>
+  </div>
+  <div class="pjs"><div class="pj rv" style="--k:0ms"><div class="photo"><img src="img/persona-main.png" alt="메인 페르소나 김서연" style="left:-40.81%;top:-9.67%;width:211.54%;height:132.39%"></div><p class="tag">Main Persona</p><div class="who"><b>김서연</b><span>25세 디자인 전공 대학생</span></div><p class="say">정확한 정보를 빠르게 찾고,<br>필요한 건 내 방식대로 정리하고 싶어요.</p><div class="chips"><p>정보 탐색 중심</p><p>주 게시판 재접근</p><p>빠른 정보 소비</p></div><div class="story"><div><p class="lab">Persona Story</p><p class="b20">디자인, 학업 관련 정보를 찾기 위해 여러 대형 카페를 반복적으로 이용한다. 필요한 게시판과 게시글을 빠르게 탐색하는 사용 비중이 높으며, 최근 읽은 게시글이나 자주 방문하는 게시판에 반복적으로 접근하는 패턴이 많다.</p></div><div><p class="lab">Pain Points</p><ul><li>추천 게시글 중심 홈 구조</li><li>반복적인 게시판 탐색</li><li>리스트별 정보 표현 차이</li></ul></div><div><p class="lab">Needs</p><ul><li>주 사용 흐름 우선 노출</li><li>빠른 게시판 재접근</li><li>일관된 정보 구조</li></ul></div></div><img src="img/pj/step.svg" alt="" style="left:643px;top:226px;width:189.27px;height:43px"><p class="st" style="left:659px">관심 정보 탐색</p><img src="img/pj/step.svg" alt="" style="left:846px;top:226px;width:189.27px;height:43px"><p class="st" style="left:862px">카페 및 게시판 진입</p><img src="img/pj/step.svg" alt="" style="left:1049px;top:226px;width:189.27px;height:43px"><p class="st" style="left:1065px">게시글 탐색 및 소비</p><img src="img/pj/step.svg" alt="" style="left:1252px;top:226px;width:189.27px;height:43px"><p class="st" style="left:1268px">저장 및 관리</p><img src="img/pj/step-last.svg" alt="" style="left:1455px;top:226px;width:195px;height:43px"><p class="st" style="left:1471px">댓글 및 참여</p><p class="lab rl" style="top:242px">Step</p><p class="lab rl" style="top:311px">Feeling</p><p class="lab rl" style="top:592px">Pain point</p><p class="lab rl" style="top:694px">Solution</p><img src="img/pj/rule.svg" alt="" style="left:643px;top:410px;width:1007px;height:1px"><img src="img/pj/rule.svg" alt="" style="left:643px;top:347px;width:1007px;height:1px"><img src="img/pj/rule.svg" alt="" style="left:643px;top:473px;width:1007px;height:1px"><img src="img/pj/rule-strong.svg" alt="" style="left:643px;top:283px;width:1007px;height:2px"><img src="img/pj/rule-strong.svg" alt="" style="left:643px;top:535px;width:1007px;height:2px"><img class="curve" src="img/pj/main-area.svg" alt="" style="top:345px;height:190px"><img class="curve" src="img/pj/main-line.svg" alt="" style="top:344.49px;height:141.71px"><p class="bub" style="left:662px;top:306px;--k:600ms">레퍼런스만 빨리 보고 싶은데...</p><p class="bub" style="left:870px;top:432px;--k:850ms">왜 게시판이 또 나뉘어 있지?</p><p class="bub" style="left:1082px;top:432px;--k:1100ms">아까 봤던 글 어디 갔지...</p><p class="bub" style="left:1263px;top:369px;--k:1350ms">정보 기준이 다 달라서 보기 불편해</p><p class="bub" style="left:1488px;top:369px;--k:1600ms">댓글 흐름이 좀 복잡한데</p><i class="dt" style="left:735px;top:342px;--k:500ms"></i><i class="dt" style="left:938px;top:468px;--k:750ms"></i><i class="dt" style="left:1141px;top:468px;--k:1000ms"></i><i class="dt" style="left:1344px;top:405px;--k:1250ms"></i><i class="dt" style="left:1547px;top:405px;--k:1500ms"></i><p class="pt2" style="left:944.5px">반복적인<br>동일 게시판 탐색</p><p class="so" style="left:944.5px">즐겨찾는 게시판<br>우선 노출</p><p class="pt2" style="left:1147.5px">비일관적인<br>메타데이터 구조</p><p class="so" style="left:1147.5px">게시글<br>메타데이터 통일</p><p class="pt2" style="left:1350.5px">최근 읽은 게시글<br>접근 어려움</p><p class="so" style="left:1350.5px">게시글 이어보기<br>기능 제공</p><p class="pt2" style="left:1553.5px">댓글, 대댓글의<br>시각적 구분 약함</p><p class="so" style="left:1553.5px">댓글 위계구조 질서<br>시각 강화</p></div><div class="pj rv" style="--k:120ms"><div class="photo"><img src="img/persona-sub.png" alt="서브 페르소나 이정훈" style="left:-70.22%;top:-13.03%;width:207.42%;height:129.81%"></div><p class="tag sub">Sub Persona</p><div class="who"><b>이정훈</b><span>38세 IT 업계 직장인</span></div><p class="say">필요한 정보만 빠르게 찾고,<br>정리해서 다시 보고 싶어요.</p><div class="chips"><p>게시글 저장 중심</p><p>모바일 정보 탐색</p><p>카페 반복 방문</p></div><div class="story"><div><p class="lab">Persona Story</p><p class="b20">취미, 재테크, 자동차 카페를 중심으로 네이버 카페를 꾸준히 이용하고 있다. 필요한 정보를 검색하거나 저장해두는 목적형 사용 비중이 높으며, 모바일 환경에서 복잡한 게시판 구조와 높은 정보 밀도로 인해 피로를 자주 느끼고 있다.</p></div><div><p class="lab">Pain Points</p><ul><li>높은 시각적 정보 밀도</li><li>긴 게시판 탐색 구조</li><li>복잡한 댓글 흐름 인지</li></ul></div><div><p class="lab">Needs</p><ul><li>간결한 모바일 정보 구조</li><li>빠른 정보 스캔</li><li>명확한 댓글 위계구조</li></ul></div></div><img src="img/pj/step.svg" alt="" style="left:643px;top:226px;width:189.27px;height:43px"><p class="st" style="left:659px">관심 정보 탐색</p><img src="img/pj/step.svg" alt="" style="left:846px;top:226px;width:189.27px;height:43px"><p class="st" style="left:862px">카페 및 게시판 진입</p><img src="img/pj/step.svg" alt="" style="left:1049px;top:226px;width:189.27px;height:43px"><p class="st" style="left:1065px">게시글 탐색 및 소비</p><img src="img/pj/step.svg" alt="" style="left:1252px;top:226px;width:189.27px;height:43px"><p class="st" style="left:1268px">저장 및 관리</p><img src="img/pj/step-last.svg" alt="" style="left:1455px;top:226px;width:195px;height:43px"><p class="st" style="left:1471px">댓글 및 참여</p><p class="lab rl" style="top:242px">Step</p><p class="lab rl" style="top:311px">Feeling</p><p class="lab rl" style="top:592px">Pain point</p><p class="lab rl" style="top:694px">Solution</p><img src="img/pj/rule.svg" alt="" style="left:643px;top:410px;width:1007px;height:1px"><img src="img/pj/rule.svg" alt="" style="left:643px;top:347px;width:1007px;height:1px"><img src="img/pj/rule.svg" alt="" style="left:643px;top:473px;width:1007px;height:1px"><img src="img/pj/rule-strong.svg" alt="" style="left:643px;top:283px;width:1007px;height:2px"><img src="img/pj/rule-strong.svg" alt="" style="left:643px;top:535px;width:1007px;height:2px"><img class="curve" src="img/pj/sub-area.svg" alt="" style="top:405.34px;height:129.66px"><img class="curve" src="img/pj/sub-line.svg" alt="" style="top:404.84px;height:77.87px"><p class="bub" style="left:676px;top:369px;--k:600ms">필요한 것만 빨리 봐야지</p><p class="bub" style="left:875px;top:432px;--k:850ms">추천 글이 왜 이렇게 많지?</p><p class="bub" style="left:1094px;top:432px;--k:1100ms">게시판이 너무 길다</p><p class="bub" style="left:1279px;top:369px;--k:1350ms">저장한 글 다시 찾기 어렵네</p><p class="bub" style="left:1487px;top:369px;--k:1600ms">답글 관계가 바로 안 보여</p><i class="dt" style="left:735px;top:405px;--k:500ms"></i><i class="dt" style="left:938px;top:468px;--k:750ms"></i><i class="dt" style="left:1141px;top:468px;--k:1000ms"></i><i class="dt" style="left:1344px;top:405px;--k:1250ms"></i><i class="dt" style="left:1547px;top:405px;--k:1500ms"></i><p class="pt2" style="left:944.5px">높은 탐색 피로</p><p class="so" style="left:944.5px">게시판 섹션 구조 재정렬</p><p class="pt2" style="left:1147.5px">과도한 추천 콘텐츠 노출</p><p class="so" style="left:1147.5px">사용자 중심 홈 구조 제공</p><p class="pt2" style="left:1350.5px">분산된 기록 관리 구조</p><p class="so" style="left:1350.5px">최근 활동 흐름 통합</p><p class="pt2" style="left:1553.5px">댓글 구조 가독성 부족</p><p class="so" style="left:1553.5px">댓글 구분선 및 depth 강화</p></div></div>
+</section>
+
+
+<!-- 11 Information Architecture -->
+<section class="lsec lt" style="margin-top:224px">
+  <div class="blk">
+    <p class="num rv">11</p>
+    <div class="body">
+      <p class="eyebrow rv">Information Architecture</p>
+      <p class="h48 rv">새로운 네이버 카페의<br>정보 구조를 소개합니다.</p>
+    </div>
+  </div>
+  <div class="ia" data-chart aria-label="정보 구조도"><div class="n d1" style="left:0px;top:66px;--k:0ms">홈</div><div class="n d1" style="left:286px;top:66px;--k:0ms">탐색</div><div class="n d1" style="left:572px;top:66px;--k:0ms">구독</div><div class="n d1" style="left:858px;top:66px;--k:0ms">내 소식</div><div class="n d1" style="left:1144px;top:66px;--k:0ms">채팅</div><div class="n d1" style="left:1430px;top:66px;--k:0ms">카페 만들기</div><div class="n d1" style="left:1430px;top:138px;--k:0ms">검색</div><div class="n d1" style="left:1430px;top:210px;--k:0ms">설정</div><div class="n d2" style="left:67px;top:138px;--k:250ms">내 카페</div><div class="n d2" style="left:353px;top:138px;--k:250ms">인기글</div><div class="n d2" style="left:67px;top:354px;--k:250ms">최근 방문 게시판</div><div class="n d2" style="left:353px;top:282px;--k:250ms">카테고리 탐색</div><div class="n d2" style="left:639px;top:210px;--k:250ms">구독 피드</div><div class="n d2" style="left:925px;top:210px;--k:250ms">댓글 및 답글 알림</div><div class="n d2" style="left:1211px;top:210px;--k:250ms">오픈 채팅</div><div class="n d2" style="left:353px;top:210px;--k:250ms">주변 이웃 카페</div><div class="n d2" style="left:639px;top:138px;--k:250ms">내 구독 카페</div><div class="n d2" style="left:925px;top:138px;--k:250ms">새 게시글 알림</div><div class="n d2" style="left:1211px;top:138px;--k:250ms">1:1 채팅</div><div class="n d2" style="left:67px;top:426px;--k:250ms">최근 읽은 게시글</div><div class="n d2" style="left:67px;top:570px;--k:250ms">AI 추천 콘텐츠</div><div class="n d3" style="left:117px;top:210px;--k:500ms">즐겨찾는 카페</div><div class="n d3" style="left:117px;top:282px;--k:500ms">전체 카페</div><div class="n d3" style="left:117px;top:498px;--k:500ms">이어보기</div><div class="n d3" style="left:117px;top:642px;--k:500ms">AI 추천 게시글</div><div class="n d3" style="left:117px;top:714px;--k:500ms">광고 콘텐츠</div><i class="ln h g" style="left:33px;top:168px;width:34px;--k:250ms"></i><i class="ln h g" style="left:33px;top:384px;width:34px;--k:250ms"></i><i class="ln h g" style="left:319px;top:167px;width:34px;--k:250ms"></i><i class="ln h g" style="left:605px;top:167px;width:34px;--k:250ms"></i><i class="ln h g" style="left:891px;top:167px;width:34px;--k:250ms"></i><i class="ln h g" style="left:1177px;top:167px;width:34px;--k:250ms"></i><i class="ln h " style="left:92px;top:240px;width:25px;--k:500ms"></i><i class="ln h " style="left:92px;top:672px;width:25px;--k:500ms"></i><i class="ln h g" style="left:33px;top:456px;width:34px;--k:250ms"></i><i class="ln h g" style="left:319px;top:239px;width:34px;--k:250ms"></i><i class="ln h g" style="left:605px;top:239px;width:34px;--k:250ms"></i><i class="ln h g" style="left:891px;top:239px;width:34px;--k:250ms"></i><i class="ln h g" style="left:1177px;top:239px;width:34px;--k:250ms"></i><i class="ln h g" style="left:319px;top:311px;width:34px;--k:250ms"></i><i class="ln h " style="left:92px;top:312px;width:25px;--k:500ms"></i><i class="ln h " style="left:92px;top:744px;width:25px;--k:500ms"></i><i class="ln h " style="left:92px;top:527px;width:25px;--k:500ms"></i><i class="ln h g" style="left:33px;top:599px;width:34px;--k:250ms"></i><i class="ln h g" style="left:127px;top:33px;width:1156px;--k:250ms"></i><i class="ln v g" style="left:33px;top:127px;height:473px;--k:250ms"></i><i class="ln v " style="left:92px;top:198px;height:114px;--k:500ms"></i><i class="ln v " style="left:92px;top:486px;height:42px;--k:500ms"></i><i class="ln v " style="left:92px;top:630px;height:114px;--k:500ms"></i><i class="ln v g" style="left:319px;top:127px;height:186px;--k:250ms"></i><i class="ln v g" style="left:127px;top:34px;height:32px;--k:250ms"></i><i class="ln v g" style="left:416px;top:34px;height:32px;--k:250ms"></i><i class="ln v g" style="left:705px;top:34px;height:32px;--k:250ms"></i><i class="ln v g" style="left:994px;top:34px;height:32px;--k:250ms"></i><i class="ln v g" style="left:1283px;top:34px;height:32px;--k:250ms"></i><i class="ln v g" style="left:605px;top:127px;height:114px;--k:250ms"></i><i class="ln v g" style="left:891px;top:127px;height:114px;--k:250ms"></i><i class="ln v g" style="left:1181px;top:127px;height:114px;--k:250ms"></i><i class="dt g" style="left:27px;top:162px;--k:250ms"></i><i class="dt g" style="left:27px;top:378px;--k:250ms"></i><i class="dt g" style="left:313px;top:161px;--k:250ms"></i><i class="dt g" style="left:599px;top:161px;--k:250ms"></i><i class="dt g" style="left:885px;top:161px;--k:250ms"></i><i class="dt g" style="left:1174px;top:161px;--k:250ms"></i><i class="dt g" style="left:27px;top:450px;--k:250ms"></i><i class="dt g" style="left:313px;top:233px;--k:250ms"></i><i class="dt g" style="left:599px;top:233px;--k:250ms"></i><i class="dt g" style="left:885px;top:233px;--k:250ms"></i><i class="dt g" style="left:1174px;top:233px;--k:250ms"></i><i class="dt g" style="left:313px;top:305px;--k:250ms"></i><i class="dt g" style="left:27px;top:593px;--k:250ms"></i><i class="dt " style="left:86px;top:234px;--k:500ms"></i><i class="dt " style="left:86px;top:666px;--k:500ms"></i><i class="dt " style="left:86px;top:306px;--k:500ms"></i><i class="dt " style="left:86px;top:738px;--k:500ms"></i><i class="dt " style="left:86px;top:522px;--k:500ms"></i><p class="cap" style="left:608px;top:0px">Navigation Bar</p><p class="cap" style="left:1531px;top:0px">ETC.</p><div class="n d1 p" style="left:572px;top:497px;--k:0ms">카페 내부</div><div class="n d1 p" style="left:858px;top:497px;--k:0ms">게시판</div><div class="n d1 p" style="left:1144px;top:497px;--k:0ms">게시글</div><div class="n d1 p" style="left:1430px;top:497px;--k:0ms">댓글</div><div class="n d2" style="left:639px;top:568px;--k:250ms">카페 홈</div><div class="n d2" style="left:925px;top:568px;--k:250ms">게시글 표시 형식</div><div class="n d2" style="left:1211px;top:568px;--k:250ms">게시글 내부</div><div class="n d2" style="left:1497px;top:568px;--k:250ms">댓글 리스트</div><div class="n d2" style="left:639px;top:856px;--k:250ms">게시판 사이드바</div><div class="n d3" style="left:689px;top:712px;--k:500ms">공지사항</div><div class="n d3" style="left:975px;top:712px;--k:500ms">피드형</div><div class="n d3" style="left:1261px;top:712px;--k:500ms">AI 게시글 요약</div><div class="n d3" style="left:1547px;top:712px;--k:500ms">대댓글</div><div class="n d3" style="left:689px;top:928px;--k:500ms">즐겨찾는 게시판</div><div class="n d3" style="left:689px;top:784px;--k:500ms">게시글</div><div class="n d3" style="left:975px;top:784px;--k:500ms">앨범형</div><div class="n d3" style="left:1261px;top:784px;--k:500ms">본문</div><div class="n d3" style="left:689px;top:1000px;--k:500ms">최근 방문 게시판</div><div class="n d3" style="left:689px;top:640px;--k:500ms">카페 소개</div><div class="n d3" style="left:975px;top:640px;--k:500ms">목록형</div><div class="n d3" style="left:1261px;top:640px;--k:500ms">게시글 메타데이터</div><div class="n d3" style="left:1547px;top:640px;--k:500ms">댓글</div><div class="n d3" style="left:689px;top:1072px;--k:500ms">나의 게시판 그룹</div><div class="n d3" style="left:689px;top:1144px;--k:500ms">전체 게시판</div><i class="ln h " style="left:664px;top:670px;width:25px;--k:500ms"></i><i class="ln h " style="left:664px;top:958px;width:25px;--k:500ms"></i><i class="ln h " style="left:664px;top:742px;width:25px;--k:500ms"></i><i class="ln h " style="left:664px;top:1030px;width:25px;--k:500ms"></i><i class="ln h " style="left:664px;top:814px;width:25px;--k:500ms"></i><i class="ln h " style="left:664px;top:1102px;width:25px;--k:500ms"></i><i class="ln h " style="left:664px;top:1174px;width:25px;--k:500ms"></i><i class="ln h " style="left:950px;top:670px;width:25px;--k:500ms"></i><i class="ln h " style="left:950px;top:742px;width:25px;--k:500ms"></i><i class="ln h " style="left:950px;top:814px;width:25px;--k:500ms"></i><i class="ln h " style="left:1236px;top:670px;width:25px;--k:500ms"></i><i class="ln h " style="left:1236px;top:742px;width:25px;--k:500ms"></i><i class="ln h " style="left:1236px;top:814px;width:25px;--k:500ms"></i><i class="ln h " style="left:1522px;top:670px;width:25px;--k:500ms"></i><i class="ln h " style="left:1522px;top:742px;width:25px;--k:500ms"></i><i class="ln h p" style="left:605px;top:885px;width:34px;--k:250ms"></i><i class="ln h p" style="left:605px;top:597px;width:34px;--k:250ms"></i><i class="ln h p" style="left:891px;top:597px;width:34px;--k:250ms"></i><i class="ln h p" style="left:1177px;top:597px;width:34px;--k:250ms"></i><i class="ln h p" style="left:1463px;top:597px;width:34px;--k:250ms"></i><i class="ln h p" style="left:698px;top:464px;width:868px;--k:250ms"></i><i class="ln v " style="left:664px;top:628px;height:187px;--k:500ms"></i><i class="ln v " style="left:950px;top:628px;height:187px;--k:500ms"></i><i class="ln v " style="left:1236px;top:628px;height:187px;--k:500ms"></i><i class="ln v " style="left:1522px;top:628px;height:115px;--k:500ms"></i><i class="ln v " style="left:664px;top:916px;height:258px;--k:500ms"></i><i class="ln v p" style="left:605px;top:557px;height:329px;--k:250ms"></i><i class="ln v p" style="left:891px;top:557px;height:34px;--k:250ms"></i><i class="ln v p" style="left:1177px;top:557px;height:34px;--k:250ms"></i><i class="ln v p" style="left:1463px;top:557px;height:34px;--k:250ms"></i><i class="ln v p" style="left:698px;top:465px;height:32px;--k:250ms"></i><i class="ln v p" style="left:987px;top:465px;height:32px;--k:250ms"></i><i class="ln v p" style="left:1276px;top:465px;height:32px;--k:250ms"></i><i class="ln v p" style="left:1565px;top:465px;height:32px;--k:250ms"></i><i class="dt p" style="left:599px;top:879px;--k:250ms"></i><i class="dt p" style="left:599px;top:591px;--k:250ms"></i><i class="dt p" style="left:885px;top:591px;--k:250ms"></i><i class="dt p" style="left:1171px;top:591px;--k:250ms"></i><i class="dt p" style="left:1457px;top:591px;--k:250ms"></i><i class="dt " style="left:658px;top:664px;--k:500ms"></i><i class="dt " style="left:944px;top:664px;--k:500ms"></i><i class="dt " style="left:1230px;top:664px;--k:500ms"></i><i class="dt " style="left:1516px;top:664px;--k:500ms"></i><i class="dt " style="left:658px;top:952px;--k:500ms"></i><i class="dt " style="left:658px;top:736px;--k:500ms"></i><i class="dt " style="left:944px;top:736px;--k:500ms"></i><i class="dt " style="left:1230px;top:736px;--k:500ms"></i><i class="dt " style="left:1516px;top:736px;--k:500ms"></i><i class="dt " style="left:658px;top:1024px;--k:500ms"></i><i class="dt " style="left:658px;top:808px;--k:500ms"></i><i class="dt " style="left:944px;top:808px;--k:500ms"></i><i class="dt " style="left:1230px;top:808px;--k:500ms"></i><i class="dt " style="left:658px;top:1096px;--k:500ms"></i><i class="dt " style="left:658px;top:1168px;--k:500ms"></i><p class="cap" style="left:1032px;top:431px">Contents Flow</p><div class="legend2" style="left:1398px;top:968px"><div class="n d1 p" style="--k:700ms">1Depth</div><div class="n d2" style="--k:700ms">2Depth</div><div class="n d3" style="--k:700ms">3Depth</div></div></div>
+</section>
+
+
+<!-- 잔디 띠: 개선 요약 -->
+<section class="field" style="margin-top:224px">
+  <img class="bgi" data-par="120" src="img/field.jpg" alt="">
+  <div class="row">
+    <div class="fcard rv"><div class="in2"><div class="ob"><img src="img/obj-folders.png" alt=""></div><div class="tx"><p class="t32b">개인화 맞춤 탐색</p><p class="b20">사용자가 게시판을 즐겨찾기하거나 직접 그룹화하여<br>자신만의 탐색 구조를 구성할 수 있도록 개선했습니다.</p></div></div></div>
+    <div class="fcard rv" style="--k:120ms"><div class="in2"><div class="ob" style="--fd:-1.6s"><img src="img/obj-magazine.png" alt="" style="left:-27.79%;width:150%"></div><div class="tx"><p class="t32b">새 콘텐츠 발견 지점</p><p class="b20">공지사항, 읽지 않은 새 글 등 콘텐츠 중심 진입점을 제공해<br>게시판을 직접 탐색하지 않아도 정보를 발견하도록 개선했습니다.</p></div></div></div>
+    <div class="fcard rv" style="--k:240ms"><div class="in2"><div class="ob" style="--fd:-3.2s"><img src="img/obj-book.png" alt=""></div><div class="tx"><p class="t32b">반복 탐색 경로 감소</p><p class="b20">내가 읽던 게시글과 최근 방문 게시판을 통해<br>사용자의 탐색 과정 반복을 줄이고 흐름을 유지합니다.</p></div></div></div>
+  </div>
+</section>
+
+
+<!-- 12 Design System -->
+<section class="ds lt" style="margin-top:224px">
+  <div class="blk"><p class="num rv">12</p><div class="body"><p class="eyebrow rv">Design System</p></div></div>
+  <div class="row2">
+    <div class="col2" style="width:826px">
+      <p class="sub rv">Color</p>
+      <div class="col2">
+        <div class="sw rv" data-chart><div class="bar"><i class="w" style="background:#1b1b1b;--k:0ms"></i><i style="background:#202020;--k:40ms"></i><i style="background:#262626;--k:80ms"></i><i style="background:#3c3c3c;--k:120ms"></i><i style="background:#454545;--k:160ms"></i><i style="background:#5c5c5c;--k:200ms"></i><i style="background:#767676;--k:240ms"></i><i style="background:#9f9f9f;--k:280ms"></i><i style="background:#bdbdbd;--k:320ms"></i><i style="background:#d9d9d9;--k:360ms"></i><i style="background:#eaeaea;--k:400ms"></i><i class="w" style="background:#fff;box-shadow:inset 0 1px #eaeaea,inset -1px 0 #eaeaea,inset 0 -1px #eaeaea;border-radius:0 16px 16px 0;--k:440ms"></i></div>
+          <div class="lbs" style="width:754px"><div style="display:flex;gap:68px"><div class="lb" style="width:90px"><p>Black</p><p class="h">#1B1B1B</p></div><div class="lb" style="width:151px"><p>Gray</p><p class="h">#EAEAEA ~ #202020</p></div></div><div class="lb" style="width:85px"><p>White</p><p class="h">#FFFFFF</p></div></div></div>
+        <div class="sw rv" data-chart><div class="bar"><i style="background:#00de5a;--k:0ms"></i><i class="w" style="background:#e3ffee;--k:80ms"></i><i class="w" style="background:#27c97b;--k:160ms"></i><i class="w" style="background:#03c75a;--k:240ms"></i></div>
+          <div class="lbs" style="width:735px"><div class="lb" style="gap:12px"><p>NaverPay Green</p><p class="h">#00DE5A</p><p class="c">배경이 어두운 영역에 사용합니다.</p></div>
+            <div style="display:flex;justify-content:space-between;width:380px"><div class="lb" style="gap:12px"><p>Soft</p><p class="h">#E3FFEE</p></div><div class="lb" style="gap:12px"><p>Muted</p><p class="h">#27C97B</p></div><div class="lb" style="gap:12px;width:62px"><p style="white-space:nowrap">Naver Green</p><p class="h">#03C75A</p><p class="c">배경이 밝은 영역에 사용합니다.</p></div></div></div></div>
+      </div>
+    </div>
+    <div class="col2 typo">
+      <p class="sub rv">Typography</p>
+      <div class="col2">
+        <p class="big rv"><span class="green" style="color:var(--ngreen)">프리텐다드</span><br>정보는 더 빠르게, 탐색은 더 가볍게</p>
+        <div class="tbl rv"><p class="hd" style="left:0;top:0">Scale</p><p class="hd" style="left:424px;top:0">Weight</p><p class="hd" style="left:625px;top:0">Size</p><hr><p class="r" style="left:0px;top:51px;font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.3px">Headline</p><p class="r" style="left:424px;top:51px;font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.3px">SemiBold</p><p class="r" style="left:625px;top:51px;font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.3px">20pt</p><p class="r" style="left:0px;top:85px;font-weight:700;font-size:16px;line-height:1.3;letter-spacing:-.24px">Sub-Headline.1</p><p class="r" style="left:424px;top:85px;font-weight:700;font-size:16px;line-height:1.3;letter-spacing:-.24px">Bold</p><p class="r" style="left:625px;top:85px;font-weight:700;font-size:16px;line-height:1.3;letter-spacing:-.24px">16pt</p><p class="r" style="left:0px;top:116px;font-weight:400;font-size:16px;line-height:1.6;letter-spacing:-.48px">Body.1</p><p class="r" style="left:424px;top:116px;font-weight:400;font-size:16px;line-height:1.6;letter-spacing:-.48px">Medium</p><p class="r" style="left:625px;top:116px;font-weight:400;font-size:16px;line-height:1.6;letter-spacing:-.48px">16pt</p><p class="r" style="left:0px;top:147px;font-weight:400;font-size:14px;line-height:1.6;letter-spacing:-.42px">Body.2</p><p class="r" style="left:424px;top:147px;font-weight:400;font-size:14px;line-height:1.6;letter-spacing:-.42px">Medium</p><p class="r" style="left:625px;top:147px;font-weight:400;font-size:14px;line-height:1.6;letter-spacing:-.42px">14pt</p><p class="r" style="left:0px;top:177px;font-weight:400;font-size:12px;line-height:1.6;letter-spacing:-.36px">Caption.1</p><p class="r" style="left:424px;top:177px;font-weight:400;font-size:12px;line-height:1.6;letter-spacing:-.36px">Regular</p><p class="r" style="left:625px;top:177px;font-weight:400;font-size:12px;line-height:1.6;letter-spacing:-.36px">12pt</p><p class="r" style="left:0px;top:205px;font-weight:400;font-size:10px;line-height:1.6;letter-spacing:-.3px">Caption.2</p><p class="r" style="left:424px;top:205px;font-weight:400;font-size:10px;line-height:1.6;letter-spacing:-.3px">Regular</p><p class="r" style="left:625px;top:205px;font-weight:400;font-size:10px;line-height:1.6;letter-spacing:-.3px">10pt</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="col2">
+      <p class="sub rv">Grid System</p>
+      <div class="grid4 rv" data-chart>
+        <img src="img/ds/iphone17.png" alt="iPhone 17 프레임" style="left:23px;top:124px;width:450px;height:374px">
+        <div class="guide">
+          <i class="col" style="left:19px;width:79px;--k:200ms"></i><i class="col" style="left:114.5px;width:78px;--k:300ms"></i><i class="col" style="left:209px;width:79px;--k:400ms"></i><i class="col" style="left:304.5px;width:78px;--k:500ms"></i>
+          <p class="mm" style="left:59px;top:330px">78.5px</p><p class="mm" style="left:153.5px;top:330px">78.5px</p><p class="mm" style="left:248px;top:330px">78.5px</p><p class="mm" style="left:342.5px;top:330px">78.5px</p>
+          <img src="img/ds/gutter.svg" alt="" style="left:94.83px;top:103.33px;width:22.33px;height:5.33px"><img src="img/ds/margin.svg" alt="" style="left:-3.17px;top:57.33px;width:25.33px;height:5.33px">
+          <p class="mm s" style="left:9px;top:50.5px">20</p><p class="mm s" style="left:106.5px;top:98.5px">16</p>
+        </div>
+        <p class="k t" style="left:247px;top:53.5px">Device</p><p class="k s" style="left:247.5px;top:80.5px">iPhone 17</p>
+        <p class="k t" style="left:698px;top:53.5px">Layout Guide</p><p class="k s" style="left:698px;top:80.5px">Count: 4 / Margin: 20 / Gutter: 16</p>
+      </div>
+    </div>
+    <div class="col2" style="width:683px">
+      <p class="sub rv">Mood Board</p>
+      <div class="mood rv">
+        <div style="left:0;top:-95px;width:337px;height:688px;clip-path:inset(95px 0 0 0)"><img src="img/ds/mood-a.jpg" alt="초록 글자가 크게 인쇄된 잡지 지면"></div>
+        <div style="right:0;top:0;width:336px;height:498px"><img src="img/ds/mood-b.png" alt="초록 창문에 야자수 그림자가 드리운 흰 벽"></div>
+        <div style="left:0;top:255px;width:337px;height:243px"><img src="img/ds/mood-c.jpg" alt="초록빛 붓 터치"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 13 Wireframe (검은 판 시작) -->
+<section class="dk" id="dk">
+  <div class="hd2"><p class="num rv">13</p><p class="eyebrow rv">Wireframe</p></div>
+  <div class="wf" data-chart aria-label="와이어프레임: 메인 화면부터 댓글창 확장까지 다섯 단계">
+    <div class="st" style="left:97px;top:44px;width:311.32px;--k:0ms"><p class="lab"><b>1</b>메인 화면</p><img src="img/wf/home.png" alt="메인 화면 와이어프레임"></div>
+    <div class="st" style="left:440px;top:110px;width:311.32px;--k:250ms"><p class="lab"><b>2</b>카페 진입</p><img src="img/wf/cafe.png" alt="카페 진입 와이어프레임"></div>
+    <div class="st" style="left:783px;top:176px;width:311.58px;--k:500ms"><p class="lab"><b>3</b>사이드바 확장</p><div class="stack"><img src="img/wf/cafe.png" alt="" style="height:1277.23px;object-fit:cover;object-position:top"><img class="sb" src="img/wf/sidebar.png" alt="사이드바를 펼친 와이어프레임" style="height:1277.23px"></div></div>
+    <div class="st" style="left:1126px;top:242px;width:312.44px;--k:750ms"><p class="lab"><b>4</b>게시글 진입</p><img src="img/wf/post.png" alt="게시글 와이어프레임"></div>
+    <div class="st" style="left:1469px;top:308px;width:312px;--k:1000ms"><p class="lab"><b>5</b>댓글창 확장</p><img src="img/wf/comments.png" alt="댓글창 와이어프레임" style="height:586.88px"></div>
+    <div class="dim"></div>
+    <img class="lk" src="img/wf/link1.svg" alt="" style="left:196px;top:55px;width:258.67px;height:37.67px;--k:200ms">
+    <img class="lk" src="img/wf/link2.svg" alt="" style="left:539px;top:121px;width:258.67px;height:37.67px;--k:450ms">
+    <img class="lk" src="img/wf/link3.svg" alt="" style="left:909px;top:187px;width:231.67px;height:37.67px;--k:700ms">
+    <img class="lk" src="img/wf/link4.svg" alt="" style="left:1238px;top:253px;width:245.67px;height:37.67px;--k:950ms">
+  </div>
+</section>
+
+
+<!-- 14 UI Kit ~ 마무리 전: 검은 판 나머지 -->
+<section class="dkb" id="dkb">
+  <div class="hd2" style="top:0"><p class="num rv">14</p><p class="eyebrow rv">UI Kit</p></div>
+  <img class="im rv" src="img/kit/board.png" alt="UI 키트: 내비게이션, 배너, 아이콘, 게시판, 게시글, 댓글 등 네이버 카페 컴포넌트 모음" style="left:0;top:113px;width:1920px;height:1771px">
+  <div style="left:534px;top:568px"><div class="fav" data-fav aria-label="즐겨찾는 게시판 컴포넌트"><div class="hd"><b>즐겨찾는 게시판</b><span>관리</span></div><div class="vp"><div class="tr"><div class="pg"><div class="row"><div><p class="n">레퍼런스</p><p class="m">Creative Workers Club・1시간 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">UX/UI</p><p class="m">Creative Workers Club・3시간 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">포트폴리오</p><p class="m">Creative Workers Club・4일 전</p></div><img src="img/rd/star.svg" alt=""></div></div><div class="pg"><div class="row"><div><p class="n">사진 아카이브</p><p class="m">Archive Society・18분 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">관찰 일지</p><p class="m">Archive Society・어제</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">독서 기록</p><p class="m">Slow Living Journal・26. 06. 03</p></div><img src="img/rd/star.svg" alt=""></div></div><div class="pg"><div class="row"><div><p class="n">개인 에세이</p><p class="m">Slow Living Journal・2일 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">프로젝트 구인</p><p class="m">Future Makers・7시간 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">공모전</p><p class="m">Future Makers・42분 전</p></div><img src="img/rd/star.svg" alt=""></div></div><div class="pg" aria-hidden="true"><div class="row"><div><p class="n">레퍼런스</p><p class="m">Creative Workers Club・1시간 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">UX/UI</p><p class="m">Creative Workers Club・3시간 전</p></div><img src="img/rd/star.svg" alt=""></div><div class="row"><div><p class="n">포트폴리오</p><p class="m">Creative Workers Club・4일 전</p></div><img src="img/rd/star.svg" alt=""></div></div></div></div><div class="dots"><i class="on"></i><i></i><i></i></div></div></div>
+  <div style="left:984px;top:237px"><div class="rd" data-read aria-label="내가 읽던 게시글 컴포넌트"><p class="hd">내가 읽던 게시글</p><div class="band"><div class="card"><div class="cn tx"><p>최근 몇 년 사이 브랜드 웹사이트에서 아카이브 섹션이 눈에 띄게 늘어나고 있다.
+
+단순히 과거 작업물을 보관하는 공간이 아니라 브랜드의 철학과 맥락의 전달장치로 활용되는 경우가 많다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">특히 패션과 라이프스타일 브랜드는 연도별 프로젝트, 캠페인, 인터뷰를 구조화해 보여주며 브랜드의 정체성을 장기적으로 축적하고 있다.</p></div><div class="pb"><div class="cap"><span class="pc">17% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">어제</span></div><div class="prog"><i style="width:17%"></i></div></div><div class="bi"><p class="t">요즘 브랜드들이 아카이브 페이지를 만드는 이유</p><p class="m">Creative Workers Club &gt; 브랜딩・26. 06. 06</p></div></div><div class="card"><div class="cn"><img src="img/rd/img-portfolio.jpg" alt=""></div><div class="pb"><div class="cap"><span class="pc">34% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">26. 06. 01</span></div><div class="prog"><i style="width:34%"></i></div></div><div class="bi"><p class="t">포트폴리오 첫 장에서 가장 많이 하는 실수</p><p class="m">Creative Workers Club &gt; 포트폴리오・26. 06. 03</p></div></div><div class="card"><div class="cn tx"><p>퇴근길에 잠시 들른 동네 서점에서 평소에는 보이지 않던 풍경을 발견했다.
+
+창가 쪽 자리에 앉아 책을 읽는 사람들, 젖은 우산이 모여 있는 입구, 흐린 날씨 덕분에 조명은 더욱 따뜻하다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">특별한 사건은 없었지만 기록해두고 싶은 순간들이 있어 사진과 함께 남긴다.</p></div><div class="pb"><div class="cap"><span class="pc">58% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">2일 전</span></div><div class="prog"><i style="width:58%"></i></div></div><div class="bi"><p class="t">작은 발견 #27 — 비 오는 날의 서점</p><p class="m">Slow Living Journal &gt; 작은 발견・26. 06. 01</p></div></div><div class="card"><div class="cn tx"><p>최근 방문한 전시에서 가장 흥미로웠던 점은 작품 자체보다 관람객이 정보를 접하는 순서였다. 입구에서는 전시 전체를 설명하는 간단한 소개문이 먼저 보이고, 이후 각 섹션에서는 핵심 메시지를 한 문장으로 요약해 보여주고 있었다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">작품 설명은 필요한 경우에만 읽을 수 있도록 배치되어 있었고, 관람객은 자신의 관심도에 따라 정보를 더 깊게 탐색할 수 있었다.</p></div><div class="pb"><div class="cap"><span class="pc">73% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">4시간 전</span></div><div class="prog"><i style="width:73%"></i></div></div><div class="bi"><p class="t">전시 공간에서 배운 정보 배치 방식 정리</p><p class="m">Archive Society &gt; 전시 기록・26. 06. 05</p></div></div><div class="card"><div class="cn"><img src="img/rd/img-side.jpg" alt=""></div><div class="pb"><div class="cap"><span class="pc">91% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">18분 전</span></div><div class="prog"><i style="width:91%"></i></div></div><div class="bi"><p class="t">사이드 프로젝트를 끝까지 완성하는 방법</p><p class="m">Future Makers &gt; 프로젝트・26. 06. 03</p></div></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div></div>
+
+  <div class="hd2" style="top:2108px"><p class="num rv">15</p><p class="eyebrow rv">Service</p></div>
+
+  <img class="im" src="img/svc/s1-mockups.png" alt="휴대폰을 든 손과 리디자인한 홈 화면" style="left:118px;top:2220px;width:1684px;height:901px">
+  <div class="clip" style="left:1026px;top:2218px;width:539px;height:903px"><div style="transform:scale(1.2175);transform-origin:0 0"><div class="seq" data-seq='{"w": 442, "h": 917, "frames": ["img/anim/home-1.png", "img/anim/home-2.png"], "loop": [{"to": 1, "hold": 2400, "dur": 5000, "kind": "y", "d": 666, "band": [24, 134, 418, 800]}, {"to": 0, "hold": 2400, "dur": 5000, "kind": "y", "d": -666, "band": [24, 134, 418, 800]}]}' style="" role="img" aria-label="리디자인한 홈 화면이 천천히 아래로 스크롤된다"></div></div></div>
+  <div style="left:118px;top:3217px"><div class="svt rv" data-k><p class="k">(01)</p><p class="t">사용자 중심 구조로의 전환</p><p class="b" style="">사용자의 이용 패턴을 기반으로 정보 우선순위를 재구성했습니다.<br>즐겨찾는 게시판, 최근 방문 게시판, 읽던 게시글, 읽지 않은 새 글을 전면에 배치하여<br>사용자가 필요한 콘텐츠에 더 빠르게 접근할 수 있도록 개선했습니다.</p></div></div>
+  <div class="clip" style="left:976px;top:3153px;width:826px;height:826px;border-radius:32px;background:#f0f0f0 url(img/svc/paper-green.jpg) center/cover;display:grid;place-items:center"><div class="rd r12" data-read aria-label="내가 읽던 게시글 컴포넌트"><p class="hd">내가 읽던 게시글</p><div class="band"><div class="card"><div class="cn tx"><p>최근 몇 년 사이 브랜드 웹사이트에서 아카이브 섹션이 눈에 띄게 늘어나고 있다.
+
+단순히 과거 작업물을 보관하는 공간이 아니라 브랜드의 철학과 맥락의 전달장치로 활용되는 경우가 많다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">특히 패션과 라이프스타일 브랜드는 연도별 프로젝트, 캠페인, 인터뷰를 구조화해 보여주며 브랜드의 정체성을 장기적으로 축적하고 있다.</p></div><div class="pb"><div class="cap"><span class="pc">17% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">어제</span></div><div class="prog"><i style="width:17%"></i></div></div><div class="bi"><p class="t">요즘 브랜드들이 아카이브 페이지를 만드는 이유</p><p class="m">Creative Workers Club &gt; 브랜딩・26. 06. 06</p></div></div><div class="card"><div class="cn"><img src="img/rd/img-portfolio.jpg" alt=""></div><div class="pb"><div class="cap"><span class="pc">34% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">26. 06. 01</span></div><div class="prog"><i style="width:34%"></i></div></div><div class="bi"><p class="t">포트폴리오 첫 장에서 가장 많이 하는 실수</p><p class="m">Creative Workers Club &gt; 포트폴리오・26. 06. 03</p></div></div><div class="card"><div class="cn tx"><p>퇴근길에 잠시 들른 동네 서점에서 평소에는 보이지 않던 풍경을 발견했다.
+
+창가 쪽 자리에 앉아 책을 읽는 사람들, 젖은 우산이 모여 있는 입구, 흐린 날씨 덕분에 조명은 더욱 따뜻하다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">특별한 사건은 없었지만 기록해두고 싶은 순간들이 있어 사진과 함께 남긴다.</p></div><div class="pb"><div class="cap"><span class="pc">58% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">2일 전</span></div><div class="prog"><i style="width:58%"></i></div></div><div class="bi"><p class="t">작은 발견 #27 — 비 오는 날의 서점</p><p class="m">Slow Living Journal &gt; 작은 발견・26. 06. 01</p></div></div><div class="card"><div class="cn tx"><p>최근 방문한 전시에서 가장 흥미로웠던 점은 작품 자체보다 관람객이 정보를 접하는 순서였다. 입구에서는 전시 전체를 설명하는 간단한 소개문이 먼저 보이고, 이후 각 섹션에서는 핵심 메시지를 한 문장으로 요약해 보여주고 있었다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">작품 설명은 필요한 경우에만 읽을 수 있도록 배치되어 있었고, 관람객은 자신의 관심도에 따라 정보를 더 깊게 탐색할 수 있었다.</p></div><div class="pb"><div class="cap"><span class="pc">73% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">4시간 전</span></div><div class="prog"><i style="width:73%"></i></div></div><div class="bi"><p class="t">전시 공간에서 배운 정보 배치 방식 정리</p><p class="m">Archive Society &gt; 전시 기록・26. 06. 05</p></div></div><div class="card"><div class="cn"><img src="img/rd/img-side.jpg" alt=""></div><div class="pb"><div class="cap"><span class="pc">91% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">18분 전</span></div><div class="prog"><i style="width:91%"></i></div></div><div class="bi"><p class="t">사이드 프로젝트를 끝까지 완성하는 방법</p><p class="m">Future Makers &gt; 프로젝트・26. 06. 03</p></div></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div></div>
+
+  <div class="ph-in" data-chart style="left:0px;top:4579px;width:1230px;height:882px"><img src="img/svc/s2-scene.png" alt="휴대폰으로 네이버 카페 홈을 보는 손"></div>
+  <div style="left:1262px;top:5228px"><div class="svt rv" data-k><p class="k">(02)</p><p class="t">중요 정보 미리보기</p><p class="b" style="width:524px;">공지사항을 홈 화면에 직접 노출하고 중요 공지와 일반 공지를 구분하여 필요한 정보를 빠르게 확인할 수 있도록 개선했습니다.</p></div></div>
+  <img class="im rv" src="img/svc/s2-notice.png" alt="중요 공지와 일반 공지를 구분한 공지사항 카드" style="left:404px;top:5492px;width:540px;height:540px">
+  <div class="ph-in" data-chart style="left:976px;top:5492px;width:826px;height:1152px;border-radius:32px"><img src="img/svc/s2-fern.png" alt="고사리 잎 위에 놓인 공지사항, 게시글 카드"></div>
+
+  <div style="left:118px;top:7308px"><div class="svt rv" data-k><p class="k">(03)</p><p class="t">나만의 탐색 구조 생성</p><p class="b" style="width:524px;">즐겨찾는 게시판, 최근 방문 게시판, 사용자 커스텀 그룹을 추가하여 자주 이용하는 게시판에 빠르게 접근할 수 있도록 개선했습니다. 또한 전체 게시판 구조는 유지하면서 개인화된 탐색 영역을 함께 제공하여 탐색 효율을 높였습니다.</p></div></div>
+  <div class="clip" style="left:690px;top:7244px;width:540px;height:540px;border-radius:32px"><img class="im" src="img/svc/s3-group.png" alt="" style="width:540px;height:540px"><div style="position:absolute;left:101px;top:65px"><div class="seq" data-seq='{"w": 338, "h": 410, "heights": [410, 299], "frames": ["img/anim/group-1.png", "img/anim/group-2.png"], "loop": [{"to": 1, "hold": 800, "dur": 1250, "kind": "y", "d": 111, "band": [0, 202, 338, 410], "fadeOut": 1}, {"to": 0, "hold": 800, "dur": 1250, "kind": "y", "d": -111, "band": [0, 202, 338, 410], "fadeIn": 1}]}' style="border-radius:16px" role="img" aria-label="내 그룹: 커리어 그룹이 접혔다 펼쳐진다"></div></div></div>
+  <img class="im rv" src="img/svc/s3-boards.png" alt="전체 게시판 아코디언" style="left:690px;top:7816px;width:540px;height:540px">
+  <div class="clip" style="left:1262px;top:7244px;width:540px;height:1112px;border-radius:32px"><img class="im" src="img/svc/s3-side.png" alt="" style="width:540px;height:1112px"><div style="position:absolute;left:49px;top:43px"><div class="seq" data-seq='{"w": 442, "h": 1108, "frames": ["img/anim/side-1.png", "img/anim/side-2.png"], "loop": [{"to": 1, "hold": 800, "dur": 3334, "kind": "y", "d": 296, "band": [84, 306, 418, 1100]}, {"to": 0, "hold": 800, "dur": 3334, "kind": "y", "d": -296, "band": [84, 306, 418, 1100]}]}' style="" role="img" aria-label="게시판 사이드바가 아래로 스크롤된다"></div></div></div>
+
+  <div style="left:118px;top:8956px"><div class="svt rv" data-k><p class="k">(04)</p><p class="t">빠르게 파악하는 핵심 정보</p><p class="b" style="width:759px;">게시글은 콘텐츠 소비가 이루어지는 핵심 영역인 만큼 정보의 이해와 가독성을 높이는 데 집중했습니다. 게시글 상단에 AI 핵심 요약을 제공하여 긴 글도 빠르게 파악할 수 있도록 개선했습니다.</p></div></div>
+  <div style="left:118px;top:9221px;width:823px;height:999px"><img class="im" src="img/svc/s4-post.png" alt="" style="width:823px;height:999px"><div style="position:absolute;left:211px;top:125px"><div class="seq" data-seq='{"w": 402, "h": 874, "frames": ["img/anim/post-1.png", "img/anim/post-2.png", "img/anim/post-3.png"], "loop": [{"to": 1, "hold": 800, "dur": 1250, "kind": "y", "d": 615, "band": [16, 125.5, 386, 783.5]}, {"to": 2, "hold": 200, "dur": 300, "ease": "out", "kind": "fade"}, {"to": 1, "hold": 800, "dur": 300, "ease": "out", "kind": "fade"}, {"to": 0, "hold": 800, "dur": 1250, "kind": "y", "d": -615, "band": [16, 125.5, 386, 783.5]}]}' style="" role="img" aria-label="게시글 화면이 스크롤되고 북마크가 켜졌다 꺼진다"></div></div></div>
+  <div class="clip" style="left:977px;top:9221px;width:823px;height:529px;border-radius:32px"><img class="im" src="img/svc/s4-cmt.png" alt="" style="width:823px;height:529px"><div style="position:absolute;left:191px;top:-457px"><div class="seq" data-seq='{"w": 442, "h": 917, "frames": ["img/anim/cmt-1.png", "img/anim/cmt-2.png", "img/anim/cmt-3.png"], "loop": [{"to": 1, "hold": 800, "dur": 625, "kind": "fade"}, {"to": 2, "hold": 1, "dur": 200, "ease": "out", "kind": "fade"}, {"to": 0, "hold": 1600, "dur": 1250, "kind": "fade"}]}' style="" role="img" aria-label="댓글의 하트를 누르면 빨갛게 채워진다"></div></div></div>
+  <img class="im rv" src="img/svc/s4-ai.png" alt="AI 핵심 요약 카드" style="left:977px;top:9787px;width:645px;height:211px">
+
+  <div class="ph-in" data-chart style="left:118px;top:10820px;width:1681.33px;height:1261px"><img src="img/mock/desk.png" alt="책상 위 거치대에 세운 휴대폰 목업"></div>
+  <div class="ph-in" data-chart style="left:118px;top:12113px;width:826px;height:425px"><img src="img/mock/pocket-a.png" alt="셔츠 주머니 속 휴대폰 목업"></div>
+  <div class="ph-in" data-chart style="left:976px;top:12113px;width:823px;height:1035px"><img src="img/mock/hand.png" alt="휴대폰을 든 손 목업"></div>
+  <div class="ph-in" data-chart style="left:118px;top:12570px;width:827px;height:578px"><img src="img/mock/sofa.png" alt="소파 위 휴대폰 목업"></div>
+  <div class="ph-in" data-chart style="left:118px;top:13180px;width:1112px;height:425px"><img src="img/mock/pocket-b.png" alt="줄무늬 셔츠 주머니 속 휴대폰 목업"></div>
+  <div class="ph-in" data-chart style="left:1262px;top:13180px;width:537px;height:425px"><img src="img/mock/leaf.png" alt="잎사귀 옆 휴대폰 목업"></div>
+</section>
+
+<!-- 마무리 -->
+<section class="end" style="position:relative;height:1080px;overflow:hidden;color:#fff">
+  <img src="img/closing-1920.png" alt="검은 소파 위에 놓인, 네이버 카페 로고가 켜진 휴대폰" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;left:0;top:0;width:1920px;height:623px;background:linear-gradient(180deg,var(--black),rgba(27,27,27,0))"></div>
+  <div style="position:absolute;left:120px;bottom:120px;height:844px;display:flex;flex-direction:column;justify-content:space-between">
+    <p class="rv" style="font-size:48px;font-weight:400;line-height:1.1;letter-spacing:-1.44px;text-transform:uppercase;white-space:nowrap">Thanks<br>for watching</p>
+    <div class="rv" style="display:flex;flex-direction:column;gap:16px;font-size:20px;line-height:1.6;letter-spacing:-.6px;font-feature-settings:'ss05' 1,'case' 1"><p style="font-weight:700">Date.</p><p>2026. 06. 10</p></div>
+  </div>
+</section>
+
+<!-- /sections -->
+</main>
+
+<script>
+// 사용자 리뷰 9개: 피그마의 세 줄 배치(왼쪽 시작 -467 / -371 / -467)를 그대로 쓰고, 줄마다 반대 방향으로 흐른다
+{
+  const R = [
+    [['첼**', '신규 게시글 에디터 개선 필요', '이번 업데이트는 ', '이용자의 편의를 전혀 고려하지 않았다', '. 좋았던 기능은 다 버려졌다.'],
+     ['졸**', '원치 않는 카페 차단 기능 요청', '알고리즘에 원치 않는 ', '특정 카페 게시글이 반복 노출되어 불쾌감', '을 느낀다.'],
+     ['라**', '카페를 왜 자꾸 불편하게 만들어요?', '카페 글에 들어가서 ', '뒤로가기 버튼을 누르면 홈으로 이동', '한다.']],
+    [['번**', '기존 기능의 사용성이 크게 저하됐어요.', '글 작성 ', '기능을 너무 복잡하고 번잡하게', ' 바꾸어 놓아서 혈압이 오른다.'],
+     ['벨**', '왜 이렇게 복잡하게 바꿔놨죠?', '이상한 기능 추가로 ', '복잡하게 만들 생각 마라', '. IT 기업이 점점 더 후퇴만 하고 있다.'],
+     ['손**', '사용자가 싫어하는 업데이트만... 대단하다.', '기어코 원치 않는 카페 추천글을 사이에 끼우고... ', '노출 순서라도 멀쩡하게 해야 한다.', '']],
+    [['T**', '특정 기능 접근성 개선 필요', '점점 광고만 늘어나고 ', '기본 기능은 갈수록 엉망', '이다.'],
+     ['번**', '광고가 너무 심하다.', '게시글인 척하는 광고는 너무 악질적이다. ', '게시글 내용보다 광고가 먼저', ' 보인다.'],
+     ['김**', '이보다 최악일 수는 없다.', '내가 가입한 카페가 최우선이 아니다. ', '흥미도 관심도 없는 남의 카페', '를 자꾸 보여준다.']],
+  ];
+  const X0 = [-467, -371, -467], esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const card = ([who, t, a, g, b]) => `<article class="rcard"><div class="top"><div class="stars" aria-label="별점 1점"><img src="img/star-on.svg" alt=""><img src="img/star-off.svg" alt=""><img src="img/star-off.svg" alt=""><img src="img/star-off.svg" alt=""><img src="img/star-off.svg" alt=""></div><p class="who">${esc(who)}</p></div><div class="q"><p class="t24">${esc(t)}</p><p class="b20">${esc(a)}<span class="green">${esc(g)}</span>${esc(b)}</p></div></article>`;
+  document.getElementById('reviews').innerHTML = R.map((row, i) => {
+    const set = row.concat(row, row).map(card).join('');   // 한 벌이 화면보다 넓도록 세 번, 끊김 없이 돌도록 두 벌
+    return `<div class="rrow${i === 1 ? ' rev' : ''}" style="--x0:${X0[i] + 208}px;--d:${[90, 110, 100][i]}s">${set}${set}</div>`;
+  }).join('');
+}
+
+
+// ===== 피그마 프로토타입 애니메이션(연출은 그대로, 구조는 가볍게) =====
+{
+  const SLOW = 'cubic-bezier(.7,0,.3,1)', OUT = 'cubic-bezier(0,0,.58,1)';
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const vis = new WeakMap();
+  const vio = new IntersectionObserver(es => es.forEach(e => { vis.set(e.target, e.isIntersecting); if (e.isIntersecting && e.target._wake) { const w = e.target._wake; e.target._wake = null; w(); } }));
+  const seen = el => vis.get(el) ? Promise.resolve() : new Promise(r => { el._wake = r; });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 즐겨찾는 게시판: 0.8초 멈춤 → 1.25초 다음 쪽, 1 복사본에 닿으면 보이지 않게 1쪽으로
+  document.querySelectorAll('[data-fav]').forEach(async el => {
+    if (still) return;
+    const tr = el.querySelector('.tr'), dots = [...el.querySelectorAll('.dots i')];
+    let i = 0; vio.observe(el);
+    for (;;) {
+      await seen(el); await sleep(800);
+      i++; tr.style.transition = `transform 1250ms ${SLOW}`; tr.style.transform = `translateX(${-402 * i}px)`;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i % 3));
+      await sleep(1250);
+      if (i === 3) { tr.style.transition = 'none'; tr.style.transform = 'none'; tr.offsetWidth; i = 0; }
+    }
+  });
+
+  // 내가 읽던 게시글: 카드 다섯 장이 한 칸씩 왼쪽으로(가운데 카드는 1, 양옆 0.8)
+  document.querySelectorAll('[data-read]').forEach(async el => {
+    const cards = [...el.querySelectorAll('.card')], band = el.querySelector('.band'), dots = [...el.querySelectorAll('.dots i')];
+    const N = cards.length, X = [0, 250, 474], S = [1, .8, .8], O = [1, .5, 0];
+    const rel = (k, c) => { let r = ((k - c) % N + N) % N; return r > N / 2 ? r - N : r; };
+    let c = 0;
+    const place = (anim, prev) => cards.forEach((cd, k) => {
+      const r = rel(k, c), a = Math.min(2, Math.abs(r)), jump = prev !== undefined && Math.abs(r - rel(k, prev)) > 1;
+      cd.classList.toggle('mv', anim && !jump);
+      cd.style.transform = `translate(${Math.sign(r) * X[a]}px,-50%) scale(${S[a]})`;
+      cd.style.opacity = O[a];
+    });
+    place(false);
+    band.style.height = cards[0].offsetHeight + 24 + 'px';
+    if (still) return;
+    vio.observe(el);
+    for (;;) {
+      await seen(el); await sleep(800);
+      const prev = c; c = (c + 1) % N; place(true, prev);
+      dots.forEach((d, k) => d.classList.toggle('on', k === c));
+      await sleep(1250);
+    }
+  });
+
+  // 휴대폰 화면 시퀀스: 피그마 변형 화면들을 겹쳐 두고, 바뀌는 띠(band)만 함께 옮기거나(스크롤) 겹쳐 바꾼다(디졸브)
+  document.querySelectorAll('[data-seq]').forEach(el => {
+    const cfg = JSON.parse(el.dataset.seq);
+    el.style.width = cfg.w + 'px'; el.style.height = (cfg.heights ? cfg.heights[0] : cfg.h) + 'px';
+    const mk = i => { const im = new Image(); im.src = cfg.frames[i]; im.alt = ''; im.className = 'fr'; im.style.width = cfg.w + 'px'; return im; };
+    cfg.frames.forEach((_, i) => { if (i) mk(i); });   // 미리 받아 둔다
+    let cur = 0, base = mk(0); el.appendChild(base);
+    if (still) return;
+    const ease = st => st.ease === 'out' ? OUT : SLOW;
+    async function step(st) {
+      const nxt = mk(st.to), e = ease(st), dur = st.dur;
+      if (cfg.heights) { el.style.transition = `height ${dur}ms ${e}`; el.style.height = cfg.heights[st.to] + 'px'; }
+      nxt.style.opacity = 0; el.appendChild(nxt);
+      let win = null, movers = [];
+      if (st.kind === 'x' || st.kind === 'y') {
+        const [x0, y0, x1, y1] = st.band, w = x1 - x0, h = y1 - y0, dx = st.kind === 'x' ? st.d : 0, dy = st.kind === 'y' ? st.d : 0;
+        win = document.createElement('div'); win.className = 'win';
+        Object.assign(win.style, { left: x0 + 'px', top: y0 + 'px', width: w + 'px', height: h + 'px' });
+        const layer = (i, from, to, o0, o1) => {
+          const m = document.createElement('div'), cl = document.createElement('div'), im = mk(i);
+          m.className = 'mv'; cl.className = 'cl';
+          Object.assign(cl.style, { width: w + 'px', height: h + 'px' });
+          Object.assign(im.style, { position: 'absolute', left: -x0 + 'px', top: -y0 + 'px', opacity: 1 });
+          cl.appendChild(im); m.appendChild(cl); m.style.transform = from; m.style.opacity = o0; win.appendChild(m);
+          movers.push([m, to, o1]);
+        };
+        layer(cur, 'translate(0,0)', `translate(${-dx}px,${-dy}px)`, 1, st.fadeOut ? 0 : 1);
+        layer(st.to, `translate(${dx}px,${dy}px)`, 'translate(0,0)', st.fadeIn ? 0 : 1, 1);
+        el.appendChild(win);
+      }
+      el.offsetWidth;
+      nxt.style.transition = `opacity ${dur}ms ${e}`; nxt.style.opacity = 1;
+      movers.forEach(([m, to, o1]) => { m.style.transition = `transform ${dur}ms ${e},opacity ${dur}ms ${e}`; m.style.transform = to; m.style.opacity = o1; });
+      await sleep(dur + 30);
+      base.remove(); if (win) win.remove(); nxt.style.transition = ''; base = nxt; cur = st.to;
+    }
+    (async () => {
+      vio.observe(el);
+      for (let s = 0; ; s = (s + 1) % cfg.loop.length) {
+        const st = cfg.loop[s];
+        await seen(el); await sleep(st.hold); await step(st);
+      }
+    })();
+  });
+}
+
+// 1920 캔버스를 화면 폭에 맞춘다
+const cv = document.getElementById('cv');
+const fit = () => { cv.style.zoom = Math.min(1, innerWidth / 1920); };
+addEventListener('resize', fit); fit();
+
+// 스크롤 시차: [data-par] 이미지가 카드 안에서 천천히 오르내린다(카드가 화면을 지나는 동안 +n/2 → -n/2)
+const pars = [...document.querySelectorAll('[data-par]')];
+let parQ = false;
+const par = () => { parQ = false; const vh = innerHeight; for (const el of pars) { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; const t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); el.style.translate = `0 ${(t * +el.dataset.par / 2).toFixed(1)}px`; } };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', () => { if (!parQ) { parQ = true; requestAnimationFrame(par); } }, { passive: true }); par(); }
+
+// 등장: 화면에 들어오면 .in
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.rv, [data-chart]').forEach(el => io.observe(el));
+// 포지셔닝 맵: 맵이 화면 가운데쯤 오면 한 번 움직인다(피그마에서는 마우스를 올려야 시작하던 것을 스크롤로)
+const mapIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('go'), 400); mapIo.unobserve(e.target); } }), { rootMargin: '0px 0px -30% 0px' });
+mapIo.observe(document.getElementById('map'));
+</script>
+</body>
+</html>
