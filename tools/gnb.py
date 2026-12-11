@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """메인 페이지(index.html)의 GNB와 화면 전환을 하위 쇼케이스(sero/, shiro/)에 넣는다.
 
+- Scroll Top: 메인과 같은 오른쪽 아래 고정 버튼(흰 글자 + difference, 누르면 맨 위로). GNB 블록 안에 같이 넣는다.
 - GNB: 메인 <header class="nav">와 같은 모양(왼쪽 메뉴, 가운데 로고, 오른쪽 KOR/JPN 시계와 Resume ↗).
   메뉴 항목, 로고 SVG, Resume 주소와 화살표는 메인 index.html에서 그대로 읽어 온다.
   하위 페이지 스타일과 부딪히지 않게 #pf-gnb 아래 pfg- 클래스로 넣는다. 값은 메인과 같다.
@@ -64,6 +65,9 @@ css = """
 @media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
 @media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+#pf-top{position:fixed;z-index:2147483000;right:32px;bottom:32px;margin:0;border:0;background:none;padding:0;cursor:pointer;color:#fff;mix-blend-mode:difference;font:400 16px/1.55 PfgNohemi,'Pretendard',system-ui,sans-serif;letter-spacing:-.24px;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-box:trim-both cap alphabetic;text-transform:none;-webkit-font-smoothing:antialiased}
+#pf-top:hover{opacity:.55}
+@media(max-width:700px){#pf-top{right:16px;bottom:20px}}
 """.strip()
 
 # 시계: 메인과 같다(서울과 도쿄 시각, 3초마다 위로만 굴러간다)
@@ -75,6 +79,7 @@ js = """
   });
   function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
   tick();
+  document.getElementById('pf-top').addEventListener('click', function () { scrollTo({ top: 0 }); });
   var step = 0;
   setInterval(function () {
     roll.style.setProperty('--i', ++step);
@@ -100,6 +105,7 @@ block = f"""{START}
     <a href="{resume}" target="_blank" rel="noopener" class="pfg-resume">Resume{arrow}</a>
   </div>
 </header>
+<button id="pf-top" type="button">Scroll Top</button>
 <script>
 {js}
 </script>

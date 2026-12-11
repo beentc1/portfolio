@@ -375,6 +375,9 @@ html.pf-loading{overflow:hidden}
 @media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
 @media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+#pf-top{position:fixed;z-index:2147483000;right:32px;bottom:32px;margin:0;border:0;background:none;padding:0;cursor:pointer;color:#fff;mix-blend-mode:difference;font:400 16px/1.55 PfgNohemi,'Pretendard',system-ui,sans-serif;letter-spacing:-.24px;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-box:trim-both cap alphabetic;text-transform:none;-webkit-font-smoothing:antialiased}
+#pf-top:hover{opacity:.55}
+@media(max-width:700px){#pf-top{right:16px;bottom:20px}}
 </style>
 <header id="pf-gnb">
   <nav class="pfg-cat" aria-label="Portfolio">
@@ -388,6 +391,7 @@ html.pf-loading{overflow:hidden}
     <a href="https://drive.google.com/file/d/1ISD9IKvbh-DjyCRwXIebJ-gROUesYqe3/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume<svg class="pfg-arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
   </div>
 </header>
+<button id="pf-top" type="button">Scroll Top</button>
 <script>
 (function(){
   var clock = document.getElementById('pfg-clock'), roll = document.getElementById('pfg-clockRoll');
@@ -396,6 +400,7 @@ html.pf-loading{overflow:hidden}
   });
   function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
   tick();
+  document.getElementById('pf-top').addEventListener('click', function () { scrollTo({ top: 0 }); });
   var step = 0;
   setInterval(function () {
     roll.style.setProperty('--i', ++step);
