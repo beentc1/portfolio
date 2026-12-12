@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BEEN.TC</title>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Nohemi;font-weight:500;font-display:block;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;min-height:100dvh;overflow:hidden;background:#f0f0f0;color:#000}
+svg{display:block;flex:none;overflow:visible}
+/* 글자 폭이 숫자마다 달라서, 0의 폭으로 칸을 고정해 흔들리지 않게 한다 */
+.time{display:flex;position:relative;top:-2px;font:500 18px/1.55 Nohemi,system-ui,sans-serif;letter-spacing:-.27px;font-feature-settings:"lnum" 1,"pnum" 1;white-space:nowrap}
+.time>span:not(.d),.time .d b,.time .d::after{display:block;text-box:trim-both cap alphabetic}
+.time .d{display:grid;justify-items:center}
+.time .d::after{content:"0";visibility:hidden;grid-area:1/1}
+.time .d b{font-weight:inherit;grid-area:1/1;margin:0 -1em}
+</style>
+</head>
+<body>
+<svg width="50" height="50.5" viewBox="0 0 50 50.5" fill="none" aria-hidden="true">
+<circle cx="25" cy="25.5" r="24.5" stroke="#000"/>
+<line id="m" x1="25" y1="27.5" x2="25" y2="5.5" stroke="#000"/>
+<line id="h" x1="25" y1="27.5" x2="25" y2="9.3" stroke="#000" transform="rotate(130.8 25 25.5)"/>
+<line id="s" x1="25" y1="27.5" x2="25" y2="2.8" stroke="#D23F3F" transform="rotate(247.6 25 25.5)"/>
+</svg>
+<p class="time" id="t" role="timer" aria-live="off" aria-label="00:00:00:000"></p>
+<script>
+(() => {
+  const t = document.getElementById('t'), cells = [];
+  for (const c of '00:00:00:000') {
+    const s = document.createElement('span');
+    if (c === ':') s.textContent = c;
+    else { s.className = 'd'; const b = document.createElement('b'); b.textContent = c; s.append(b); cells.push(b); }
+    t.append(s);
+  }
+  // [바늘, 시작 각도(피그마), 한 바퀴 도는 시간(ms)]
+  const hands = [['s', 247.6, 900], ['m', 0, 3600], ['h', 130.8, 14400]].map(([id, a, d]) => [document.getElementById(id), a, d]);
+  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 10 : 1;
+  const n = (v, l) => String(v).padStart(l, '0');
+  const start = performance.now();
+  (function tick(now) {
+    const e = Math.max(0, Math.floor(now - start));
+    const str = n(Math.floor(e / 36e5) % 100, 2) + n(Math.floor(e / 6e4) % 60, 2) + n(Math.floor(e / 1e3) % 60, 2) + n(e % 1e3, 3);
+    cells.forEach((b, i) => { if (b.textContent !== str[i]) b.textContent = str[i]; });
+    for (const [el, a, d] of hands) el.setAttribute('transform', `rotate(${(a + e / (d * slow) * 360) % 360} 25 25.5)`);
+    requestAnimationFrame(tick);
+  })(start);
+  // 방문 통계: Vercel 주소에서만 불러온다.
+  if (location.hostname.endsWith('vercel.app')) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const s = document.createElement('script');
+    s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
