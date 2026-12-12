@@ -47,14 +47,21 @@ a{color:inherit}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
-/* ===== 00 표지 ===== */
-.cover{position:relative;height:1268px;overflow:hidden;background:#111}
-.cover .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;animation:cv-zoom 14s var(--ease) both}
-.cover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
-/* 휴대폰 묶음을 표지 높이의 90%%로 줄여 정가운데에 둔다(피그마는 오른쪽 위로 크게 잘려 있었다) */
-.cover .phones{position:absolute;left:291px;top:-40px;width:1344px;height:1344px;z-index:1;animation:cv-float 1.6s var(--ease) .2s both;will-change:transform}
+/* ===== 00 표지(1920×1080): 사진 720 + SERO, Shiro와 같은 양식의 정보 표(가운데 598px) ===== */
+.cover{position:relative;height:1080px;overflow:hidden;background:var(--white)}
+.cover .band{position:absolute;inset:0 0 auto;height:720px;overflow:hidden;background:#111}
+.cover .photo{width:100%;height:100%;object-fit:fill;animation:cv-zoom 14s var(--ease) both}
+.cover .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
+/* 휴대폰 묶음은 45도 돌려 가운데에 두고, 아래쪽 한 대가 사진 밖으로 내려온다 */
+.cover .phones{position:absolute;left:403.913px;top:-262.661px;width:1112.174px;height:1112.174px;max-width:none;rotate:45deg;animation:cv-float 1.6s var(--ease) .2s both}
+.cover .info{position:absolute;left:0;right:0;bottom:0;height:360px;display:flex;align-items:center;justify-content:center}
+.cover dl{width:598px;margin:0;font-size:14px;line-height:1.6;letter-spacing:-.42px;color:#151515;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
+.cover dl div{display:flex;gap:24px;padding:12px 0}
+.cover dt,.cover dd{margin:0;text-box:trim-both cap alphabetic}
+.cover dt{flex:none;width:128px;color:#b3b3b3}
+.cover dd{flex:1}
 @keyframes cv-zoom{from{transform:scale(1.08)}to{transform:none}}
-@keyframes cv-float{from{opacity:0;transform:translate3d(48px,96px,0)}to{opacity:1;transform:none}}
+@keyframes cv-float{from{opacity:0;translate:48px 96px}to{opacity:1;translate:none}}
 
 /* ===== 01 Our Service ===== */
 .svc{display:flex;justify-content:space-between;align-items:flex-start;padding:0 120px;margin-top:232px}
@@ -827,10 +834,18 @@ html.pf-loading{overflow:hidden}
 <!-- /pf-gnb -->
 <main class="cv" id="cv">
 
-<!-- 00 표지: 카페 사진(40% 어둡게) 위로 휴대폰 목업이 떠오른다 -->
+<!-- 00 표지: 카페 사진(40% 어둡게) 위로 휴대폰 목업이 떠오르고, 아래에 프로젝트 정보 -->
 <header class="cover" aria-label="Naver Cafe Redesign">
-  <img class="photo" src="img/cover.png" alt="" fetchpriority="high">
+  <div class="band"><img class="photo" src="img/cover.png" alt="" fetchpriority="high"></div>
   <img class="phones" src="img/cover-phones.png" alt="리디자인한 네이버 카페 앱 화면을 띄운 휴대폰 네 대" fetchpriority="high">
+  <section class="info" aria-label="Project information">
+    <dl>
+      <div><dt>Category</dt><dd>UX/UI Design, Social Network Service</dd></div>
+      <div><dt>Scope</dt><dd>UX Research, Competitor Analysis, Persona &amp; Journey Map, Information Architecture, Wireframe, Design System, UI Kit, Mobile App UI</dd></div>
+      <div><dt>Project Type</dt><dd>Personal Project</dd></div>
+      <div><dt>Period</dt><dd>Sep 2026 – Dec 2026</dd></div>
+    </dl>
+  </section>
 </header>
 
 <!-- 01 Our Service -->
