@@ -27,13 +27,13 @@ svg{display:block;flex:none;overflow:visible}
 <line id="h" x1="25" y1="27.5" x2="25" y2="9.3" stroke="#000" transform="rotate(130.8 25 25.5)"/>
 <line id="s" x1="25" y1="27.5" x2="25" y2="2.8" stroke="#D23F3F" transform="rotate(247.6 25 25.5)"/>
 </svg>
-<p class="time" id="t" role="timer" aria-live="off" aria-label="00:00:00:000"></p>
+<p class="time" id="t" role="timer" aria-live="off" aria-label="공개까지 남은 시간"></p>
 <script>
 (() => {
   const t = document.getElementById('t'), cells = [];
-  for (const c of '00:00:00:000') {
+  for (const c of '00:00:00.000') {
     const s = document.createElement('span');
-    if (c === ':') s.textContent = c;
+    if (c !== '0') s.textContent = c;
     else { s.className = 'd'; const b = document.createElement('b'); b.textContent = c; s.append(b); cells.push(b); }
     t.append(s);
   }
@@ -41,10 +41,12 @@ svg{display:block;flex:none;overflow:visible}
   const hands = [['s', 247.6, 900], ['m', 0, 3600], ['h', 130.8, 14400]].map(([id, a, d]) => [document.getElementById(id), a, d]);
   const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 10 : 1;
   const n = (v, l) => String(v).padStart(l, '0');
+  const open = Date.parse('2026-12-14T07:00:00+09:00'); // 공개 시각(한국 시간). 지나면 0에서 멈춘다.
   const start = performance.now();
   (function tick(now) {
     const e = Math.max(0, Math.floor(now - start));
-    const str = n(Math.floor(e / 36e5) % 100, 2) + n(Math.floor(e / 6e4) % 60, 2) + n(Math.floor(e / 1e3) % 60, 2) + n(e % 1e3, 3);
+    const left = Math.max(0, open - Date.now());
+    const str = n(Math.floor(left / 36e5), 2) + n(Math.floor(left / 6e4) % 60, 2) + n(Math.floor(left / 1e3) % 60, 2) + n(left % 1e3, 3);
     cells.forEach((b, i) => { if (b.textContent !== str[i]) b.textContent = str[i]; });
     for (const [el, a, d] of hands) el.setAttribute('transform', `rotate(${(a + e / (d * slow) * 360) % 360} 25 25.5)`);
     requestAnimationFrame(tick);
