@@ -44,7 +44,7 @@ svg{display:block;flex:none;overflow:visible}
   const hands = [['s', 247.6, 900], ['m', 0, 3600], ['h', 130.8, 14400]].map(([id, a, d]) => [document.getElementById(id), a, d]);
   const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 10 : 1;
   const n = (v, l) => String(v).padStart(l, '0');
-  const open = Date.parse('2026-12-14T07:00:00+09:00'); // 공개 시각(한국 시간). 지나면 0에서 멈춘다.
+  const open = Date.parse('2026-12-14T09:00:00+09:00'); // 공개 시각(한국 시간). 지나면 0에서 멈춘다.
   const start = performance.now();
   (function tick(now) {
     const e = Math.max(0, Math.floor(now - start));
