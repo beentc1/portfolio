@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bricolage Grotesque | BEEN.TC</title>
+<!-- pf-icon -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- /pf-icon -->
+<meta name="description" content="Bricolage Grotesque 타이포그래피 에세이.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+/* Bricolage Grotesque Essay: Figma 2026-2(d4vOph91ZpXHTZewjGjBj1 1847:7044) 이식.
+   데스크톱: 1920 캔버스를 화면 폭에 맞춰 축소(zoom). 760px 아래: 같은 순서로 한 줄로 쌓는다.
+   피그마의 122 간격 한 곳(3 카드 → 02)만 4의 배수인 120으로 맞췄다. */
+@font-face{font-family:BricoVar;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:GeistW;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/geist@5.3.1/files/geist-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:GeistW;font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/geist@5.3.1/files/geist-latin-400-italic.woff2) format('woff2')}
+:root{color-scheme:light;--red:#d23f3f;--black:#151515;--gray:#b3b3b3;--pale:#fafafa;
+  --bg:BricoVar,'Bricolage Grotesque',Pretendard,system-ui,sans-serif;--pt:Pretendard,'Pretendard Variable',system-ui,sans-serif}
+html,body{margin:0;background:#fff;color:var(--black);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.cv,.cv *{box-sizing:border-box}
+.cv{width:1920px;margin:0 auto;overflow:clip;font-family:var(--pt);font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
+.cv p,.cv h2,.cv dl,.cv dd,.cv dt{margin:0;font-weight:400;text-box:trim-both cap alphabetic}
+.cv img,.cv svg{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 서체 견본은 피그마처럼 광학 크기를 14로 고정한다 */
+.say-n,.say-t,.title-b,.three-n,.card3 dd,.wt-s,.gl-c,.spec{font-family:var(--bg);font-optical-sizing:none;font-variation-settings:"opsz" 14}
+
+/* 표지: 사진 720 + 정보 360(SERO, Naver, Shiro와 같은 양식) */
+
+/* 섹션 글: 번호 347, 제목 504, 본문 976부터 597px. 첫 줄은 오른쪽 끝에 붙는다 */
+.say{display:grid;grid-template-columns:157px 472px 597px;width:1226px;margin:0 auto;padding:120px 0;align-items:start}
+.cv>.say:first-child{padding-top:calc(120px / var(--z,1))} /* 표지 끝에서 실제 120px(네 페이지 공통) */
+.say .say-n,.say .say-t{font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.56px;color:var(--red)}
+.say-p{font-size:18px;line-height:1.55;letter-spacing:-.63px}
+.say-p span{display:block}
+.say-p b{font-weight:700}
+.say-1{text-align:right;white-space:nowrap}
+.say-2{text-align:justify}
+
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:0 32px}
+.two{display:grid;grid-template-columns:912px 912px;gap:32px}
+
+.title{position:relative;height:960px;background:var(--red);color:#fffdf9}
+.title-b,.title-s{position:absolute;left:0;right:0;text-align:center}
+.cv .title-b{top:282px;font-size:180px;font-weight:500;line-height:1;letter-spacing:-6.3px;text-box:none}
+.title-s{top:706px;font-size:18px;line-height:1.55;letter-spacing:-.63px;color:#fff;opacity:.5}
+
+.three{height:1080px;background:var(--pale);overflow:hidden}
+.three-in{position:relative;width:912px;height:1080px}
+.mk{position:absolute;left:157px;width:598px;height:51px;border-top:1px dashed var(--gray)}
+.mk::before,.mk::after{content:"";position:absolute;top:-1px;width:52px;height:52px;border-top:1px solid var(--black)}
+.mk::before{left:0;border-right:1px solid var(--black)}
+.mk::after{right:0;border-left:1px solid var(--black)}
+.mk.up{transform:scaleY(-1)}
+.cv .three-n{position:absolute;left:235px;top:150px;font-size:780px;line-height:1;white-space:pre;color:var(--red);text-box:none}
+.card3{position:relative;display:grid;place-items:center;height:1080px}
+.card3::before{content:"";position:absolute;inset:0;background:url(img/paper.jpg) center/cover;opacity:.5}
+.card3 dl{position:relative;display:grid;gap:16px;font-size:16px;mix-blend-mode:multiply}
+.card3 dl div{display:grid;grid-template-columns:157px 146px}
+.card3 dt{line-height:1.6;letter-spacing:-.48px;color:var(--gray)}
+.card3 dd{font-weight:500;line-height:1.55;letter-spacing:-.56px;color:#000}
+
+/* 굵기 견본: 긴 줄은 화면 오른쪽 끝에서 잘린다 */
+.wts{display:grid;gap:24px;padding-left:56px}
+.wt{display:flex;gap:40px;align-items:flex-start;height:115px}
+.cv .wt-l{flex:none;width:189px;font:400 16px/1.6 GeistW,var(--pt);letter-spacing:-.16px;text-align:right;color:var(--red);text-box:none}
+.wt-l i{display:block;font-size:14px}
+.cv .wt-s{font-size:96px;line-height:1.2;white-space:nowrap;color:#000;text-box:none}
+
+.zero{width:100%;height:auto;background:var(--pale)}
+.gl{height:960px;padding-top:115px;background:var(--red)}
+.gl-row{display:flex;justify-content:center;align-items:center;gap:64px;height:200px}
+.gl-row+.gl-row{margin-top:32px}
+.gl .gl-c{margin-top:68px;font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.56px;text-align:center;color:#fff}
+.gl .gl-v{margin-top:16px;opacity:.5}
+
+.spec{position:relative;height:600px;background:var(--pale);font-size:18px;line-height:1.55}
+.spec-g{display:grid;grid-template-columns:repeat(3,282px);gap:190px;width:1226px;padding-top:202px;margin:0 auto}
+.ln .spec-g{padding-top:156px}
+.ln .spec-b{letter-spacing:-.04em}
+.spec-h{letter-spacing:-.04em;color:var(--gray)}
+.cv .spec-b{margin-top:32px}
+.cv .spec-f{position:absolute;left:0;right:0;top:541px;font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.56px;text-align:center;color:var(--gray)}
+.closing{width:100%;height:auto}
+
+@media(max-width:760px){
+  .cv{width:auto}
+  .say{display:block;width:auto;padding:72px 16px 40px}
+  .cv>.say:first-child{padding-top:68px}
+  .say .say-n{display:inline-block;width:40px}
+  .say .say-t{display:inline-block}
+  .say-p{margin-top:24px!important;font-size:16px;letter-spacing:-.48px}
+  .say-p span{display:inline;text-align:left;white-space:normal}
+  .stack{gap:16px;padding:0 16px}
+  .two{grid-template-columns:minmax(0,1fr);gap:16px}
+  .two>img,.covers{width:100%;height:auto}
+  .title{height:auto;padding:96px 16px}
+  .title-b,.title-s{position:static}
+  .cv .title-b{font-size:17vw;letter-spacing:-.035em}
+  .title-s{margin-top:32px!important;font-size:16px}
+  .three{height:auto;aspect-ratio:912/1080;container-type:inline-size}
+  .three-in{transform:scale(calc(100cqw / 912px));transform-origin:0 0}
+  .card3{height:auto;padding:96px 16px}
+  .card3 dl div{grid-template-columns:112px 146px}
+  .covers{aspect-ratio:4/3;object-fit:cover}
+  .wts{gap:24px;padding-left:16px}
+  .wt{display:block;height:auto}
+  .cv .wt-l{width:auto;font-size:14px;text-align:left}
+  .wt-l i{display:inline;margin-left:4px}
+  .cv .wt-s{font-size:48px}
+  .zero{aspect-ratio:35/24}
+  .gl{height:auto;padding:64px 16px}
+  .gl-row{height:auto;gap:5.4%}
+  .gl-row svg{flex:none;width:calc(var(--w) / 1183 * 100%);height:auto}
+  .gl-row+.gl-row{margin-top:24px}
+  .gl .gl-c{margin-top:48px}
+  .gl .gl-v{margin-top:16px}
+  .spec{height:auto;padding:48px 16px;font-size:16px}
+  .spec-g,.ln .spec-g{grid-template-columns:minmax(0,1fr);gap:48px;width:auto;max-width:282px;margin:0;padding:0}
+  .cv .spec-b{margin-top:24px}
+  .cv .spec-f{position:static;margin-top:48px;text-align:left}
+}
+/* ===== 인쇄 질감: 벡터로 그린 네 곳. 종이 결은 곱하고(::before), 잉크가 덜 묻은 점은 밝게 얹는다(::after) ===== */
+.press{position:relative;isolation:isolate;overflow:hidden}
+.press::before,.press::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
+.press::before{background:url(img/paper.jpg) center/cover;mix-blend-mode:multiply;opacity:.5;transform:var(--flip,none)}
+.press::after{background:url(img/ink.webp) 0 0/1024px;mix-blend-mode:screen}
+.three.press{--flip:scale(-1)}
+.eye.press{--flip:scaleY(-1)}
+.gl.press{--flip:scaleX(-1)}
+/* 작은 글자를 읽는 두 상자는 종이 결만 글자 뒤에 깐다 */
+.spec{isolation:isolate;overflow:hidden}
+.spec::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/paper.jpg) 50% 88%/cover;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.ln.spec::before{transform:scale(-1)}
+/* 잉크가 종이에 스며 살짝 울퉁불퉁해진 가장자리 */
+.title-b,.three-n,.gl-row{filter:url(#bleed)}
+@media(max-width:760px){.press::after{background-size:512px}.title-b,.three-n,.gl-row{filter:url(#bleed-s)}}
+
+/* ===== 1984 애니메이션(움직임 줄이기 설정에서는 모두 멈춘 시안 그대로) ===== */
+/* 02 텔레스크린: 굵기 견본이 방송 자막처럼 흐르고, 가끔 한 줄의 신호가 튄다 */
+.wt-v{flex:1;min-width:0;overflow-x:clip;overflow-clip-margin:4px}
+.wt-v .wt-s{display:flex;width:max-content;animation:tele var(--d) linear infinite paused}
+.wts.on .wt-s{animation-play-state:running}
+.wt-s span{padding-right:96px}
+@keyframes tele{to{transform:translateX(-50%)}}
+.wt-v.jam{animation:jam .42s steps(1) both}
+@keyframes jam{
+  0%{transform:translateX(-10px);filter:drop-shadow(10px 0 var(--red));clip-path:inset(0 0 52% 0)}
+  25%{transform:translateX(14px);filter:drop-shadow(-14px 0 var(--red));clip-path:inset(38% 0 0 0)}
+  50%{transform:translateX(-4px);filter:drop-shadow(6px 0 var(--red));clip-path:inset(0)}
+  75%{transform:translateX(6px) skewX(-8deg);filter:none;clip-path:inset(22% 0 18% 0)}
+  100%{transform:none;filter:none;clip-path:none}}
+/* 03 빅 브러더: 숫자 0이 눈이 되어 보는 사람을 따라다닌다 */
+.eye{background:var(--pale)}
+.eye .zero{position:relative;background:none}
+.eye canvas{position:absolute;display:block}
+/* 굵기 비교: 평소에는 겹친 0과 눈만 보이고, 굵기를 고르면 눈이 사라지고 그 굵기와 치수만 남는다 */
+.eye canvas{transition:opacity .3s}
+.eye.eye-off canvas{opacity:0}
+.zero path,.zero circle{transition:fill-opacity .2s,stroke-opacity .2s}
+.zero.pick>path:not(.sel){fill-opacity:0;stroke-opacity:.24}
+.zero.pick>path.sel{fill:var(--red);fill-opacity:1}
+.zero.pick circle:not(.sel){fill-opacity:0}
+.zero .dim{display:none;font:600 32px BricoVar,sans-serif;font-variation-settings:"opsz" 14;letter-spacing:0;fill:#fffdf9}
+.zero .dim.sel{display:block}
+.zero .dim path{stroke:#fffdf9;stroke-width:2;fill:none}
+.wl,.wr{position:absolute;z-index:1;font-family:var(--bg);font-optical-sizing:none;font-variation-settings:"opsz" 14}
+.wl{left:32px;top:32px;display:grid}
+.wl button{display:grid;grid-template-columns:48px auto;justify-content:start;margin:0;border:0;padding:8px 16px 8px 0;background:none;font:inherit;font-size:20px;line-height:24px;letter-spacing:-.035em;text-align:left;color:var(--black);cursor:pointer;transition:color .2s}
+.wl.pick button{color:#8a8a8a}
+.wl.pick button.sel{color:var(--red)}
+.wl button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.wr{right:32px;top:40px;width:250px;display:grid;gap:16px;font-size:16px;letter-spacing:-.56px}
+.wr div{display:flex;justify-content:space-between;line-height:1.6}
+.wr dt{color:#8a8a8a}
+.wr dd{font-weight:600;font-variant-numeric:tabular-nums}
+.wr .wr-n dd{color:var(--red)}
+@media(max-width:760px){
+  .wl,.wr{position:relative;left:auto;right:auto;top:auto;width:auto}
+  .wl{grid-template-columns:repeat(7,1fr);padding:8px 8px 0}
+  .wl button{display:block;padding:12px 0;font-size:16px;text-align:center}
+  .wl button span+span{display:none}
+  .wr{padding:16px 16px 24px}
+  .zero .dim{font-size:56px}
+  .zero .dim path{stroke-width:4}
+}
+/* 04, 05 영화 자막: 위아래 시네마 바가 들어오고, 위 바에 in 1984가 찍힌 뒤 본문이 써지고, 문장마다 아래 바에 한국어 자막이 달린다 */
+.film .rest{color:transparent}
+.film .rest.cur{box-shadow:-2px 0 0 var(--red)}
+.film .rest.cur:empty{box-shadow:0 0 0 1px var(--red)}
+/* 문장 사이에서 쉬는 동안은 커서가 깜빡인다 */
+.film.wait .spec-b .rest.cur{animation:caret .65s steps(1) infinite}
+@keyframes caret{50%{box-shadow:none}}
+.film .lb{position:absolute;left:0;right:0;z-index:2;height:0;background:url(img/ink.webp) 0 0/1024px var(--black);background-blend-mode:screen;transition:height .8s cubic-bezier(.76,0,.24,1)}
+.film .lb.up{top:0}
+.film .lb.dn{bottom:0}
+.film.open .lb{height:104px}
+.film.shut .lb{height:50.2%}
+.cv .film .spec-f{top:46px;z-index:3;color:#fffdf9}
+.film .spec-f .rest.cur{box-shadow:-2px 0 0 #fffdf9}
+.film .cap{position:absolute;left:0;right:0;bottom:0;z-index:3;height:104px;padding:0 32px;display:grid;place-items:center;font:500 24px/1.4 var(--pt);letter-spacing:-.03em;text-align:center;word-break:keep-all;color:#fffdf9}
+@media(max-width:760px){
+  .spec.film{padding-top:96px;padding-bottom:124px}
+  .cv .film .spec-f{position:absolute;top:18px;margin:0;text-align:center}
+  .film.open:not(.shut) .lb.up{height:48px}
+  .film.open:not(.shut) .lb.dn{height:84px}
+  .film .cap{height:84px;padding:0 16px;font-size:16px;text-wrap:balance}
+}
+/* 05 검열: 줄마다 검은 띠가 덮이고 마지막 문장만 붉게 남는다. 띠 사이 틈이 곧 행간이다 */
+.ln .bar{background:linear-gradient(var(--black),var(--black)) 0 .23em/0% .9em no-repeat;transition:background-size .42s cubic-bezier(.76,0,.24,1) calc(var(--i)*130ms)}
+.ln.cut .bar{background-size:100% .9em;color:transparent;transition:background-size .42s cubic-bezier(.76,0,.24,1) calc(var(--i)*130ms),color 0s calc(var(--i)*130ms + .4s)}
+.ln.lift .bar{background-position:100% .23em}
+.ln .bb{position:relative;z-index:1}
+.ln .bb,.ln .cap{transition:color .5s}
+.ln.cut .bb,.ln.cut .cap{color:var(--red);transition-delay:1.3s}
+</style>
+</head>
+<body>
+<!-- pf-transition -->
+<style>
+html.pf-loading{overflow:hidden}
+#pf-cover{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#fff}
+#pf-cover .pf-n{display:flex;font:400 16px/1 PfgNohemi,system-ui,sans-serif;letter-spacing:-.24px;color:#151515;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
+#pf-cover .pf-n span{width:.64em;text-align:center}
+#pf-cover .pf-n span.z{color:#b3b3b3}
+</style>
+<div id="pf-cover" class="pf-cv" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div class="pf-n"><span class="z">0</span><span class="z">0</span><span>1</span></div></div>
+<script>document.documentElement.classList.add('pf-loading');setTimeout(function(){document.documentElement.classList.remove('pf-loading');var c=document.getElementById('pf-cover');if(c)c.remove()},12000);</script>
+<script src="../transition.js"></script>
+<!-- /pf-transition -->
+<!-- pf-gnb -->
+<style>
+@font-face{font-family:PfgNohemi;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf) format('truetype')}
+@font-face{font-family:PfgNohemi;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
+#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-weight:400;font-style:normal;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-transform:none;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb *{box-sizing:border-box}
+#pf-gnb p{margin:0;text-box:none}
+#pf-gnb a{pointer-events:auto;color:#fff;text-decoration:none;font-family:inherit;padding:0;margin:0;background:none}
+#pf-gnb .pfg-home{display:block;line-height:0}
+#pf-gnb .pfg-logo{display:block;width:100px;height:20px;color:#fff;background:none;overflow:visible}
+#pf-gnb .pfg-cat,#pf-gnb .pfg-side{display:flex;align-items:center;gap:32px;font-size:18px;line-height:1.55;letter-spacing:-.63px;white-space:nowrap}
+#pf-gnb .pfg-side{justify-content:flex-end}
+#pf-gnb .pfg-cat a{font-weight:400;display:flex;justify-content:center}
+#pf-gnb .pfg-roll,#pf-gnb .pfg-resume{display:block;position:relative;top:1px;height:22px;overflow:hidden;line-height:22px;font-size:inherit;letter-spacing:inherit}
+#pf-gnb .pfg-roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+#pf-gnb .pfg-roll>span+span{font-weight:500}
+#pf-gnb .pfg-cat a.pfg-on .pfg-roll>span{transform:translateY(-100%)}
+#pf-gnb .pfg-clock{font-variant-numeric:tabular-nums}
+#pf-gnb .pfg-clock .pfg-roll{text-align:right}
+#pf-gnb .pfg-clock .pfg-roll>span{font-weight:400;transform:translateY(calc(-100% * var(--i, 0)))}
+#pf-gnb .pfg-clock .pfg-roll.snap>span{transition:none}
+#pf-gnb .pfg-arr{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;overflow:visible}
+#pf-gnb .pfg-cat a:hover,#pf-gnb .pfg-resume:hover{opacity:.55}
+@media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
+@media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+#pf-top{position:fixed;z-index:2147483000;right:32px;bottom:32px;margin:0;border:0;background:none;padding:0;cursor:pointer;color:#fff;mix-blend-mode:difference;font:400 16px/1.55 PfgNohemi,'Pretendard',system-ui,sans-serif;letter-spacing:-.24px;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-box:trim-both cap alphabetic;text-transform:none;-webkit-font-smoothing:antialiased}
+#pf-top:hover{opacity:.55}
+@media(max-width:700px){#pf-top{right:16px;bottom:20px}}
+</style>
+<header id="pf-gnb">
+  <nav class="pfg-cat" aria-label="Portfolio">
+    <a href="../#works" class="pfg-on" aria-current="page"><span class="pfg-roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+    <a href="../#about"><span class="pfg-roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a href="../labs/"><span class="pfg-roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
+  </nav>
+  <a class="pfg-home" href="../" aria-label="BEEN.TC home"><svg class="pfg-logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
+  <div class="pfg-side">
+    <p class="pfg-clock" id="pfg-clock" aria-label="Local time in Seoul and Tokyo"><span class="pfg-roll" id="pfg-clockRoll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span><span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span><span aria-hidden="true">KOR <span data-tz="Asia/Seoul">4:06 AM</span></span></span></p>
+    <a href="https://drive.google.com/file/d/1H1awr2Jg1HoAM9ns_yQbtObti5DCUYmZ/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume<svg class="pfg-arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  </div>
+</header>
+<button id="pf-top" type="button">Scroll Top</button>
+<script>
+(function(){
+  var clock = document.getElementById('pfg-clock'), roll = document.getElementById('pfg-clockRoll');
+  var zones = [].map.call(clock.querySelectorAll('[data-tz]'), function (el) {
+    return [el, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true })];
+  });
+  function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
+  tick();
+  document.getElementById('pf-top').addEventListener('click', function () { scrollTo({ top: 0 }); });
+  var step = 0;
+  setInterval(function () {
+    roll.style.setProperty('--i', ++step);
+    if (step === 2) setTimeout(function () {
+      roll.classList.add('snap'); roll.style.setProperty('--i', step = 0);
+      roll.offsetHeight; roll.classList.remove('snap');
+    }, 700);
+  }, 3000);
+})();
+</script>
+<!-- /pf-gnb -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bleed" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="84"/><feDisplacementMap in="SourceGraphic" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="bleed-s" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="84"/><feDisplacementMap in="SourceGraphic" scale="0.9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<!-- pf-projcover -->
+<link rel="stylesheet" href="../cover.css">
+<header class="pfc" style="--pos:50% 50%;--pos-m:50% 50%">
+  <div class="pfc-photo"><img src="img/cover.jpg" width="1920" height="720" alt="Bricolage Grotesque로 1984 문구를 짠 펼친 책" fetchpriority="high"></div>
+  <section class="pfc-info" aria-label="Project information">
+    <h1 class="pfc-sr">Bricolage Grotesque</h1>
+    <dl>
+      <div><dt>Category</dt><dd>Typography, Editorial Design</dd></div>
+      <div><dt>Scope</dt><dd>Type Research, Type Specimen, Editorial Design, Mockup</dd></div>
+      <div><dt>Project Type</dt><dd>Personal Project</dd></div>
+      <div><dt>Period</dt><dd>Dec 2026</dd></div>
+    </dl>
+  </section>
+</header>
+<!-- /pf-projcover -->
+<main class="cv" id="cv">
+<section class="say" aria-labelledby="t01">
+  <p class="say-n">01 /</p><h2 class="say-t" id="t01">Background</h2>
+  <p class="say-p"><span class="say-1">Bricolage Grotesque was designed by Mathieu Triay,</span> <span class="say-2">starting from Jérémy Landes’s open-source Mayenne Sans. Drawing on the expressive French Antique Olive and British Stephenson Blake Grotesques, Triay created a typeface that reflects his experience of living between cultures and rebuilding a sense of identity.</span></p>
+</section>
+<div class="stack">
+  <section class="title press"><p class="title-b">Bricolage<br>Grotesque</p><p class="title-s">Medium, -3.5%</p></section>
+  <img class="covers" src="img/covers.jpg" width="1856" height="960" loading="lazy" alt="빨간 바탕에 줄지어 놓인 1984 표지">
+  <div class="two">
+    <section class="three press" aria-label="글자마다 달라지는 기준선"><div class="three-in" id="gf" aria-hidden="true"><i class="mk up" style="top:99px"></i><i class="mk up" style="top:231px"></i><i class="mk up" style="top:343px"></i><i class="mk" style="top:797px"></i><i class="mk" style="top:930px"></i><p class="three-n">3</p></div></section>
+    <section class="card3"><dl>
+      <div><dt>Typeface:</dt><dd>Bricolage Grotesque</dd></div>
+      <div><dt>Weight:</dt><dd>Regular</dd></div>
+      <div><dt>Size:</dt><dd>780 px</dd></div>
+      <div><dt>Letter:</dt><dd id="gfL">[3]</dd></div>
+      <div><dt>Unicode:</dt><dd id="gfU">U+0033</dd></div>
+    </dl></section>
+  </div>
+</div>
+<section class="say" aria-labelledby="t02">
+  <p class="say-n">02 /</p><h2 class="say-t" id="t02">Typeface</h2>
+  <p class="say-p"><span class="say-1">Bricolage Grotesque features compact spacing, sturdy</span> <span class="say-2">strokes, and distinctive letterforms. Its varying proportions, expressive curves, and subtly irregular details give the typeface a lively, unconventional character while maintaining a clear overall structure.</span></p>
+</section>
+<section class="wts" aria-label="Font weights">
+  <div class="wt"><p class="wt-l">ExtraLight<i>(200)</i></p><p class="wt-s" style="font-weight:200">Nothing begins from nothing. Every idea carries</p></div>
+  <div class="wt"><p class="wt-l">Light<i>(300)</i></p><p class="wt-s" style="font-weight:300">fragments of another. A curve remembers the</p></div>
+  <div class="wt"><p class="wt-l">Regular<i>(400)</i></p><p class="wt-s" style="font-weight:400">past. A line anticipates the future. Between</p></div>
+  <div class="wt"><p class="wt-l">Medium<i>(500)</i></p><p class="wt-s" style="font-weight:500">history and invention, new forms emerge not by</p></div>
+  <div class="wt"><p class="wt-l">SemiBold<i>(600)</i></p><p class="wt-s" style="font-weight:600">imitation, but by transformation. We collect,</p></div>
+  <div class="wt"><p class="wt-l">Bold<i>(700)</i></p><p class="wt-s" style="font-weight:700">reshape, and redefine until familiar pieces become</p></div>
+  <div class="wt"><p class="wt-l">ExtraBold<i>(800)</i></p><p class="wt-s" style="font-weight:800">something entirely unexpected. Design is never...</p></div>
+</section>
+<section class="say" aria-labelledby="t03">
+  <p class="say-n">03 /</p><h2 class="say-t" id="t03">Family</h2>
+  <p class="say-p"><span class="say-1">Bricolage Grotesque is a variable font family with three</span> <span class="say-2">adjustable axes: weight, width, and optical size. Ranging from ExtraLight to ExtraBold, it can shift from compact to spacious while adapting its details to different text sizes, making it versatile across a wide range of applications.</span></p>
+</section>
+<div class="stack">
+  <div class="eye press"><svg class="zero" viewBox="0 0 1856 960" preserveAspectRatio="xMidYMid slice" fill="none" role="img" aria-label="ExtraLight부터 ExtraBold까지 일곱 굵기를 겹친 숫자 0의 윤곽"><path d="M923.581 1621.51C826.045 1621.51 736.763 1605.01 655.734 1571.99C576.205 1537.48 507.93 1487.96 450.91 1423.44C393.889 1358.92 350.373 1278.64 320.362 1182.6C290.352 1086.57 275.346 977.028 275.346 853.984C275.346 679.921 303.856 535.869 360.877 421.827C417.898 306.286 495.926 220.005 594.962 162.984C695.498 104.463 808.789 75.2021 934.835 75.2021C1063.88 75.2021 1177.17 104.463 1274.71 162.984C1372.24 221.505 1448.02 307.786 1502.04 421.827C1556.06 535.869 1583.07 676.92 1583.07 844.98C1583.07 972.527 1566.56 1085.07 1533.55 1182.6C1502.04 1280.14 1456.27 1361.17 1396.25 1425.69C1337.73 1490.21 1267.96 1538.98 1186.93 1571.99C1107.4 1605.01 1019.62 1621.51 923.581 1621.51ZM932.584 1337.91C965.596 1337.91 998.608 1330.41 1031.62 1315.4C1066.13 1298.89 1097.64 1272.64 1126.15 1236.62C1154.66 1200.61 1177.17 1152.59 1193.68 1092.57C1210.18 1031.05 1218.44 954.52 1218.44 862.987C1218.44 753.447 1206.43 661.164 1182.42 586.137C1158.42 511.11 1124.65 454.089 1081.14 415.075C1037.62 376.061 986.603 356.554 928.082 356.554C886.067 356.554 842.551 370.809 797.535 399.319C752.519 427.83 715.005 477.348 684.994 547.873C654.983 618.399 639.978 718.185 639.978 847.231C639.978 937.264 647.481 1013.79 662.486 1076.81C678.992 1138.34 700.75 1188.6 727.76 1227.62C756.27 1265.13 787.781 1292.89 822.294 1310.9C858.307 1328.91 895.07 1337.91 932.584 1337.91Z" fill="#D23F3F" fill-opacity="0.14" stroke="#151515"/>
+<path d="M924.574 1621.51C830.04 1621.51 743.008 1604.26 663.48 1569.74C585.451 1535.23 518.677 1485.71 463.157 1421.19C407.637 1355.17 364.872 1274.89 334.861 1180.35C304.85 1084.32 289.845 975.528 289.845 853.984C289.845 682.922 317.605 539.62 373.125 424.078C428.645 308.537 505.172 221.505 602.708 162.984C700.243 104.463 810.533 75.2021 933.577 75.2021C1061.12 75.2021 1172.16 105.213 1266.7 165.235C1362.73 225.256 1436.26 313.038 1487.28 428.58C1539.8 542.621 1566.06 682.172 1566.06 847.231C1566.06 971.776 1550.3 1082.82 1518.79 1180.35C1488.78 1276.39 1445.26 1357.42 1388.24 1423.44C1331.22 1487.96 1263.7 1537.48 1185.67 1571.99C1107.64 1605.01 1020.61 1621.51 924.574 1621.51ZM931.327 1364.92C970.341 1364.92 1007.85 1355.92 1043.87 1337.91C1081.38 1319.9 1115.14 1291.39 1145.15 1252.38C1175.16 1211.86 1199.17 1160.09 1217.18 1097.07C1235.19 1032.55 1244.19 953.02 1244.19 858.485C1244.19 745.945 1230.68 650.66 1203.68 572.632C1176.67 493.103 1139.9 433.082 1093.39 392.567C1046.87 350.552 992.099 329.544 929.076 329.544C879.558 329.544 830.79 346.05 782.773 379.062C734.755 410.573 694.241 463.843 661.229 538.87C629.717 613.897 613.962 716.684 613.962 847.231C613.962 938.764 622.215 1017.54 638.721 1083.57C656.727 1148.09 679.986 1201.36 708.496 1243.37C738.507 1283.89 772.269 1314.65 809.783 1335.66C848.797 1355.17 889.311 1364.92 931.327 1364.92Z" fill="#D23F3F" fill-opacity="0.28" stroke="#151515"/>
+<path d="M924.469 1621.51C831.435 1621.51 746.654 1604.26 670.127 1569.74C593.599 1533.73 527.575 1483.46 472.055 1418.94C418.035 1352.91 376.02 1272.64 346.009 1178.1C317.499 1082.07 303.244 974.027 303.244 853.984C303.244 685.923 330.254 544.122 384.273 428.58C439.793 313.038 514.82 225.256 609.355 165.235C703.889 105.213 811.928 75.2021 933.472 75.2021C1059.52 75.2021 1168.31 105.963 1259.84 167.486C1352.87 229.008 1424.15 317.54 1473.67 433.082C1524.69 548.623 1550.19 687.424 1550.19 849.482C1550.19 971.026 1535.19 1079.82 1505.18 1175.85C1476.67 1270.38 1434.65 1351.41 1379.13 1418.94C1323.61 1484.96 1257.59 1535.23 1181.06 1569.74C1104.53 1604.26 1019 1621.51 924.469 1621.51ZM931.221 1391.93C974.737 1391.93 1016.75 1382.17 1057.27 1362.67C1097.78 1341.66 1133.79 1310.15 1165.31 1268.13C1196.82 1224.62 1221.58 1169.1 1239.58 1101.57C1257.59 1032.55 1266.59 950.019 1266.59 853.984C1266.59 738.442 1252.34 639.406 1223.83 556.876C1195.32 474.347 1155.55 411.324 1104.53 367.808C1055.02 324.292 996.495 302.534 928.97 302.534C873.45 302.534 819.431 320.541 766.912 356.554C715.893 391.066 673.128 448.087 638.615 527.616C605.603 607.145 589.097 713.683 589.097 847.231C589.097 941.766 598.101 1023.55 616.107 1092.57C634.114 1160.09 658.122 1216.36 688.133 1261.38C719.645 1304.9 755.658 1337.91 796.172 1360.42C838.187 1381.42 883.204 1391.93 931.221 1391.93Z" fill="#D23F3F" fill-opacity="0.42" stroke="#151515"/>
+<path d="M927.713 1621.51C836.18 1621.51 752.9 1603.5 677.873 1567.49C602.845 1531.48 538.322 1480.46 484.303 1414.44C431.784 1348.41 391.269 1268.13 362.759 1173.6C334.248 1079.07 319.993 973.277 319.993 856.235C319.993 689.674 346.253 548.623 398.772 433.082C451.291 316.039 523.317 227.507 614.85 167.486C707.883 105.963 813.672 75.2021 932.215 75.2021C1056.76 75.2021 1164.05 106.714 1254.08 169.736C1344.11 232.759 1413.14 322.792 1461.16 439.834C1510.67 555.376 1535.43 692.675 1535.43 851.733C1535.43 968.775 1521.18 1075.31 1492.67 1171.35C1464.16 1265.88 1422.89 1346.91 1368.87 1414.44C1314.85 1480.46 1250.33 1531.48 1175.3 1567.49C1101.78 1603.5 1019.25 1621.51 927.713 1621.51ZM929.964 1416.69C979.482 1416.69 1026 1405.43 1069.51 1382.93C1113.03 1360.42 1151.29 1326.65 1184.31 1281.64C1217.32 1235.12 1242.83 1176.6 1260.83 1106.07C1280.34 1034.05 1290.09 949.268 1290.09 851.733C1290.09 731.69 1275.09 628.902 1245.08 543.371C1215.07 457.841 1173.05 392.567 1119.03 347.551C1065.01 301.034 1001.99 277.775 929.964 277.775C868.442 277.775 809.17 297.282 752.149 336.297C696.629 373.81 651.613 434.582 617.101 518.613C582.588 601.142 565.332 710.682 565.332 847.231C565.332 943.266 574.335 1027.3 592.342 1099.32C610.348 1169.85 635.857 1229.12 668.869 1277.14C701.881 1323.65 740.145 1358.92 783.661 1382.93C828.677 1405.43 877.445 1416.69 929.964 1416.69Z" fill="#D23F3F" fill-opacity="0.56" stroke="#151515"/>
+<path d="M928.706 1621.51C838.674 1621.51 756.894 1603.5 683.368 1567.49C609.841 1531.48 546.818 1479.71 494.299 1412.19C443.281 1344.66 403.517 1264.38 375.006 1171.35C347.996 1076.81 334.492 971.776 334.492 856.235C334.492 691.175 360.001 550.874 411.019 435.332C462.038 318.29 532.563 229.008 622.596 167.486C712.628 105.963 816.166 75.2021 933.208 75.2021C1054.75 75.2021 1159.04 108.214 1246.07 174.238C1334.6 238.761 1402.13 329.544 1448.64 446.586C1496.66 562.128 1520.67 697.927 1520.67 853.984C1520.67 968.025 1507.17 1072.31 1480.16 1166.85C1453.15 1261.38 1413.38 1342.41 1360.86 1409.93C1308.34 1477.46 1246.07 1529.98 1174.05 1567.49C1102.02 1603.5 1020.24 1621.51 928.706 1621.51ZM928.706 1443.7C984.227 1443.7 1035.24 1431.69 1081.76 1407.68C1128.28 1382.17 1168.79 1344.66 1203.31 1295.14C1239.32 1245.63 1267.08 1184.1 1286.59 1110.58C1306.09 1035.55 1315.85 947.768 1315.85 847.231C1315.85 722.686 1299.34 616.148 1266.33 527.616C1234.82 439.084 1189.8 370.809 1131.28 322.792C1074.26 274.774 1007.48 250.766 930.957 250.766C861.932 250.766 797.409 271.773 737.387 313.788C678.866 354.303 630.849 418.826 593.335 507.358C557.322 594.39 539.316 707.681 539.316 847.231C539.316 944.767 549.069 1031.05 568.576 1106.07C588.083 1179.6 615.093 1241.87 649.606 1292.89C684.118 1342.41 724.633 1379.92 771.149 1405.43C819.167 1430.94 871.686 1443.7 928.706 1443.7Z" fill="#D23F3F" fill-opacity="0.7" stroke="#151515"/>
+<path d="M928.601 1621.51C841.569 1621.51 762.041 1603.5 690.015 1567.49C617.989 1529.98 556.466 1477.46 505.448 1409.93C455.93 1342.41 417.666 1262.13 390.656 1169.1C363.647 1074.56 350.142 970.276 350.142 856.235C350.142 694.176 374.15 555.376 422.168 439.834C471.686 322.792 539.96 232.759 626.992 169.736C714.023 106.714 815.31 75.2021 930.852 75.2021C1050.9 75.2021 1153.68 108.964 1239.21 176.489C1324.74 242.513 1390.02 334.046 1435.03 451.088C1481.55 568.13 1504.81 703.179 1504.81 856.235C1504.81 967.275 1491.3 1069.31 1464.29 1162.35C1438.79 1255.38 1400.52 1336.41 1349.5 1405.43C1299.99 1474.46 1239.96 1527.73 1169.44 1565.24C1098.91 1602.75 1018.63 1621.51 928.601 1621.51ZM926.35 1470.71C987.872 1470.71 1043.39 1457.2 1092.91 1430.19C1142.43 1403.18 1185.19 1363.42 1221.21 1310.9C1258.72 1258.38 1287.23 1193.11 1306.74 1115.08C1327.75 1035.55 1338.25 944.767 1338.25 842.73C1338.25 715.184 1320.99 605.644 1286.48 514.111C1253.47 421.077 1206.2 349.801 1144.68 300.284C1083.16 249.265 1011.13 223.756 928.601 223.756C855.074 223.756 786.8 246.264 723.777 291.28C660.754 336.297 609.736 404.571 570.722 496.104C533.208 587.637 514.451 704.68 514.451 847.231C514.451 947.768 524.205 1037.05 543.712 1115.08C564.719 1191.61 593.23 1256.88 629.243 1310.9C665.256 1363.42 708.021 1403.18 757.539 1430.19C808.558 1457.2 864.828 1470.71 926.35 1470.71Z" fill="#D23F3F" fill-opacity="0.85" stroke="#151515"/>
+<path d="M930.694 1621.51C845.163 1621.51 767.134 1602.75 696.609 1565.24C627.584 1527.73 568.312 1475.21 518.795 1407.68C469.277 1338.66 431.013 1257.63 404.003 1164.6C378.494 1071.56 365.739 968.775 365.739 856.235C365.739 697.177 388.998 559.127 435.514 442.085C483.532 325.043 549.556 235.01 633.586 171.987C719.117 107.464 818.153 75.2021 930.694 75.2021C1049.24 75.2021 1149.77 109.715 1232.3 178.74C1316.33 246.264 1380.11 339.298 1423.62 457.841C1467.14 574.883 1488.9 708.431 1488.9 858.485C1488.9 966.525 1476.89 1067.06 1452.88 1160.09C1428.87 1251.63 1392.11 1332.66 1342.59 1403.18C1294.58 1472.21 1236.05 1526.23 1167.03 1565.24C1098 1602.75 1019.23 1621.51 930.694 1621.51ZM926.192 1497.72C992.216 1497.72 1051.49 1483.46 1104.01 1454.95C1158.03 1424.94 1203.79 1382.17 1241.31 1326.65C1280.32 1269.63 1310.33 1200.61 1331.34 1119.58C1352.35 1037.05 1362.85 943.266 1362.85 838.228C1362.85 707.681 1344.84 594.39 1308.83 498.355C1274.32 402.32 1224.8 328.044 1160.28 275.525C1095.75 223.006 1019.23 196.746 930.694 196.746C849.664 196.746 775.387 220.755 707.863 268.772C641.839 316.79 588.57 388.816 548.055 484.85C509.041 580.885 489.534 701.679 489.534 847.231C489.534 949.268 500.038 1040.8 521.045 1121.83C542.053 1201.36 571.314 1269.63 608.827 1326.65C647.841 1382.17 693.608 1424.94 746.127 1454.95C800.146 1483.46 860.168 1497.72 926.192 1497.72Z" fill="#D23F3F" stroke="#151515"/>
+<circle cx="926.721" cy="356.445" r="5.10548" fill="#151515"/>
+<circle cx="1363.24" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="490.203" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="926.721" cy="330.918" r="5.10548" fill="#151515"/>
+<circle cx="1337.71" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="514.454" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="926.721" cy="302.838" r="5.10548" fill="#151515"/>
+<circle cx="1316.01" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="539.981" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="926.721" cy="277.311" r="5.10548" fill="#151515"/>
+<circle cx="1289.21" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="565.509" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="926.721" cy="250.506" r="5.10548" fill="#151515"/>
+<circle cx="1266.24" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="589.76" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="926.721" cy="223.703" r="5.10548" fill="#151515"/>
+<circle cx="1243.26" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="614.011" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="926.721" cy="196.898" r="5.10548" fill="#151515"/>
+<circle cx="1217.73" cy="844.018" r="5.10548" fill="#151515"/>
+<circle cx="640.814" cy="844.018" r="5.10548" fill="#151515"/></svg>
+    <div class="wl" role="group" aria-label="굵기 고르기"><button type="button" aria-pressed="false" style="font-weight:200"><span>200</span><span>ExtraLight</span></button><button type="button" aria-pressed="false" style="font-weight:300"><span>300</span><span>Light</span></button><button type="button" aria-pressed="false" style="font-weight:400"><span>400</span><span>Regular</span></button><button type="button" aria-pressed="false" style="font-weight:500"><span>500</span><span>Medium</span></button><button type="button" aria-pressed="false" style="font-weight:600"><span>600</span><span>SemiBold</span></button><button type="button" aria-pressed="false" style="font-weight:700"><span>700</span><span>Bold</span></button><button type="button" aria-pressed="false" style="font-weight:800"><span>800</span><span>ExtraBold</span></button></div>
+    <dl class="wr"><div class="wr-n"><dt>Weight</dt><dd></dd></div><div><dt>Vertical stroke</dt><dd></dd></div><div><dt>Horizontal stroke</dt><dd></dd></div><div><dt>Counter width</dt><dd></dd></div><div><dt>Units per em</dt><dd>1,000</dd></div></dl>
+  </div>
+  <section class="gl press">
+    <div class="gl-row"><svg role="img" aria-label="g" style="--w:287" width="287" height="200" viewBox="0 0 287 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M68.0449 200C52.3496 200 39.4297 198.753 29.2852 196.259C19.332 193.957 11.9629 190.312 7.17773 185.324C2.39258 180.528 0 174.484 0 167.194C0 158.369 3.44531 151.079 10.3359 145.324C17.2266 139.568 27.6582 135.731 41.6309 133.813V128.633C31.4863 128.633 23.8301 127.386 18.6621 124.892C13.4941 122.398 10.9102 118.657 10.9102 113.669C10.9102 108.489 13.4941 104.173 18.6621 100.719C23.8301 97.0743 32.2519 93.717 43.9277 90.6475V85.1799C32.2519 84.988 23.3516 81.5348 17.2266 74.8201C11.1016 67.9137 8.03906 58.9928 8.03906 48.0576C8.03906 38.2734 10.623 29.8321 15.791 22.7338C21.1504 15.4436 28.8066 9.8801 38.7598 6.04317C48.9043 2.01439 60.9629 0 74.9355 0H144.99V22.1583L99.0527 14.964V20.4317C110.154 22.7338 118.672 26.6667 124.605 32.2302C130.539 37.6019 133.506 44.8921 133.506 54.1007C133.506 62.3501 131.113 69.5444 126.328 75.6835C121.543 81.8225 114.461 86.6187 105.082 90.0719C95.8945 93.3333 84.5059 94.964 70.916 94.964C68.2363 94.964 65.3652 94.8681 62.3027 94.6763C59.4316 94.2926 55.6035 93.717 50.8184 92.9496C45.6504 96.211 41.4394 99.1847 38.1855 101.871C35.123 104.556 33.5918 106.954 33.5918 109.065C33.5918 111.175 35.0273 112.902 37.8984 114.245C40.9609 115.396 44.5977 116.163 48.8086 116.547C53.0195 116.93 56.9434 117.122 60.5801 117.122H94.1719C98 117.122 102.785 117.506 108.527 118.273C114.461 119.041 120.299 120.671 126.041 123.165C131.975 125.659 136.951 129.496 140.971 134.676C144.99 139.856 147 147.05 147 156.259C147 166.619 143.938 175.06 137.812 181.583C131.687 188.106 122.787 192.806 111.111 195.683C99.4355 198.561 85.0801 200 68.0449 200ZM68.6191 178.417C81.2519 178.417 91.5879 177.554 99.6269 175.827C107.666 174.293 113.504 171.799 117.141 168.345C120.969 164.892 122.883 160.48 122.883 155.108C122.883 150.12 121.543 146.283 118.863 143.597C116.375 140.719 113.217 138.705 109.389 137.554C105.561 136.403 101.732 135.731 97.9043 135.54C94.0762 135.156 90.8223 134.964 88.1426 134.964H54.5508C43.4492 137.458 35.793 140.911 31.582 145.324C27.3711 149.736 25.2656 154.436 25.2656 159.424C25.2656 164.796 27.1797 168.825 31.0078 171.511C34.8359 174.197 40.0039 176.019 46.5117 176.978C53.2109 177.938 60.5801 178.417 68.6191 178.417ZM72.0644 77.9856C84.123 77.9856 93.2148 75.4916 99.3398 70.5036C105.465 65.5156 108.527 58.801 108.527 50.3597C108.527 41.3429 105.369 33.9568 99.0527 28.2014C92.9277 22.2542 83.6445 19.2806 71.2031 19.2806C59.1445 19.2806 49.8613 22.0624 43.3535 27.6259C37.0371 33.1895 33.8789 40.3837 33.8789 49.2086C33.8789 54.964 35.3145 60.048 38.1855 64.4604C41.248 68.6811 45.5547 72.0384 51.1055 74.5324C56.8477 76.8345 63.834 77.9856 72.0644 77.9856Z" fill="white"/>
+<path opacity="0.5" d="M287 131.436C287 154.381 281.779 171.545 271.338 182.927C260.896 194.309 244.513 200 222.19 200C215.709 200 209.048 199.277 202.207 197.832C195.546 196.387 189.425 194.038 183.844 190.786C178.443 187.534 173.942 183.288 170.342 178.049C166.741 172.809 164.761 166.396 164.401 158.808H187.354C187.534 162.963 188.795 166.486 191.135 169.377C193.655 172.267 196.626 174.616 200.046 176.423C203.647 178.229 207.518 179.494 211.658 180.217C215.799 181.12 219.759 181.572 223.54 181.572C231.101 181.572 237.492 180.217 242.713 177.507C247.934 174.977 252.255 171.364 255.675 166.667C259.096 162.15 261.526 156.64 262.966 150.135C264.586 143.631 265.397 136.495 265.397 128.726V119.512H264.857C260.896 128.184 254.865 134.598 246.764 138.753C238.842 142.728 230.381 144.715 221.38 144.715C210.938 144.715 201.847 142.818 194.105 139.024C186.364 135.23 179.883 130.172 174.662 123.848C169.442 117.344 165.481 109.846 162.781 101.355C160.26 92.6829 159 83.5592 159 73.9837C159 65.673 160.08 57.1816 162.241 48.5095C164.401 39.6567 168.001 31.7073 173.042 24.6613C178.083 17.4345 184.744 11.5628 193.025 7.04608C201.307 2.34869 211.478 0 223.54 0C232.361 0 240.463 1.98735 247.844 5.96206C255.225 9.7561 260.986 15.5375 265.127 23.3062H265.397V3.25204H287V131.436ZM222.73 124.661C230.291 124.661 236.682 123.126 241.903 120.054C247.304 116.802 251.624 112.647 254.865 107.588C258.105 102.349 260.446 96.477 261.886 89.9729C263.506 83.4688 264.316 76.9648 264.316 70.4607C264.316 64.318 263.596 58.2656 262.156 52.3035C260.716 46.3415 258.376 41.0117 255.135 36.3144C252.075 31.4363 248.024 27.5519 242.983 24.6613C237.942 21.7706 231.821 20.3252 224.62 20.3252C217.239 20.3252 210.938 21.7706 205.717 24.6613C200.496 27.3713 196.176 31.075 192.755 35.7724C189.515 40.4697 187.084 45.8898 185.464 52.0325C184.024 58.1753 183.304 64.589 183.304 71.2737C183.304 77.5971 183.934 83.9205 185.194 90.2439C186.454 96.5673 188.615 102.349 191.675 107.588C194.736 112.647 198.786 116.802 203.827 120.054C208.868 123.126 215.169 124.661 222.73 124.661Z" fill="white"/>
+</g>
+</svg><svg role="img" aria-label="6" style="--w:296" width="296" height="200" viewBox="0 0 296 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M81.3707 200C55.888 200 35.9073 191.776 21.4286 175.327C7.14286 158.878 0 134.398 0 101.887C0 81.1805 2.99228 63.1834 8.97683 47.8955C15.1544 32.6077 24.1313 20.8031 35.9073 12.4819C47.6834 4.16062 62.1622 0 79.3436 0C88.2239 0 96.332 1.1611 103.668 3.4833C111.197 5.80551 117.761 9.28882 123.359 13.9332C128.958 18.5776 133.591 24.3832 137.259 31.3498C140.927 38.1229 143.243 46.0571 144.208 55.1524L119.015 61.5385C118.05 52.6367 115.637 45.3798 111.776 39.7678C108.108 34.1558 103.378 29.9952 97.5869 27.2859C91.9884 24.5767 85.7143 23.2221 78.7645 23.2221C69.305 23.2221 61.1969 25.4475 54.4401 29.8984C47.6834 34.3493 42.1815 40.3483 37.9344 47.8955C33.6873 55.4427 30.5985 64.0542 28.668 73.73C26.7375 83.2124 25.7722 93.2753 25.7722 103.919C25.7722 110.305 26.2548 117.078 27.2201 124.238C28.1853 131.398 29.5367 138.171 31.2741 144.557H33.8803C33.1081 132.559 34.1699 122.4 37.0656 114.078C40.1544 105.564 44.4981 98.6937 50.0965 93.4688C55.695 88.2438 62.0656 84.3735 69.2085 81.8578C76.3513 79.342 83.6873 78.0842 91.2162 78.0842C101.641 78.0842 111.293 80.3096 120.174 84.7605C129.054 89.2114 136.197 95.791 141.602 104.499C147.201 113.208 150 124.045 150 137.01C150 145.331 148.649 153.266 145.946 160.813C143.436 168.36 139.382 175.133 133.784 181.132C128.185 186.938 121.042 191.582 112.355 195.065C103.668 198.355 93.3398 200 81.3707 200ZM79.3436 177.358C87.4517 177.358 94.305 176.197 99.9035 173.875C105.502 171.553 110.039 168.457 113.514 164.586C116.988 160.716 119.498 156.459 121.042 151.814C122.587 146.976 123.359 142.042 123.359 137.01C123.359 128.302 121.429 121.142 117.568 115.53C113.9 109.918 109.073 105.757 103.089 103.048C97.2973 100.339 91.0232 98.984 84.2664 98.984C75.7722 98.984 68.3398 100.822 61.9691 104.499C55.7915 108.176 50.8687 113.304 47.2008 119.884C43.7259 126.463 41.9884 134.107 41.9884 142.816C41.9884 149.782 43.0502 155.491 45.1737 159.942C47.4903 164.393 50.4826 167.876 54.1506 170.392C57.8185 172.908 61.7761 174.746 66.0232 175.907C70.4633 176.875 74.9035 177.358 79.3436 177.358Z" fill="white"/>
+<path opacity="0.5" d="M266.748 50.2778C265.634 41.3889 262.198 34.2593 256.441 28.8889C250.683 23.5185 243.069 20.8333 233.597 20.8333C223.568 20.8333 215.489 23.3333 209.36 28.3333C203.231 33.1481 198.402 39.3519 194.873 46.9444C191.53 54.3519 189.209 62.4074 187.909 71.1111C186.608 79.8148 185.866 87.963 185.68 95.5556L186.237 96.1111C191.809 87.037 198.681 80.463 206.852 76.3889C215.21 72.3148 224.775 70.2778 235.547 70.2778C245.019 70.2778 253.469 71.9445 260.898 75.2778C268.513 78.4259 274.827 82.8704 279.842 88.6111C285.042 94.3519 289.035 101.111 291.821 108.889C294.607 116.667 296 125.093 296 134.167C296 141.389 294.886 148.889 292.657 156.667C290.428 164.444 286.714 171.574 281.513 178.056C276.499 184.352 269.72 189.63 261.177 193.889C252.819 197.963 242.419 200 229.975 200C215.303 200 203.509 197.037 194.595 191.111C185.68 185.185 178.808 177.593 173.979 168.333C169.15 159.074 165.9 148.889 164.229 137.778C162.743 126.667 162 115.926 162 105.556C162 92.037 163.114 78.9815 165.343 66.3889C167.757 53.6111 171.751 42.3148 177.322 32.5C182.894 22.6852 190.323 14.8148 199.609 8.88889C208.895 2.96296 220.596 0 234.711 0C251.055 0 264.055 4.35185 273.713 13.0556C283.371 21.5741 288.942 33.9815 290.428 50.2778H266.748ZM231.089 91.1111C224.403 91.1111 218.553 92.3148 213.538 94.7222C208.524 96.9444 204.252 100.093 200.723 104.167C197.195 108.056 194.502 112.778 192.644 118.333C190.973 123.704 190.137 129.444 190.137 135.556C190.137 141.667 191.066 147.407 192.923 152.778C194.78 158.148 197.38 162.778 200.723 166.667C204.252 170.556 208.524 173.704 213.538 176.111C218.739 178.333 224.589 179.444 231.089 179.444C237.59 179.444 243.254 178.333 248.083 176.111C253.098 173.704 257.276 170.463 260.62 166.389C263.963 162.315 266.47 157.685 268.141 152.5C269.999 147.13 270.927 141.574 270.927 135.833C270.927 129.722 270.091 123.981 268.42 118.611C266.934 113.056 264.52 108.333 261.177 104.444C257.834 100.37 253.655 97.1296 248.64 94.7222C243.626 92.3148 237.775 91.1111 231.089 91.1111Z" fill="white"/>
+</g>
+</svg><svg role="img" aria-label="f" style="--w:184" width="184" height="200" viewBox="0 0 184 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M26.1651 200V96.3068H0V75.5682L36.6881 77.8409V73.0114C31.948 71.1174 27.9664 68.5606 24.7431 65.3409C21.7095 61.9318 19.3394 58.0492 17.633 53.6932C16.1162 49.3371 15.3578 44.697 15.3578 39.7727C15.3578 31.8182 17.0642 24.9053 20.4771 19.0341C24.0795 13.1629 29.104 8.52273 35.5505 5.11364C42.1865 1.70455 50.055 0 59.156 0C66.3609 0 72.8073 1.04167 78.4954 3.12501C84.3731 5.01895 89.2079 7.57577 93 10.7955L89.8716 34.9432C86.2691 31.5341 81.9083 28.8826 76.789 26.9886C71.6697 24.9053 66.5505 23.8636 61.4312 23.8636C55.1743 23.8636 50.055 25.8523 46.0734 29.8295C42.0917 33.8068 40.1009 39.9621 40.1009 48.2955C40.1009 53.0303 40.7645 57.1023 42.0917 60.5114C43.419 63.9205 45.1254 66.8561 47.211 69.3182C49.4862 71.5909 51.7615 73.4849 54.0367 75H90.4404L90.156 96.3068H51.7615V200H26.1651Z" fill="white"/>
+<path opacity="0.5" d="M129.116 77.5623H105V56.7867H129.116V35.4571C129.116 23.8227 132.442 15.0508 139.095 9.14129C145.932 3.0471 155.819 0 168.754 0C170.972 0 173.467 0.184675 176.239 0.554026C179.195 0.923366 181.782 1.47738 184 2.21607V22.7147C181.967 21.976 179.75 21.5143 177.347 21.3296C174.945 20.9603 172.727 20.7756 170.695 20.7756C164.966 20.7756 160.531 21.8837 157.389 24.0997C154.248 26.3158 152.677 30.5633 152.677 36.8421V56.7867H180.396V77.5623H152.677V200H129.116V77.5623Z" fill="white"/>
+</g>
+</svg></div>
+    <div class="gl-row"><svg role="img" aria-label="→" style="--w:312" width="312" height="117" viewBox="0 0 312 117" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M95.625 117C96.875 111.301 98.75 105.336 101.25 99.1027C103.929 92.8699 107.321 86.9931 111.429 81.4726C115.536 75.9521 120.446 71.589 126.161 68.3836V67.3151L0 69.7192V47.2808L126.161 49.6849V48.6164C120.089 44.5205 115 39.8014 110.893 34.4589C106.786 29.1164 103.482 23.5069 100.982 17.6301C98.4821 11.5753 96.4286 5.69863 94.8214 0H120C121.25 6.94521 123.125 13.6233 125.625 20.0343C128.125 26.2671 131.429 32.0548 135.536 37.3973C139.643 42.7397 144.464 47.3699 150 51.2877V65.7123C141.786 71.589 135.179 78.8014 130.179 87.3493C125.357 95.7192 121.964 105.603 120 117H95.625Z" fill="white"/>
+<path opacity="0.5" d="M275.801 84C277.968 79.3504 280.064 75.2821 282.087 71.7949C284.254 68.3077 286.35 65.4017 288.373 63.0769H162V53.9231H288.373C286.35 51.453 284.254 48.4744 282.087 44.9872C280.064 41.5 277.968 37.5043 275.801 33H283.387C292.491 43.6068 302.029 51.453 312 56.5385V60.4615C302.029 65.4017 292.491 73.2479 283.387 84H275.801Z" fill="white"/>
+</g>
+</svg><svg role="img" aria-label="Q" style="--w:329" width="329" height="200" viewBox="0 0 329 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M142.054 196.483C131.838 198.262 123 199.313 115.541 199.636C108.243 200.121 101.595 200.121 95.5946 199.636C89.7568 199.313 83.9189 198.666 78.0811 197.696C72.4054 196.725 66.0811 195.755 59.1081 194.785C52.2973 193.814 44.2703 193.087 35.027 192.602C25.9459 192.116 14.9189 192.036 1.94595 192.359V172.711C7.78378 172.711 13.6216 172.63 19.4595 172.468C25.2973 172.468 31.0541 172.145 36.7297 171.498C42.5676 171.013 48.2432 170.204 53.7568 169.072C59.4324 168.102 64.946 166.727 70.2973 164.948C75.6487 163.17 80.7568 160.986 85.6216 158.399V155.246C74.9189 158.48 65.1081 159.774 56.1892 159.127C47.2703 158.48 39.3243 156.216 32.3514 152.335C25.3784 148.454 19.5405 143.117 14.8378 136.325C10.1351 129.533 6.48649 121.609 3.89189 112.553C1.2973 103.497 0 93.4708 0 82.4742C0 70.5074 1.54054 59.5108 4.62162 49.4845C7.86486 39.4583 12.5676 30.7257 18.7297 23.2868C24.8919 15.848 32.4324 10.1071 41.3514 6.06429C50.2703 2.02143 60.4865 0 72 0C86.5946 0 99.2432 3.31514 109.946 9.94542C120.811 16.5757 129.162 26.1168 135 38.5688C141 50.8591 144 65.8177 144 83.4445C144 96.7051 142.216 108.348 138.649 118.375C135.243 128.239 130.054 136.729 123.081 143.845C116.27 150.96 107.595 157.105 97.0541 162.28C86.6757 167.293 74.4324 171.579 60.3243 175.136V177.805C68.1081 178.613 75.1622 179.26 81.4865 179.745C87.8108 180.392 94.0541 180.716 100.216 180.716C106.378 180.877 112.784 180.635 119.432 179.988C126.081 179.341 133.622 178.209 142.054 176.592V196.483ZM72.4865 146.756C83.1892 146.756 92.1892 144.33 99.4865 139.478C106.784 134.465 112.216 127.269 115.784 117.89C119.514 108.51 121.378 97.1902 121.378 83.9296C121.378 70.0222 119.351 58.298 115.297 48.7568C111.405 39.2157 105.73 32.0194 98.2703 27.168C90.973 22.1548 82.1351 19.6483 71.7568 19.6483C61.2162 19.6483 52.2973 22.1548 45 27.168C37.7027 32.1811 32.1892 39.4583 28.4595 48.9994C24.7297 58.3788 22.8649 69.8605 22.8649 83.4445C22.8649 97.3519 24.8108 109.076 28.7027 118.617C32.5946 127.997 38.2703 135.031 45.7297 139.721C53.1892 144.411 62.1081 146.756 72.4865 146.756Z" fill="white"/>
+<path opacity="0.5" d="M260.205 133.081L284.232 152.273C291.314 145.202 296.541 136.616 299.914 126.515C303.286 116.246 304.972 105.556 304.972 94.4444C304.972 85.3535 303.792 76.431 301.431 67.6768C299.071 58.7542 295.361 50.7576 290.303 43.6869C285.244 36.6162 278.752 30.9764 270.827 26.7677C262.903 22.3906 253.46 20.202 242.5 20.202C231.54 20.202 222.097 22.3906 214.173 26.7677C206.248 30.9764 199.756 36.6162 194.697 43.6869C189.639 50.7576 185.929 58.7542 183.569 67.6768C181.208 76.431 180.028 85.3535 180.028 94.4444C180.028 103.535 181.208 112.542 183.569 121.465C185.929 130.219 189.639 138.131 194.697 145.202C199.756 152.273 206.248 157.997 214.173 162.374C222.097 166.582 231.54 168.687 242.5 168.687C251.099 168.687 259.446 167.003 267.539 163.636L247.558 147.727L260.205 133.081ZM313.319 200L285.75 178.03C273.61 185.101 259.193 188.636 242.5 188.636C228.168 188.636 215.606 186.111 204.814 181.061C194.023 175.842 185.002 168.855 177.751 160.101C170.501 151.347 165.021 141.33 161.311 130.05C157.77 118.603 156 106.734 156 94.4444C156 82.1549 157.77 70.3704 161.311 59.0909C165.021 47.6431 170.501 37.5421 177.751 28.7879C185.002 20.0337 194.023 13.0471 204.814 7.82827C215.606 2.60942 228.168 0 242.5 0C256.832 0 269.394 2.60942 280.186 7.82827C290.977 13.0471 299.998 20.0337 307.249 28.7879C314.499 37.5421 319.895 47.6431 323.436 59.0909C327.145 70.3704 329 82.1549 329 94.4444C329 108.249 326.724 121.38 322.171 133.838C317.618 146.296 310.789 157.071 301.684 166.162L325.459 184.848L313.319 200Z" fill="white"/>
+</g>
+</svg><svg role="img" aria-label="@" style="--w:414" width="414" height="200" viewBox="0 0 414 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M105.868 200C89.2817 200 74.372 197.875 61.1386 193.626C48.0816 189.376 36.9655 183.001 27.7903 174.502C18.7915 166.18 11.9101 155.821 7.14607 143.426C2.38202 131.031 0 116.6 0 100.133C0 83.8424 2.38202 69.4998 7.14607 57.1049C11.9101 44.533 18.7915 33.9973 27.7903 25.498C36.9655 16.9987 48.0816 10.6242 61.1386 6.3745C74.372 2.12483 89.2817 0 105.868 0C122.454 0 137.275 2.12483 150.332 6.3745C163.566 10.6242 174.682 16.9987 183.68 25.498C192.856 33.9973 199.825 44.533 204.589 57.1049C209.53 69.4998 212 83.8424 212 100.133C212 116.6 209.53 131.031 204.589 143.426C199.825 155.821 192.856 166.18 183.68 174.502C174.505 183.001 163.389 189.376 150.332 193.626C137.275 197.875 122.454 200 105.868 200ZM105.868 179.814C124.218 179.814 139.569 176.892 151.92 171.049C164.448 165.206 173.976 156.441 180.504 144.754C187.033 132.891 190.297 118.017 190.297 100.133C190.297 82.2488 187.033 67.4635 180.504 55.7769C174.152 43.9132 164.624 35.0598 151.92 29.2165C139.392 23.1961 124.042 20.1859 105.868 20.1859C87.5173 20.1859 72.0782 23.1961 59.5506 29.2165C47.0229 35.0598 37.583 43.9132 31.231 55.7769C24.8789 67.4635 21.7029 82.2488 21.7029 100.133C21.7029 118.017 24.8789 132.891 31.231 144.754C37.583 156.441 47.0229 165.206 59.5506 171.049C72.0782 176.892 87.5173 179.814 105.868 179.814ZM95.2809 136.255C98.104 136.255 101.015 135.812 104.015 134.927C107.191 134.042 110.191 132.625 113.014 130.677C116.013 128.73 118.836 126.251 121.483 123.24C124.13 120.053 126.424 116.158 128.365 111.554L128.1 91.3679L133.658 92.6959C131.188 95.3519 127.747 97.2997 123.336 98.5392C118.925 99.6016 114.072 100.575 108.779 101.461C103.662 102.169 98.7216 103.143 93.9576 104.382C89.37 105.622 85.4881 107.481 82.3121 109.96C79.3125 112.439 77.8127 116.246 77.8127 121.381C77.8127 126.162 79.489 129.88 82.8415 132.537C86.1939 135.016 90.3404 136.255 95.2809 136.255ZM88.6642 152.191C83.0179 152.191 77.7245 151.217 72.784 149.27C67.8435 147.145 63.7853 144.046 60.6092 139.973C57.6097 135.724 56.1099 130.323 56.1099 123.772C56.1099 117.043 57.5214 111.642 60.3446 107.57C63.3442 103.497 67.1377 100.31 71.7253 98.008C76.4894 95.529 81.6945 93.7583 87.3408 92.6959C92.9871 91.4564 98.4569 90.4825 103.75 89.7742C110.102 89.066 115.043 88.2691 118.572 87.3838C122.101 86.3214 124.571 85.0819 125.983 83.6653C127.394 82.0717 128.1 79.9469 128.1 77.2908C128.1 74.4577 127.306 71.8902 125.718 69.5883C124.306 67.2864 122.012 65.4272 118.836 64.0106C115.837 62.417 111.955 61.6202 107.191 61.6202C103.486 61.6202 99.6038 62.2399 95.5456 63.4794C91.6638 64.5418 88.3113 66.5781 85.4881 69.5883C82.665 72.5985 80.8123 76.9367 79.9301 82.6029L59.2859 76.494C60.1681 71.1819 61.9326 66.4896 64.5793 62.417C67.4024 58.3444 70.9313 54.8915 75.166 52.0584C79.4008 49.2253 84.253 47.1005 89.7228 45.6839C95.1927 44.0903 101.192 43.2935 107.72 43.2935C116.896 43.2935 124.306 44.7101 129.953 47.5432C135.599 50.1992 139.834 53.6521 142.657 57.9017C145.656 62.1514 147.685 66.7552 148.744 71.7132C149.803 76.6711 150.332 81.452 150.332 86.0558V109.695C150.332 112.882 150.42 116.158 150.597 119.522C150.773 122.709 150.861 125.985 150.861 129.349C151.038 132.714 151.214 136.078 151.391 139.442C151.744 142.629 151.92 145.905 151.92 149.27H133.393C133.04 144.666 132.687 140.239 132.335 135.989C131.982 131.563 131.717 127.402 131.541 123.506H128.365C126.424 129.349 123.512 134.484 119.63 138.911C115.925 143.161 111.426 146.436 106.132 148.738C100.839 151.04 95.0162 152.191 88.6642 152.191Z" fill="white"/>
+<path opacity="0.5" d="M355.477 123.427C354.764 125.747 354.052 128.157 353.339 130.656C352.805 132.976 352.537 135.118 352.537 137.082C352.537 142.615 354.675 145.382 358.951 145.382C363.048 145.382 367.235 143.507 371.511 139.759C375.964 136.011 379.973 131.191 383.536 125.301C387.099 119.411 390.038 112.807 392.354 105.489C394.67 98.1704 395.828 90.9415 395.828 83.8019C395.828 73.2709 393.78 63.7215 389.682 55.1539C385.763 46.5863 380.418 39.3574 373.648 33.4672C366.879 27.3985 359.129 22.7577 350.399 19.5448C341.848 16.332 332.851 14.7256 323.409 14.7256C312.008 14.7256 301.318 17.0459 291.342 21.6867C281.543 26.149 272.992 32.307 265.688 40.1606C258.383 48.0143 252.594 57.1174 248.318 67.4699C244.22 77.8224 242.172 88.8889 242.172 100.669C242.172 112.628 244.309 123.784 248.585 134.137C253.039 144.489 259.007 153.503 266.489 161.178C274.15 168.675 282.969 174.654 292.945 179.116C302.922 183.4 313.522 185.542 324.745 185.542C337.572 185.542 349.865 182.597 361.623 176.707C373.559 170.817 383.358 162.963 391.018 153.146H407.854C403.578 160.643 398.412 167.336 392.354 173.226C386.297 178.938 379.617 183.846 372.312 187.952C365.186 191.879 357.526 194.824 349.331 196.787C341.135 198.929 332.762 200 324.211 200C310.137 200 296.954 197.412 284.661 192.236C272.547 187.059 261.947 180.009 252.861 171.084C243.953 161.981 236.916 151.361 231.75 139.224C226.583 126.908 224 113.61 224 99.3307C224 85.5868 226.583 72.7354 231.75 60.7764C237.094 48.639 244.22 38.108 253.128 29.1834C262.214 20.0803 272.725 12.9406 284.661 7.76439C296.775 2.58813 309.602 0 323.142 0C335.435 0 347.104 2.05266 358.149 6.15797C369.195 10.2633 378.815 15.975 387.01 23.2932C395.383 30.4328 401.975 39.0897 406.785 49.2637C411.595 59.2592 414 70.3257 414 82.4632C414 94.0651 411.862 104.685 407.587 114.324C403.489 123.784 398.323 131.905 392.087 138.688C385.852 145.471 379.082 150.736 371.778 154.485C364.474 158.233 357.704 160.107 351.468 160.107C346.836 160.107 342.917 158.679 339.71 155.823C336.504 152.967 334.722 148.594 334.366 142.704H333.564C329.466 147.345 324.567 151.539 318.866 155.288C313.165 158.858 307.019 160.643 300.428 160.643C294.727 160.643 289.471 159.572 284.661 157.43C280.029 155.109 276.021 152.075 272.636 148.327C269.429 144.578 266.846 140.116 264.886 134.94C263.105 129.763 262.214 124.23 262.214 118.34C262.214 109.058 263.728 99.8661 266.757 90.763C269.785 81.66 273.972 73.5386 279.316 66.3989C284.839 59.2593 291.431 53.4583 299.091 48.996C306.93 44.5337 315.571 42.3025 325.013 42.3025C331.248 42.3025 337.038 43.9982 342.383 47.3895C347.727 50.6024 351.914 56.2249 354.942 64.257L361.089 47.3895H377.924L355.477 123.427ZM325.013 60.5087C318.777 60.5087 312.987 62.3829 307.643 66.1312C302.476 69.701 298.023 74.2526 294.281 79.7858C290.54 85.319 287.601 91.3878 285.463 97.992C283.325 104.418 282.256 110.576 282.256 116.466C282.256 123.963 284.394 130.21 288.669 135.207C292.945 140.027 298.468 142.436 305.238 142.436C311.117 142.436 316.55 140.562 321.539 136.814C326.527 132.887 330.892 128.068 334.633 122.356C338.374 116.466 341.314 110.219 343.451 103.614C345.589 97.0103 346.658 90.9415 346.658 85.4083C346.658 82.1954 346.035 79.0718 344.788 76.0375C343.719 73.0031 342.115 70.415 339.977 68.2731C338.018 65.9527 335.702 64.0785 333.03 62.6506C330.535 61.2227 327.863 60.5087 325.013 60.5087Z" fill="white"/>
+</g>
+</svg></div>
+    <div class="gl-row"><svg role="img" aria-label="&amp;" style="--w:377" width="377" height="200" viewBox="0 0 377 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M152.833 200C142.917 200 133.292 197.574 123.958 192.722C114.819 187.87 106.167 181.368 98 173.217C89.8333 164.871 82.4444 155.556 75.8333 145.269C69.2222 134.983 63.4861 124.406 58.625 113.537C53.7639 102.475 49.9722 91.7031 47.25 81.2227C44.7222 70.7424 43.4583 61.3295 43.4583 52.984C43.4583 43.474 45.3056 34.7404 49 26.7831C52.6944 18.8258 58.2361 12.4212 65.625 7.56915C73.2083 2.52305 82.8333 0 94.5 0C104.806 0 113.653 1.9408 121.042 5.82241C128.431 9.70403 133.972 14.9442 137.667 21.5429C141.556 27.9476 143.5 35.2256 143.5 43.377C143.5 49.9757 141.944 56.4774 138.833 62.8821C135.722 69.0927 130.569 74.818 123.375 80.0582C116.181 85.1043 106.458 89.3741 94.2083 92.8675L91.875 87.6274C101.403 80.8345 108.208 74.3328 112.292 68.1223C116.375 61.9117 118.417 55.2159 118.417 48.0349C118.417 40.6599 116.375 34.5463 112.292 29.6943C108.208 24.8423 102.278 22.4163 94.5 22.4163C88.6667 22.4163 83.9028 23.7749 80.2083 26.492C76.7083 29.015 74.0833 32.6055 72.3333 37.2635C70.7778 41.9214 70 47.1616 70 52.984C70 59.7768 71.0695 67.54 73.2083 76.2737C75.3472 84.8132 78.2639 93.7409 81.9583 103.057C85.8472 112.373 90.3194 121.397 95.375 130.131C100.625 138.865 106.361 146.822 112.583 154.003C118.806 160.99 125.319 166.521 132.125 170.597C138.931 174.673 145.736 176.71 152.542 176.71C158.764 176.71 163.528 175.158 166.833 172.052C170.333 168.753 172.083 164.677 172.083 159.825C172.083 154.391 170.139 149.248 166.25 144.396C162.361 139.35 156.722 134.789 149.333 130.713C142.139 126.638 133.389 123.629 123.083 121.688V96.0699H190.75V117.904L137.083 110.917V116.448C156.917 120.33 171.694 126.346 181.417 134.498C191.139 142.649 196 152.45 196 163.901C196 170.306 194.639 175.837 191.917 180.495C189.194 184.959 185.694 188.646 181.417 191.558C177.139 194.469 172.472 196.604 167.417 197.962C162.556 199.321 157.694 200 152.833 200ZM50.1667 199.709C40.0556 199.709 31.2083 197.768 23.625 193.886C16.0417 190.005 10.2083 184.571 6.125 177.584C2.04167 170.597 0 162.64 0 153.712C0 145.949 1.55556 139.059 4.66667 133.042C7.77778 126.832 12.0556 121.591 17.5 117.322C23.1389 112.858 29.6528 109.17 37.0417 106.259C44.4306 103.348 52.4028 101.31 60.9583 100.146L62.4167 108.588C50.5556 113.052 41.4167 118.777 35 125.764C28.5833 132.557 25.375 140.223 25.375 148.763C25.375 154.003 26.5417 158.952 28.875 163.61C31.4028 168.268 35.1944 172.052 40.25 174.964C45.3056 177.875 51.5278 179.33 58.9167 179.33C66.5 179.33 73.1111 177.778 78.75 174.672C84.3889 171.567 89.7361 167.492 94.7917 162.445L103.25 172.926H95.6667C92.75 178.36 89.1528 183.115 84.875 187.191C80.7917 191.072 75.8333 194.081 70 196.215C64.3611 198.544 57.75 199.709 50.1667 199.709Z" fill="white"/>
+<path opacity="0.5" d="M274.827 75.8621C277.588 74.023 280.534 72 283.663 69.7931C286.793 67.5862 289.647 65.1034 292.224 62.3448C294.801 59.5862 296.918 56.5517 298.575 53.2414C300.232 49.7471 301.06 45.8851 301.06 41.6552C301.06 35.954 299.035 31.0805 294.985 27.0345C290.935 22.8046 285.412 20.6896 278.417 20.6896C272.894 20.6896 267.739 22.4368 262.953 25.931C258.166 29.2414 255.773 34.4828 255.773 41.6552C255.773 44.5977 256.325 47.5402 257.43 50.4828C258.718 53.4253 260.283 56.3678 262.124 59.3103C263.965 62.069 265.99 64.8276 268.199 67.5862C270.408 70.3448 272.618 73.1034 274.827 75.8621ZM325.361 172.414C319.47 181.609 311.37 188.506 301.06 193.103C290.935 197.701 280.442 200 269.58 200C256.325 200 245.648 197.977 237.547 193.931C229.447 189.885 223.188 185.011 218.77 179.31C214.351 173.609 211.406 167.724 209.933 161.655C208.644 155.586 208 150.529 208 146.483C208 138.759 209.197 131.954 211.59 126.069C214.167 120.184 217.481 114.943 221.531 110.345C225.765 105.563 230.644 101.333 236.167 97.6552C241.874 93.7931 247.857 90.2069 254.116 86.8966C251.355 83.0345 248.685 79.3563 246.108 75.8621C243.531 72.3678 241.137 68.8736 238.928 65.3793C236.903 61.7012 235.246 57.931 233.958 54.069C232.853 50.023 232.301 45.5172 232.301 40.5517C232.301 35.2184 233.221 30.1609 235.062 25.3793C237.087 20.4138 239.941 16.092 243.623 12.4138C247.489 8.55172 252.183 5.51724 257.706 3.31035C263.229 1.10345 269.58 0 276.76 0C282.835 0 288.726 0.827586 294.433 2.48276C300.324 4.13793 305.479 6.71264 309.897 10.2069C314.315 13.5172 317.813 17.7471 320.391 22.8966C323.152 27.8621 324.533 33.6552 324.533 40.2759C324.533 46.1609 323.52 51.6782 321.495 56.8276C319.47 61.7931 316.709 66.3908 313.211 70.6207C309.713 74.8506 305.755 78.7126 301.337 82.2069C296.918 85.5172 292.316 88.5517 287.529 91.3103L323.152 134.621C326.834 124.322 328.951 114.115 329.503 104H351.871C351.319 109.885 350.674 114.943 349.938 119.172C349.386 123.218 348.557 126.989 347.453 130.483C346.532 133.977 345.336 137.471 343.863 140.966C342.39 144.276 340.641 148.138 338.616 152.552L377 196.966H346.348L325.361 172.414ZM267.095 101.793C262.492 104.368 258.074 107.034 253.84 109.793C249.79 112.552 246.2 115.678 243.07 119.172C239.941 122.667 237.455 126.621 235.614 131.034C233.773 135.264 232.853 140.322 232.853 146.207C232.853 151.172 233.865 155.77 235.891 160C238.1 164.046 240.953 167.54 244.451 170.483C247.949 173.241 251.907 175.448 256.325 177.103C260.928 178.759 265.622 179.586 270.409 179.586C279.429 179.586 287.437 177.471 294.433 173.241C301.613 169.011 307.596 163.31 312.382 156.138L267.095 101.793Z" fill="white"/>
+</g>
+</svg><svg role="img" aria-label="K" style="--w:339" width="339" height="200" viewBox="0 0 339 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M0 200V0H27.8945V95.4545C39.0119 91.6162 49.8261 86.4646 60.3371 80C71.0502 73.3333 80.8537 65.8586 89.7477 57.5758C98.6416 49.0909 106.424 40 113.094 30.303C119.765 20.404 124.818 10.303 128.254 0H159.181C155.138 11.7172 149.782 22.7273 143.111 33.0303C136.643 43.3333 129.164 52.7273 120.674 61.2121C112.387 69.697 103.695 77.0707 94.5989 83.3333C85.705 89.596 76.811 94.6465 67.9171 98.4848V102.424C77.8217 102.424 86.7156 103.737 94.5989 106.364C102.684 108.99 109.961 112.828 116.429 117.879C123.1 122.929 128.962 129.394 134.015 137.273C139.271 145.152 144.021 154.444 148.266 165.152L161 200H129.77L121.584 173.333C116.935 160.606 111.477 150.202 105.211 142.121C99.1469 133.838 91.3647 127.677 81.8644 123.636C72.5662 119.394 60.5392 117.273 45.7834 117.273H27.8945V200H0Z" fill="white"/>
+<path opacity="0.5" d="M173 0H199.639V99.7199L301.145 0H335.635L251.233 80.6723L339 200H305.351L233.007 98.8795L199.639 129.972V200H173V0Z" fill="white"/>
+</g>
+</svg><svg role="img" aria-label="4" style="--w:306" width="306" height="200" viewBox="0 0 306 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M0 156.43V124.962C9.4421 115.482 18.382 105.598 26.8196 95.3101C35.2572 84.821 43.0921 74.2309 50.3244 63.5401C57.5566 52.8492 63.9853 42.1583 69.6104 31.4675C75.2354 20.7766 79.9565 10.2874 83.7735 0H131.988V200H104.566V21.18H102.155C95.7268 36.3086 88.4946 50.4286 80.4587 63.5401C72.4229 76.4498 63.8848 88.4518 54.8445 99.5461C46.0051 110.439 36.8644 120.625 27.4223 130.106V132.829H157V156.43H0Z" fill="white"/>
+<path opacity="0.5" d="M256.489 132.017V34.1326H255.926L189.536 132.017H256.489ZM278.994 132.017H306V153.173H278.994V200H256.489V153.173H169V130.042L259.864 0H278.994V132.017Z" fill="white"/>
+</g>
+</svg></div>
+    <p class="gl-c">Letters Detail Comparison</p>
+    <p class="gl-c gl-v">VS. Helvetica Neue</p>
+  </section>
+</div>
+<section class="say" aria-labelledby="t04">
+  <p class="say-n">04 /</p><h2 class="say-t" id="t04">Detail Comparison</h2>
+  <p class="say-p"><span class="say-1">Compared with <b>Helvetica Neue’s</b> consistent proportions and</span> <span class="say-2">restrained curves, Bricolage Grotesque has more varied letter widths and expressive details. Its distinctive curves, tighter spacing, and notches where strokes meet give it a more lively and idiosyncratic character.</span></p>
+</section>
+<div class="stack">
+  <div class="two">
+    <img src="img/book.jpg" width="912" height="960" loading="lazy" alt="George Orwell 1984 문구를 짠 펼친 책">
+    <img src="img/cards.jpg" width="912" height="960" loading="lazy" alt="기호 글리프를 인쇄한 빨간 카드 여섯 장">
+  </div>
+  <section class="spec sp">
+  <div class="spec-g">
+    <div class="spec-c"><p class="spec-h">Regular, -0.04em</p><p class="spec-b" style="letter-spacing:-.04em">Winston Smith tucked his chin against the bitter wind and hurried into Victory Mansions. A gust swept dust into the hall behind him. Inside, an enormous poster of a dark-moustached man looked down...</p></div>
+    <div class="spec-c"><p class="spec-h">Regular, -0.02em</p><p class="spec-b" style="letter-spacing:-.02em">Winston Smith tucked his chin against the bitter wind and hurried into Victory Mansions. A gust swept dust into the hall behind him. Inside, an enormous poster of a dark-moustached man...</p></div>
+    <div class="spec-c"><p class="spec-h">Regular, 0em</p><p class="spec-b" style="letter-spacing:0">Winston Smith tucked his chin against the bitter wind and hurried into Victory Mansions. A gust swept dust into the hall behind him. Inside, an enormous poster of a dark-moustached...</p></div>
+  </div>
+  <p class="spec-f">in 1984</p>
+</section>
+</div>
+<section class="say" aria-labelledby="t05">
+  <p class="say-n">05 /</p><h2 class="say-t" id="t05">Letter Spacing</h2>
+  <p class="say-p"><span class="say-1">At <b>−0.04em</b>, the letters feel tightly connected and compact,</span> <span class="say-2">creating a strong visual texture. At <b>−0.02em</b>, they form a cohesive texture with a&nbsp;little more breathing room. At <b>0em</b>, the typeface’s original spacing creates a more open, natural rhythm and a relaxed overall impression.</span></p>
+</section>
+<div class="stack">
+  <section class="spec ln">
+  <div class="spec-g">
+    <div class="spec-c"><p class="spec-h">Regular, 1.6x</p><p class="spec-b" style="line-height:1.6">Winston looked up at the enormous portrait. After forty years, he finally understood the smile beneath the dark moustache. Two tears scented with gin ran down his face. But it was all right, everything was all right, the struggle was finished. He had won the victory over himself. He loved Big Brother.</p></div>
+    <div class="spec-c"><p class="spec-h">Regular, 1.3x</p><p class="spec-b" style="line-height:1.3">Winston looked up at the enormous portrait. After forty years, he finally understood the smile beneath the dark moustache. Two tears scented with gin ran down his face. But it was all right, everything was all right, the struggle was finished. He had won the victory over himself. He loved Big Brother.</p></div>
+    <div class="spec-c"><p class="spec-h">Regular, 1.0x</p><p class="spec-b" style="line-height:1">Winston looked up at the enormous portrait. After forty years, he finally understood the smile beneath the dark moustache. Two tears scented with gin ran down his face. But it was all right, everything was all right, the struggle was finished. He had won the victory over himself. He loved Big Brother.</p></div>
+  </div>
+  <p class="spec-f">in 1984</p>
+</section>
+</div>
+<section class="say" aria-labelledby="t06">
+  <p class="say-n">06 /</p><h2 class="say-t" id="t06">Line Height</h2>
+  <p class="say-p"><span class="say-1">At <b>1.6×</b>, the generous space between lines creates an open,</span> <span class="say-2">relaxed impression and gives the text a lighter presence. At <b>1.3×</b>, the text feels balanced and comfortably connected. At <b>1.0×</b>, the lines sit close together, producing a dense, compact block of text with a stronger visual impact.</span></p>
+</section>
+<img class="closing" src="img/closing.jpg" width="1920" height="1920" loading="lazy" alt="Bricolage Grotesque라고 적힌 빨간 책을 든 손">
+</main>
+<script>
+// 1920 캔버스를 화면 폭에 맞춘다. 760px 아래에서는 한 줄로 쌓는 배치를 쓴다
+const cv = document.getElementById('cv'), phone = matchMedia('(max-width:760px)');
+const fit = () => { const z = phone.matches ? 1 : Math.min(1, innerWidth / 1920); cv.style.zoom = phone.matches ? '' : z; cv.style.setProperty('--z', z); };
+addEventListener('resize', fit); fit();
+
+// 글자 견본: 숫자, 소문자, 대문자, 특수기호, 글리프 순서로 효과 없이 딱딱 바뀐다. 크기는 늘 780px.
+// [글자, 왼쪽, 오른쪽, 위, 아래] = 780px로 그린 글자의 실제 끝(px). 위아래는 기준선(baseline)에서 잰 높이
+{
+  const set = [
+    ['3',26,417,515,-11],
+    ['g',27,426,406,-137],
+    ['R',67,468,515,0],
+    ['&',30,553,526,-10],
+    ['ß',62,467,522,-11],
+    ['8',45,454,526,-11],
+    ['a',38,386,413,-10],
+    ['Q',49,510,525,-118],
+    ['@',52,677,507,-80],
+    ['Æ',24,670,515,0],
+    ['5',46,418,515,-11],
+    ['k',62,410,546,0],
+    ['M',67,629,515,0],
+    ['?',17,298,525,-9],
+    ['§',43,387,526,-132],
+    ['2',38,408,526,0],
+    ['y',46,396,403,-135],
+    ['W',27,708,515,0],
+    ['%',25,702,531,-19],
+    ['Œ',49,736,524,-11],
+    ['7',22,356,515,0],
+    ['h',62,409,546,0],
+    ['G',49,492,525,-10],
+    ['#',20,452,515,0],
+    ['¶',31,431,515,-122],
+    ['4',21,428,515,0],
+    ['f',22,277,549,0],
+    ['S',43,454,525,-10],
+    ['€',26,541,525,-10],
+    ['Ø',50,510,528,-13]
+  ];
+  const box = document.getElementById('gf'), marks = box.querySelectorAll('.mk'), n = box.querySelector('.three-n');
+  const L = document.getElementById('gfL'), U = document.getElementById('gfU');
+  const show = ([c, l, r, t, b]) => {
+    // 베이스라인은 797에 고정하고 글자는 좌우 가운데에 둔다. 대문자와 숫자는 위아래로도 상자 한가운데다
+    n.textContent = c; n.style.left = 456 - (l + r) / 2 + 'px';
+    // 맨 위, 실제 높이, x-height, 베이스라인, 맨 아래. 실제 높이만 글자를 따라 움직이고 나머지 높이는 고정이다
+    marks[1].style.top = 797 - 51 - (Math.abs(t - 403) < 20 ? 403 : t) + 'px';
+    const w = r - l + 206;                     // 폭은 글자에 맞춘다: 양옆 52px + 모서리 표시 51px
+    marks.forEach(m => { m.style.left = 456 - w / 2 + 'px'; m.style.width = w + 'px'; });
+    L.textContent = '[' + c + ']'; U.textContent = 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+  };
+  // 리듬: 0.2초씩 7글자를 넘기고, 8번째에는 개성이 잘 보이는 글자에서 1.2초 멈춘다
+  const stops = [...'g&Q@ß'].map(c => set.find(g => g[0] === c)), rest = set.filter(g => !stops.includes(g));
+  let i = 0, k = 0, timer = 0;
+  const next = () => {
+    const stop = ++i % 8 === 0;
+    show(stop ? stops[(i / 8 - 1) % stops.length] : rest[++k % rest.length]);
+    timer = setTimeout(next, stop ? 1200 : 200);
+  };
+  show(set[0]);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    new IntersectionObserver(es => {           // 화면에 보일 때만 움직인다
+      clearTimeout(timer);
+      if (es[es.length - 1].isIntersecting) timer = setTimeout(next, 200);
+    }).observe(box);
+}
+
+// 03 굵기 비교: 일곱 윤곽에서 획 두께를 재고(1000분의 1em), 고른 굵기만 채운다. 고르지 않으면 전체 겹침과 눈이 보인다
+(() => {
+  const all = (q, el = document) => [...el.querySelectorAll(q)], NS = 'http://www.w3.org/2000/svg', EM = 2250.814 / 1000;
+  const svg = document.querySelector('.zero'), list = document.querySelector('.wl'), btns = all('button', list), out = all('.wr dd');
+  const rings = all('path', svg);                                  // 0 ExtraBold … 6 ExtraLight
+  const layers = rings.map(p => [p]), groups = [[], [], []];
+  // 점을 자기 윤곽에 묶는다(위, 왼쪽, 오른쪽에서 각각 안쪽부터)
+  all('circle', svg).forEach(d => { const x = +d.getAttribute('cx'), y = +d.getAttribute('cy'); groups[Math.abs(x - 926) < 40 ? 0 : x < 926 ? 1 : 2].push([d, Math.hypot(x - 926, y - 849)]); });
+  groups.forEach(g => g.sort((a, b) => a[1] - b[1]).forEach(([d], k) => layers[k] && layers[k].push(d)));
+  const info = rings.map((p, k) => {
+    const t = document.createElementNS(NS, 'path'), d = p.getAttribute('d'), m = d.indexOf('M', 1);
+    t.setAttribute('d', d.slice(m)); svg.append(t); const i = t.getBBox(); t.setAttribute('d', d.slice(0, m)); const o = t.getBBox(); t.remove();
+    const v = i.x - o.x, h = i.y - o.y, dot = (g, a) => +g[k][0].getAttribute(a), y = dot(groups[1], 'cy'), x = dot(groups[0], 'cx'), g = document.createElementNS(NS, 'g');
+    // 치수선: 왼쪽 세로획과 위쪽 가로획. 점과 같은 높이에서 획 양 끝에 12씩 남기고, 숫자는 선 한가운데에 둔다
+    g.setAttribute('class', 'dim');
+    g.innerHTML = `<path d="M${o.x + 12} ${y}H${i.x - 12}M${o.x + 12} ${y - 10}v20M${i.x - 12} ${y - 10}v20M${x} ${o.y + 12}V${i.y - 12}M${x - 10} ${o.y + 12}h20M${x - 10} ${i.y - 12}h20"/><text x="${o.x + v / 2}" y="${y - 20}" text-anchor="middle">${Math.round(v / EM)}</text><text x="${x + 20}" y="${o.y + h / 2}" dy=".33em">${Math.round(h / EM)}</text>`;
+    svg.append(g); layers[k].push(g);
+    return [Math.round(v / EM), Math.round(h / EM), Math.round(i.width / EM)];
+  });
+  const pick = k => {                                              // -1이면 전체 겹침
+    const on = k >= 0;
+    svg.classList.toggle('pick', on); svg.parentElement.classList.toggle('eye-off', on); list.classList.toggle('pick', on);
+    layers.forEach((l, j) => l.forEach(n => n.classList.toggle('sel', j === k)));
+    btns.forEach((b, j) => { const s = 6 - j === k; b.classList.toggle('sel', s); b.setAttribute('aria-pressed', s); });
+    out[0].textContent = on ? (8 - k) * 100 : '200 – 800';
+    info[0].forEach((_, c) => { out[c + 1].textContent = on ? info[k][c] : info[6][c] + ' – ' + info[0][c]; });
+  };
+  // 마우스: 올리면 고르고, 떠나면 잠깐 뒤 전체로 돌아온다. 터치: 누르면 고르고, 같은 것을 다시 누르면 돌아온다
+  let now = -1, timer = 0;
+  const set = k => { clearTimeout(timer); if (k !== now) pick(now = k); };
+  const leave = () => { clearTimeout(timer); timer = setTimeout(set, 240, -1); };
+  const tap = k => set(k === now ? -1 : k), mouse = matchMedia('(hover: hover)');
+  pick(-1);
+  btns.forEach((b, j) => {
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(6 - j); });
+    b.addEventListener('focus', () => { if (mouse.matches && b.matches(':focus-visible')) set(6 - j); });
+    b.addEventListener('click', () => mouse.matches ? set(6 - j) : tap(6 - j));
+  });
+  list.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') leave(); });
+  list.addEventListener('focusout', leave);
+  // 윤곽 위에서는 마우스가 놓인 띠의 굵기를 고른다
+  const at = e => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); let k = -1; rings.forEach((p, j) => { if (p.isPointInFill(q)) k = j; }); return k; };
+  let over = -1;
+  svg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = at(e); if (k === over) return; over = k; k < 0 ? leave() : set(k); });
+  svg.addEventListener('pointerleave', () => { if (over >= 0) leave(); over = -1; });
+  svg.addEventListener('click', e => { const k = at(e); if (!mouse.matches) k < 0 ? set(-1) : tap(k); });
+})();
+
+// ===== 1984 애니메이션. 화면에 보일 때만 움직이고, 움직임 줄이기 설정에서는 시안 그대로 멈춰 있다 =====
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const $ = (q, el = document) => [...el.querySelectorAll(q)];
+  // 보이는 동안에만 시간이 가는 sleep
+  const stage = (el, play) => {
+    const st = { on: false, wake: [] };
+    new IntersectionObserver(es => { st.on = es[es.length - 1].isIntersecting; el.classList.toggle('on', st.on); if (st.on) st.wake.splice(0).forEach(f => f()); }, { threshold: .2 }).observe(el);
+    const sleep = async ms => { await new Promise(r => setTimeout(r, ms)); while (!st.on) await new Promise(r => st.wake.push(r)); };
+    (async () => { await sleep(0); for (;;) await play(sleep); })();
+  };
+
+  // 02 텔레스크린: 같은 문장을 두 번 이어 붙여 끊김 없이 왼쪽으로 흘린다
+  {
+    const box = document.querySelector('.wts');
+    $('.wt-s', box).forEach((p, i) => {
+      const v = document.createElement('div'), a = document.createElement('span'), t = p.textContent;
+      v.className = 'wt-v'; a.textContent = t; p.replaceWith(v); v.append(p);
+      const b = a.cloneNode(true); b.setAttribute('aria-hidden', 'true'); p.replaceChildren(a, b);
+      p.style.setProperty('--d', 44 - i * 2 + 's');
+    });
+    const rows = $('.wt-v', box); let last = -1;
+    stage(box, async sleep => {
+      await sleep(1400 + Math.random() * 1400);
+      let k; do k = Math.floor(Math.random() * rows.length); while (k === last); last = k;
+      rows[k].classList.add('jam'); await sleep(440); rows[k].classList.remove('jam');
+    });
+  }
+
+  // 03 빅 브러더의 눈: 윤곽은 고정이고, 안쪽 눈동자만 마우스를 따라간다
+  {
+    const svg = document.querySelector('.zero'), EYE = `precision highp float;
+uniform vec2 res, org; uniform float unit, time, lid, dil, blood; uniform vec2 gaze; uniform sampler2D tex;
+const vec3 RED = vec3(.824,.247,.247), INK = vec3(.07,.05,.055), CREAM = vec3(.985,.965,.94);
+float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
+float h2(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+17.1; a*=.5; } return s; }
+void over(inout vec4 d, vec3 c, float a){ a=clamp(a,0.,1.); d=vec4(mix(d.rgb,c,a), d.a+a*(1.-d.a)); }
+const float A = 232.;
+float bow(float n, float k){ return pow(max(0.,1.-n*n), k); }
+float upY(float n){ return -134.*bow(n*.96+.06,.72) + 14.*n; }
+float loY(float n){ return 100.*bow(n*.96-.07,.80) + 14.*n; }
+void main(){
+  vec2 s = vec2(gl_FragCoord.x, res.y-gl_FragCoord.y)/unit + org;   // 피그마 좌표
+  vec2 c = vec2(926.,700.), p = s-c;
+  // 숫자 0의 안쪽 구멍
+  vec2 q = (s-vec2(926.,849.))/vec2(284.,492.);
+  float hole = 1.-smoothstep(.90,1.0,length(vec2(q.x,min(q.y,0.))));
+  p -= gaze*vec2(10.,7.);
+  float n = clamp(p.x/A,-1.,1.), ox = max(0.,abs(p.x)-A);
+  float lo = loY(n), up = mix(lo-3., upY(n), lid);
+  float wob = (fbm(p*.05)-.5)*5.;
+  float dU = up-p.y, dL = p.y-lo;                 // 눈꺼풀 바깥으로 양수
+  float dOut = length(vec2(ox, max(max(dU,dL),0.)));
+  float dIn = min(-dU,-dL)-ox;                    // 눈 안쪽으로 양수
+  vec4 col = vec4(CREAM,0.);
+
+  // TV 노이즈: 가로로 길게 찢어진 주사선. 줄마다 다른 속도로 흐른다
+  float row = floor(s.y/4.6), rr0 = h1(row+3.);
+  float x = s.x/ (22.+40.*h1(row*1.7)) + rr0*90. + time*(h1(row*2.3)-.5)*.5;
+  float sn = vn(vec2(x, row*7.7)), pick = h1(floor(x)*3.1+row*11.3);
+  float dens = 1.-smoothstep(36.,170., dOut);
+  float st = smoothstep(.62-.30*dens,.74-.22*dens, sn)*dens;
+  vec3 sc = pick<.40 ? RED : pick<.62 ? INK : pick<.84 ? mix(RED,CREAM,.55) : RED*.5;
+  over(col, sc, st*(.25+.55*dens)*(.78+.22*step(.18,fract(s.y/4.6))));
+
+  // 눈 주위 그늘과 붉은 살
+  float flesh = fbm(vec2(p.x*.022,p.y*.07)+3.), fine = fbm(p*.16);
+  over(col, INK, .55*exp(-pow(max(dU,0.)/80.,1.6))*step(0.,dU)*step(ox,30.)*exp(-ox*.05));
+  float thU = 46.+26.*bow(n+.06,.5)+26.*(flesh-.5), thL = 25.+22.*(flesh-.4)+10.*abs(n);
+  float band = dU>0. ? 1.-smoothstep(thU*.62,thU,dOut) : 1.-smoothstep(thL*.45,thL,dOut);
+  vec3 fc = mix(RED*1.06, RED*.40, smoothstep(.30,.72,flesh)*.7 + (dU>0. ? .18 : 0.));
+  fc *= .72+.56*fine;
+  fc = mix(fc, INK, dU>0. ? .30*smoothstep(30.,70.,dU) : .30*smoothstep(8.,30.,dL));
+  over(col, fc, band*step(-1.,dOut-.5));
+  // 쌍꺼풀 주름
+  float cr = dU-(60.*bow(n*.92+.05,.5)+3.)-wob;
+  over(col, INK, .85*(1.-smoothstep(0.,3.4+3.*fine,abs(cr)))*step(0.,dU)*smoothstep(1.02,.80,abs(n)));
+  over(col, RED*.75, .5*(1.-smoothstep(0.,15.,abs(cr+11.)))*step(cr,0.)*step(0.,dU)*smoothstep(1.,.7,abs(n)));
+
+  // ===== 눈알 =====
+  float in_ = smoothstep(-.8,1.2,dIn);
+  if(in_>0.){
+    vec2 b = p/vec2(A,150.);
+    vec3 e = CREAM*(1.04-.30*dot(b,b));
+    e = mix(e, vec3(.93,.80,.79), smoothstep(.30,1.,abs(n))*.8);
+    e = mix(e, RED*1.05, pow(smoothstep(.55,1.04,abs(n)),1.5)*.95);
+    e = mix(e, RED, (1.-smoothstep(0.,24.,-dL))*.55);
+    // 실핏줄
+    vec2 vp = p*vec2(.016,.040)+vec2(0.,fbm(p*.02)*2.2);
+    float v1 = abs(fbm(vp+7.)-.48), v2 = abs(fbm(vp*2.1+31.)-.47);
+    float vm = smoothstep(.22,.95,abs(n));
+    e = mix(e, RED*.92, (1.-smoothstep(.0,.013+.022*blood,v1))*mix(vm,1.,blood*.8)*.95);
+    e = mix(e, RED*1.05, (1.-smoothstep(.0,.014+.020*blood,v2))*mix(vm,1.,blood*.8)*(.65+.3*blood));
+    e = mix(e, RED*1.1, blood*.26);
+    e *= .95+.1*fine;
+    // 홍채: 구에 감긴 화면
+    float R = 116.; vec2 i = (p-gaze*vec2(66.,24.)-vec2(2.,-14.))/R; float r = length(i);
+    e *= 1.-.62*(1.-smoothstep(.92,1.22,r));
+    float im = 1.-smoothstep(.985,1.0,r);
+    if(im>0.){
+      float z = sqrt(max(0.,1.-r*r*.94));
+      float lon = atan(i.x,z)/3.14159, lat = asin(clamp(i.y,-1.,1.))/3.14159;
+      float roll = time*.035, jit = step(.985,h1(floor(time*7.)+floor(i.y*16.)*3.))*.03;
+      float t = texture2D(tex, vec2(lon+roll+jit+.5, lat+.5)).r;
+      float scan = .90+.10*sin(i.y*R*1.5), bar = exp(-pow(fract(i.y*.5+.5-time*.13)-.5,2.)*60.);
+      vec3 lit = mix(RED*1.12, CREAM, smoothstep(.15,.72,t*(.85+.50*z)+.18*bar));
+      vec3 ir = mix(INK, lit, t*scan);
+      ir += RED*.20*bar*(1.-t);
+      ir *= .80+.32*z; ir *= .86+.28*fine;
+      ir = mix(ir, INK, smoothstep(.93,.985,r));
+      float pr = .46+.08*dil, pu = 1.-smoothstep(pr-.015,pr+.02,r);
+      ir = mix(ir, INK, .45*(1.-smoothstep(pr,pr+.10,r)));
+      ir = mix(ir, vec3(.035,.02,.025), pu);
+      float gl = exp(-pow(r/.24,2.)*1.5);
+      ir += RED*gl*.75; ir = mix(ir, vec3(1.,.985,.97), 1.-smoothstep(.135,.185,r));
+      vec2 hl = i-vec2(-.50,-.50); ir = mix(ir, CREAM, .72*smoothstep(.15,.02,length(hl*vec2(1.,1.5))));
+      e = mix(e, ir, im);
+    }
+    // 윗눈꺼풀이 드리운 그림자, 아래 눈물선
+    e *= 1.-.80*(1.-smoothstep(0.,46.,-dU+6.*fine));
+    e = mix(e, vec3(1.,.93,.90), .8*(1.-smoothstep(0.,2.6,abs(-dL-5.)))*smoothstep(.35,.6,vn(vec2(p.x*.05,1.)))*step(.4,lid));
+    over(col, e, in_);
+  }
+  // 점막 테두리와 눈물샘
+  over(col, mix(RED*1.25,CREAM,.25), .9*(1.-smoothstep(1.5,5.,abs(dL-2.5)))*step(ox,6.)*(.55+.6*fine));
+  over(col, INK, .95*(1.-smoothstep(2.5,6.5+2.*fine,abs(dU-2.)))*(1.-smoothstep(0.,14.,ox)));
+  vec2 td = (p-vec2(A-11.,20.))/vec2(17.,11.); over(col, mix(RED*1.2,CREAM,.2+.5*smoothstep(.5,.0,length(td+vec2(.2,.3)))), .9*(1.-smoothstep(.7,1.1,length(td)+.3*(fine-.5))));
+
+  // 속눈썹: 눈꺼풀을 따라 세 겹, 바깥으로 갈수록 눕고 가늘어진다
+  for(int L=0;L<3;L++){
+    float fl=float(L), w=11.+fl*3.5;
+    for(int k=-2;k<=2;k++){
+      float lean = n*.75, hh = max(dU,0.);
+      float x0 = p.x - lean*hh - sign(n)*hh*hh*.0045;
+      float id = floor(x0/w)+float(k), r1=h1(id*1.31+fl*9.), r2=h1(id*2.77+fl*5.);
+      float bx = (id+.5+(r1-.5)*.9)*w, bn = bx/A;
+      float len = (30.+32.*r2)*(.55+.45*bow(bn*.9,.5))*(.45+.55*lid+.0);
+      float f = hh/len; float dx = abs(x0-bx-(r1-.5)*hh*.34-(r2-.5)*hh*hh*.007);
+      over(col, INK, (1.-smoothstep(.0,1.3,dx-2.7*(1.-f)))*step(f,1.)*step(-2.,dU)*step(abs(bn),.97));
+    }
+  }
+  for(int k=-1;k<=1;k++){
+    float hh=max(dL-3.,0.), x0=p.x-n*.8*hh, id=floor(x0/15.)+float(k), r1=h1(id*3.3+2.);
+    float bx=(id+.5+(r1-.5)*.8)*15., len=13.+17.*r1, f=hh/len;
+    over(col, INK, .9*(1.-smoothstep(0.,1.2,abs(x0-bx-(r1-.5)*hh*.5)-1.7*(1.-f)))*step(f,1.)*step(2.,dL)*step(abs(bx/A),.90));
+  }
+  float a = col.a*hole;
+  gl_FragColor = vec4(clamp(col.rgb,0.,1.)*a, a);
+}
+`, PRINT = `precision highp float;
+uniform vec2 res, org; uniform float unit, off; uniform sampler2D img;
+// 2도 인쇄: 장면을 빨강 판과 검정 판으로 나누고, 판마다 각도가 다른 망점으로 찍는다. 빨강 판은 조금 어긋난다
+vec2 plates(vec2 uv){                       // x 빨강, y 검정
+  vec4 c = texture2D(img, uv); if (c.a < .004) return vec2(0.);
+  vec3 p = mix(vec3(.975,.965,.955), c.rgb/c.a, c.a);
+  float k = clamp(1.-p.r/.93, 0., 1.);
+  float m = clamp((p.r-p.g)/(max(.16,1.-k)*.545), 0., 1.);
+  return vec2(m, k);
+}
+float dots(vec2 s, float a, float cell){
+  float c = cos(a), n = sin(a); vec2 q = mat2(c,n,-n,c)*s*6.28318/cell;
+  return .5+.25*(cos(q.x)+cos(q.y));
+}
+float ink(float tone, float scr, float aa){ return smoothstep(-aa, aa, tone-(1.-scr)*.94-.03)*step(.02,tone); }
+void main(){
+  vec2 uv = gl_FragCoord.xy/res, s = vec2(gl_FragCoord.x, res.y-gl_FragCoord.y)/unit+org;
+  float cell = max(4.8, 4.6/unit), aa = clamp(.9/(cell*unit),.05,.30);
+  vec2 d = vec2(off, off*.6)*unit/res;
+  float r = plates(uv-d).x, k = plates(uv).y;
+  r = clamp(r*1.12,0.,1.); k = clamp((k-.05)*1.14,0.,1.);
+  float R = ink(r, dots(s-vec2(off,-off*.6), 1.309, cell), aa)*.96;
+  float K = ink(k, dots(s, .785, cell), aa)*.95;
+  vec3 col = mix(vec3(.824,.247,.247), vec3(.075,.06,.065), K);
+  float a = 1.-(1.-R)*(1.-K);
+  gl_FragColor = vec4(col*a, a);
+}
+`;
+    // 눈알: WebGL로 그린다. 숫자 0의 안쪽 구멍(피그마 좌표 600–1252, 330–960)에만 깔리고 윤곽선 뒤에 놓인다
+    const X = 600, Y = 330, W = 652, H = 630, cvs = document.createElement('canvas');
+    cvs.setAttribute('aria-hidden', 'true');
+    const gl = cvs.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    let paint = null;
+    if (gl) {
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
+      const prog = src => { const o = gl.createProgram(); gl.attachShader(o, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(o, sh(gl.FRAGMENT_SHADER, src)); gl.bindAttribLocation(o, 0, 'a'); gl.linkProgram(o); return o; };
+      const pr = prog(EYE), pp = prog(PRINT);        // 눈 그리기 → 망점으로 찍기
+      if (gl.getProgramParameter(pr, gl.LINK_STATUS) && gl.getProgramParameter(pp, gl.LINK_STATUS)) {
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        const u = {}; ['res', 'org', 'unit', 'time', 'lid', 'dil', 'blood', 'gaze', 'tex'].forEach(k => u[k] = gl.getUniformLocation(pr, k));
+        const v = {}; ['res', 'org', 'unit', 'off', 'img'].forEach(k => v[k] = gl.getUniformLocation(pp, k));
+        const plate = gl.createTexture(), fb = gl.createFramebuffer();
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, plate);
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]].forEach(q => gl.texParameteri(gl.TEXTURE_2D, ...q));
+        gl.activeTexture(gl.TEXTURE0);
+        // 홍채에 감기는 화면: 위는 텔레스크린 격자, 아래는 이 서체로 짠 구호
+        const t = document.createElement('canvas'), c = t.getContext('2d'); t.width = 2048; t.height = 1024;
+        const skin = () => {
+          c.fillStyle = '#000'; c.fillRect(0, 0, 2048, 1024); c.fillStyle = '#fff';
+          for (let y = 0; y < 5; y++) for (let x = 0; x < 20; x++) { const lit = (x * 7 + y * 5) % 11; c.globalAlpha = lit === 0 ? .3 : lit < 4 ? .8 : 1; c.fillRect(x * 102.4 + 9, 48 + y * 86, 84, 48 + (lit % 3) * 8); }
+          c.globalAlpha = 1;
+          const msg = 'BIG BROTHER IS WATCHING YOU ';
+          for (let y = 0; y < 5; y++) {
+            const top = 486 + y * 98;
+            if (y % 2 === 0) { c.fillStyle = '#fff'; c.fillRect(0, top, 2048, 86); }
+            c.fillStyle = y % 2 ? '#fff' : '#000'; c.font = '800 96px BricoVar,sans-serif'; c.textBaseline = 'alphabetic';
+            const n = 1, w = c.measureText(msg).width;
+            for (let k = 0; k < n + 1; k++) { c.save(); c.translate((k * 2048 / n + y * 410 + 200) % 2048, top + 78); c.scale(2048 / n / w, 1); c.fillText(msg, 0, 0); c.translate(-2048 / (2048 / n / w), 0); c.fillText(msg, 0, 0); c.restore(); }
+          }
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t);
+          gl.generateMipmap(gl.TEXTURE_2D);
+        };
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        skin(); document.fonts.load('800 54px BricoVar').then(skin, () => {});
+        svg.before(cvs);
+        // SVG(slice)와 같은 배율로 캔버스를 맞춘다
+        let unit = 1;
+        const place = () => {
+          const w = svg.clientWidth, h = svg.clientHeight, k = Math.max(w / 1856, h / 960), z = parseFloat(cv.style.zoom) || 1;
+          cvs.style.left = (w - 1856 * k) / 2 + X * k + 'px'; cvs.style.top = (h - 960 * k) / 2 + Y * k + 'px';
+          cvs.style.width = W * k + 'px'; cvs.style.height = H * k + 'px';
+          unit = k * z * Math.min(2, devicePixelRatio || 1); cvs.width = Math.round(W * unit); cvs.height = Math.round(H * unit);
+          gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cvs.width, cvs.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.activeTexture(gl.TEXTURE0);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, plate, 0);
+        };
+        place(); addEventListener('resize', place);
+        paint = (time, x, y, lid, dil, blood, off) => {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.useProgram(pr);
+          gl.viewport(0, 0, cvs.width, cvs.height);
+          gl.uniform2f(u.res, cvs.width, cvs.height); gl.uniform2f(u.org, X, Y); gl.uniform1f(u.unit, unit);
+          gl.uniform1f(u.time, time); gl.uniform2f(u.gaze, x, y); gl.uniform1f(u.lid, lid); gl.uniform1f(u.dil, dil); gl.uniform1f(u.blood, blood);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(pp);
+          gl.uniform2f(v.res, cvs.width, cvs.height); gl.uniform2f(v.org, X, Y); gl.uniform1f(v.unit, unit); gl.uniform1f(v.off, off); gl.uniform1i(v.img, 1);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+      }
+    }
+    // 반응: 빠르게 움직이면 놀라 동공이 줄고(alarm), 가만히 있으면 눈을 가늘게 뜨고 빤히 보고(stare), 눈을 누르면 움찔 감았다가 충혈된다(blood)
+    let gx = 0, gy = 0, tx = 0, ty = 0, lid = 1, seen = -1e5, look = 0, blink = 0, raf = 0, last = 0;
+    let px = 0, py = 0, pt = 0, speed = 0, near = false, alarm = 0, stare = 0, blood = 0, hit = -1e5;
+    const aim = e => {
+      const r = svg.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .72), d = Math.hypot(dx, dy), k = Math.min(1, d / (r.width * .3)) / (d || 1);
+      tx = dx * k; ty = dy * k; seen = performance.now();
+      near = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+      return Math.hypot(dx / r.width, (dy) / r.width);
+    };
+    addEventListener('pointermove', e => {
+      aim(e);
+      const dt = e.timeStamp - pt, v = Math.hypot(e.clientX - px, e.clientY - py) / Math.max(dt, 4);
+      speed = dt > 120 ? 0 : speed * .7 + v * .3; px = e.clientX; py = e.clientY; pt = e.timeStamp;
+      if (e.pointerType === 'mouse' && speed > 2.4) { alarm = 1; stare *= .2; }
+    }, { passive: true });
+    svg.addEventListener('click', e => { if (aim(e) < .14 && !svg.classList.contains('pick')) hit = performance.now(); });
+    const draw = t => {
+      raf = requestAnimationFrame(draw);
+      const dt = Math.min(50, t - last); last = t;
+      const idle = t - seen, fix = near && idle > 1500 && idle < 9000;
+      // 마우스가 멀리 있거나 오래 없으면 혼자 주위를 감시한다
+      if (!fix && idle > 2500 && t > look) { const a = Math.random() * 6.283, m = .5 + Math.random() * .5; tx = Math.cos(a) * m; ty = Math.sin(a) * m * .8; look = t + 2400 + Math.random() * 2600; }
+      if (t > blink) blink = t + 4000 + Math.random() * 4000;
+      if (fix && blink - t < 400) blink = t + 1600;            // 빤히 보는 동안은 깜빡이지 않는다
+      gx += (tx - gx) * .14; gy += (ty - gy) * .14;
+      alarm *= Math.exp(-dt / 520); stare += ((fix ? 1 : 0) - stare) * (1 - Math.exp(-dt / 420));
+      const h = t - hit, shut = h < 80 ? h / 80 : h < 380 ? 1 : h < 900 ? 1 - (h - 380) / 520 : 0;
+      if (h >= 80 && h < 380) blood = 1; else blood *= Math.exp(-dt / 5200);
+      const b = blink - t; lid = b < 260 ? Math.abs(b - 130) / 130 : 1; lid = Math.min(lid, 1 - shut); lid = lid * lid * (3 - 2 * lid);
+      const open = .96 - gy * .05 + alarm * .16 - stare * .40;
+      const dil = Math.max(0, 1 - Math.hypot(gx, gy)) * (1 - alarm) - alarm * 1.9 + stare * .9;
+      if (paint) paint(t / 1000 % 3600, gx, gy, lid * open, dil, blood, 2.6 + alarm * 8 + shut * 7);
+    };
+    new IntersectionObserver(es => { cancelAnimationFrame(raf); if (es[es.length - 1].isIntersecting) raf = requestAnimationFrame(draw); }).observe(svg);
+  }
+
+  // 04, 05 영화 자막 공통. 아직 안 찍은 글자도 투명하게 자리를 지켜 줄바꿈이 흔들리지 않는다
+  // runs: 한 칸을 이루는 조각들 [요소, 글]. put(n)은 앞에서 n글자까지 보여 준다(-1이면 커서도 숨긴다)
+  const typer = runs => {
+    const parts = runs.map(([el, t]) => { const a = document.createElement('span'), b = document.createElement('span'); b.className = 'rest'; el.replaceChildren(a, b); return { t, a, b }; });
+    const all = parts.reduce((a, p) => a + p.t.length + 1, -1);
+    return n => { let at = 0; for (const p of parts) { const L = p.t.length, k = Math.max(0, Math.min(L, n - at)); p.a.textContent = p.t.slice(0, k); p.b.textContent = p.t.slice(k); p.b.classList.toggle('cur', n >= at && n <= at + L && n < all); at += L + 1; } };   // +1: 조각(줄) 사이의 띄어쓰기
+  };
+  const film = (box, scene) => {
+    const foot = box.querySelector('.spec-f'), name = foot.textContent;
+    ['up', 'dn'].forEach(c => { const i = document.createElement('i'); i.className = 'lb ' + c; box.append(i); });
+    box.classList.add('film');
+    const stamp = typer([[foot, name]]); stamp(-1); scene.put(-1);
+    // 자막: 영어 문장이 시작될 때 그 문장의 한국어가 아래 바에 써진다
+    const cap = document.createElement('div'), line = document.createElement('p'); cap.className = 'cap'; cap.append(line); box.append(cap);
+    const starts = new Map([0, ...[...scene.text.matchAll(/[.] (?=[A-Z])/g)].map(m => m.index + 2)].map((n, i) => [n, scene.subs[i]]));
+    let turn = 0;
+    const say = async (sleep, t) => { const me = ++turn; line.textContent = ''; for (let n = 1; n <= t.length; n++) { await sleep(34); if (me !== turn) return; line.textContent = t.slice(0, n); } };
+    // 문장이 끝나면 자막을 읽을 만큼 쉰다
+    const write = async (sleep, put, t, ms, subs) => { for (let n = 0; n <= t.length; n++) { put(n); if (subs && subs.has(n)) say(sleep, subs.get(n)); const c = t[n - 1], end = subs && subs.has(n + 1); if (end) box.classList.add('wait'); await sleep(end ? 1300 : c === ',' ? 200 : ms + Math.random() * ms); if (end) box.classList.remove('wait'); } };
+    stage(box, async sleep => {
+      box.classList.add('open'); await sleep(1100);
+      await write(sleep, stamp, name, 70); await sleep(900);
+      await write(sleep, n => scene.put(n), scene.text, scene.ms, starts);
+      await scene.hold(sleep, () => { turn++; line.textContent = ''; });
+      box.classList.add('shut'); await sleep(1000);            // 바가 닫힌 사이에 다음 장면을 준비한다
+      turn++; line.textContent = ''; stamp(-1); scene.put(-1); scene.reset(); await sleep(500);
+      box.classList.remove('shut');
+    });
+  };
+
+  // 04 자간: 세 칸이 같은 글자를 함께 쓴다
+  {
+    const box = document.querySelector('.sp'), ps = $('.spec-b', box), ts = ps.map(p => p.textContent);
+    const puts = ps.map((p, i) => typer([[p, ts[i]]]));
+    film(box, { text: ts.reduce((a, b) => b.length > a.length ? b : a), ms: 22, put: n => puts.forEach(f => f(n)), reset() {},
+      subs: ['윈스턴 스미스는 매서운 바람에 턱을 묻고 승리 맨션으로 서둘러 들어갔다.', '돌풍이 그를 따라 복도 안까지 먼지를 몰고 들어왔다.', '안에서는 검은 콧수염을 기른 사내의 거대한 포스터가 내려다보고 있었다...'],
+      async hold(sleep, clear) { await sleep(3200); clear(); await sleep(3000); } });
+  }
+
+  // 05 행간: 자막이 다 써지면 검열이 시작된다. 실제 줄바꿈을 재서 줄마다 띠를 만들고, 마지막 문장 네 단어만 남긴다
+  {
+    const box = document.querySelector('.ln'), ps = $('.spec-b', box), src = ps.map(p => p.textContent);
+    let puts = [], at = -1;
+    const put = n => { at = n; puts.forEach(f => f(n)); };
+    const build = () => {
+      puts = ps.map((p, i) => {
+        const words = src[i].split(' '), KEEP = words.length - 4;
+        p.replaceChildren(...words.flatMap((w, k) => { const e = document.createElement('span'); e.textContent = w; return k ? [' ', e] : [e]; }));
+        const lines = []; let y = null;
+        $('span', p).forEach((e, k) => { const t = e.offsetTop, bb = k >= KEEP; if ((t !== y && !bb) || k === KEEP) lines.push({ bb, w: [] }); y = t; lines[lines.length - 1].w.push(words[k]); });
+        const runs = lines.map((l, k) => { const e = document.createElement('span'); e.className = l.bb ? 'bb' : 'bar'; e.style.setProperty('--i', k); return [e, l.w.join(' ')]; });
+        p.replaceChildren(...runs.flatMap(([e], k) => k ? [' ', e] : [e]));
+        return typer(runs);
+      });
+      put(at);
+    };
+    build(); document.fonts.ready.then(build);
+    let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; build(); } });
+    film(box, {
+      text: src[0], ms: 18, put,
+      subs: ['윈스턴은 거대한 초상화를 올려다보았다.', '40년 만에 그는 마침내 검은 콧수염 아래의 미소를 이해했다.', '진 냄새가 밴 눈물 두 줄기가 얼굴을 타고 흘러내렸다.', '하지만 괜찮았다. 모든 것이 괜찮았다. 투쟁은 끝났다.', '그는 자신과의 싸움에서 이겼다.', '그는 빅 브러더를 사랑했다.'],
+      async hold(sleep) { await sleep(500); box.classList.remove('lift'); box.classList.add('cut'); await sleep(5600); },
+      reset() { box.classList.add('lift'); box.classList.remove('cut'); },
+    });
+  }
+}
+</script>
+<!-- pf-foot -->
+<style>
+#pf-foot{display:flex;align-items:flex-end;gap:4px;width:100%;margin:0;padding:32px;box-sizing:border-box;background:#fff}
+#pf-foot .pff-logo{display:block;flex:none;width:60px;height:12px;color:#151515}
+#pf-foot p{margin:0;font:400 16px/1.6 Pretendard,'Pretendard Variable',system-ui,sans-serif;letter-spacing:-.48px;color:#b3b3b3;white-space:nowrap;text-box:trim-both cap alphabetic;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
+@media(max-width:900px){#pf-foot{padding:32px 16px}}
+</style>
+<footer id="pf-foot"><svg class="pff-logo" width="60" height="12" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg><p>© 2026. All rights reserved.</p></footer>
+<!-- /pf-foot -->
+</body>
+</html>

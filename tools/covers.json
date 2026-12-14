@@ -1,0 +1,117 @@
+{
+ "sero/index.html": {
+  "title": "SERO",
+  "img": "img/d-cover.jpg",
+  "w": 1920,
+  "h": 720,
+  "alt": "원형 무대 위의 SERO 차량",
+  "pos": "50% 13.66%",
+  "posM": "50% 58%",
+  "before": "<div class=\"cv\" id=\"cv\">",
+  "rows": [
+   [
+    "Category",
+    "Interaction Design, UX/UI Design, Mobility Service"
+   ],
+   [
+    "Scope",
+    "Service Planning, UX Research, In-car Display UI, Rear-seat Mobile UI, Web Prototype, Design System, Branding, Design Showcase"
+   ],
+   [
+    "Project Type",
+    "Personal Project"
+   ],
+   [
+    "Period",
+    "Sep 2026 – Dec 2026"
+   ]
+  ]
+ },
+ "shiro/index.html": {
+  "title": "Shiro Awareness Campaign",
+  "img": "img/thumb.jpg",
+  "w": 1920,
+  "h": 720,
+  "alt": "Every ( ) Used. 포스터가 걸린 골목의 콘크리트 벽",
+  "pos": "50% 50%",
+  "posM": "50% 50%",
+  "legacy": "<header class=\"hero\">.*?</header>\\n?",
+  "rows": [
+   [
+    "Category",
+    "BX Design, Awareness Campaign, Cosmetics Brand"
+   ],
+   [
+    "Scope",
+    "Brand Research, Campaign Planning, Copywriting, Title & Color System, AI Image & Video Generation, Poster, SNS Contents, Pop-up Store, Billboard"
+   ],
+   [
+    "Project Type",
+    "Personal Project"
+   ],
+   [
+    "Period",
+    "Sep 2026 – Dec 2026"
+   ]
+  ]
+ },
+ "naver/index.html": {
+  "title": "Naver Cafe Redesign",
+  "img": "img/cover-hand.jpg",
+  "w": 2880,
+  "h": 1080,
+  "alt": "네이버 카페 로고가 켜진 휴대폰을 든 손",
+  "pos": "50% 50%",
+  "posM": "50% 50%",
+  "bg": "#c8c8c8",
+  "before": "<main class=\"cv\" id=\"cv\">",
+  "legacy": "<!-- 00 표지[^\\n]*-->\\n<header class=\"cover\".*?</header>\\n?",
+  "rows": [
+   [
+    "Category",
+    "UX/UI Design, Social Network Service"
+   ],
+   [
+    "Scope",
+    "UX Research, Competitor Analysis, Persona & Journey Map, Information Architecture, Wireframe, Design System, UI Kit, Mobile App UI"
+   ],
+   [
+    "Project Type",
+    "Personal Project"
+   ],
+   [
+    "Period",
+    "Mar 2026 – Jun 2026"
+   ]
+  ]
+ },
+ "bricolage/index.html": {
+  "title": "Bricolage Grotesque",
+  "img": "img/cover.jpg",
+  "w": 1920,
+  "h": 720,
+  "alt": "Bricolage Grotesque로 1984 문구를 짠 펼친 책",
+  "pos": "50% 50%",
+  "posM": "50% 50%",
+  "before": "<main class=\"cv\" id=\"cv\">",
+  "legacy": "<header class=\"cover\">.*?</header>\\n?",
+  "rows": [
+   [
+    "Category",
+    "Typography, Editorial Design"
+   ],
+   [
+    "Scope",
+    "Type Research, Type Specimen, Editorial Design, Mockup"
+   ],
+   [
+    "Project Type",
+    "Personal Project"
+   ],
+   [
+    "Period",
+    "Dec 2026"
+   ]
+  ]
+ }
+}

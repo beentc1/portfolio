@@ -1,0 +1,98 @@
+<!-- pf-sero-m -->
+<style>
+/* 포트폴리오에서 더한 SERO 휴대폰(760px 이하) 다듬기. tools/gnb.py가 넣는다(원본 sero-claude는 그대로).
+   섹션 사이 간격, 글자 크기, 표지 사진, 숫자 2열, 핵심 가치 순서, 뒷좌석 휴대폰 프로토타입 */
+.m-stats{display:contents}.m-cap{display:none}
+/* 표지는 공통 컴포넌트(/cover.css)가 캔버스 앞에 그린다. 원본 표지(사진, 정보 표)는 숨기고, 그 아래 내용을 원본 표지 높이 1080만큼 올린다 */
+.cv>.cover-img,.cv>.meta{display:none!important}
+.cv{--cdy-after:calc(-1280 + 120 / var(--z,1))!important} /* OVERVIEW(캔버스 y 1280)가 표지 끝에서 실제 120px(네 페이지 공통) */
+/* PC도: 검은 카드 속 날씨 위젯이 위아래로 꽉 차 보여서 줄인다(384 → 320, 위아래 여백 49 → 84) */
+.stage.ink sero-kit[name="weather"]{width:320px!important}
+@media (max-width:760px){
+  .cv{gap:24px;word-break:keep-all;padding-top:24px}
+  /* 마지막 줄에 한두 글자만 남지 않게 */
+  .cv p{text-wrap:pretty}
+  .h-en,.h-kr{text-wrap:balance}
+  /* 디바이스 그리드 속 글자: 9px은 읽히지 않아 11px */
+  .device .bar{font-size:11px}
+  .cover-img{aspect-ratio:5/4}
+  .cover-img img{object-position:50% 58%}
+  .meta{padding:32px 0 8px}
+  /* 섹션 머리: 앞 내용과 72px 떨어뜨린다 */
+  .cv>.stack:has(>.tag),.cv>.big:not(.r),.cv>#proto{margin-top:48px}
+  .cv>.stack:has(>.brand-k){margin-top:48px}
+  .h-en,.h-kr{font-size:24px;letter-spacing:-.48px;white-space:normal}
+  .body{font-size:16px;letter-spacing:-.48px}
+  .body.just,.body20,.profile .ds{text-align:left}
+  .body20{font-size:17px;letter-spacing:-.51px}
+  .c2{font-size:13px;letter-spacing:-.39px}
+  /* 영문 설명의 PC용 줄바꿈(문장 중간)은 휴대폰에서 없앤다 */
+  .c2 br{display:none}
+  /* 카드 모서리: PC에서 오른쪽 끝에 붙던 사고 사진도 네 모서리 모두 둥글게 */
+  .cv>.card{border-radius:24px!important}
+  /* 옆모습 차: 잘리지 않게 화면 폭 안에 전체를 */
+  .cv>.side{width:100%!important;margin-left:0!important}
+  /* 팔레트: 글자를 본문과 같은 왼쪽 16에 */
+  .palette .main{padding:32px 16px}
+  /* 페르소나 감정 곡선: 그림이 가로로만 줄어 점이 찌그러지지 않게, 높이도 같은 비율로 */
+  .persona .curve{height:auto;aspect-ratio:608/95.05}
+  .persona .curve svg{top:0;height:100%}
+  .persona .curve[data-w="617.4"]{aspect-ratio:617.4/95.05}
+  /* 숫자 네 개: 2열 */
+  .m-stats{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px;margin-top:8px}
+  .m-stats .stat{gap:12px;padding:0}
+  .m-stats .stat b{font-size:56px;letter-spacing:-1.12px}
+  .m-stats .stat svg{width:16px;height:16px}
+  .m-stats .stat p{font-size:14px;letter-spacing:-.42px}
+  /* 핵심 가치: 사진 바로 아래에 그 설명. 휴대폰에서는 사진이 위에 있으니 COMFORTABLE 화살표도 위로 */
+  .vlabel.down svg{transform:none}
+  /* 서체 카드: 위아래로 벌어지지 않게 내용 크기대로, 머리 → 서체 이름 16, 이름 → 설명 24 */
+  .type>div.face{min-height:0;justify-content:flex-start;gap:16px}
+  .type .face .fb{gap:24px}
+  .type .face .fd br{display:none}
+  .type .sample.kr{font-size:28px;letter-spacing:-.56px}
+  /* 아이콘 팩: 6열은 답답해서 4열(9줄) */
+  .icons{grid-template-columns:repeat(4,1fr)}
+  .icons figure{gap:12px;border-right:1px solid var(--w200)!important;border-bottom:1px solid var(--w200)!important}
+  .icons figure:nth-child(4n){border-right:0!important}
+  .icons figure:nth-last-child(-n+4){border-bottom:0!important}
+  .icons figcaption{font-size:11px}
+  /* 결과 카드 속 위젯: 좌우 여백을 위아래와 같은 32로 */
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .stage sero-kit:not(.fluid){width:calc(100% - 64px)!important}
+  .stage.ink{min-height:0;padding:32px}
+  .stage.ink sero-kit:not(.fluid){width:100%!important}
+  /* 프로토타입: 버튼 줄 아래에 뒷좌석 휴대폰을 크게 */
+  .proto-head{margin-top:-8px}
+  .proto-phone{width:min(100%,320px)!important;height:auto!important;aspect-ratio:390/844;align-self:center;margin-top:24px;border-radius:40px}
+  .proto-phone-in{height:100%}
+  .m-cap{display:block;font:500 14px/1.6 var(--kr);letter-spacing:-.42px;color:var(--g500);text-align:center;margin:-8px 0 48px}
+}
+</style>
+<script>
+(() => {
+  // 휴대폰에서는 DOM 순서대로 쌓이므로, 순서만 읽기 좋게 바꾼다(PC는 피그마 좌표로 그리므로 순서와 무관)
+  const cv = document.getElementById("cv"); if (!cv) return;
+  const q = (s) => cv.querySelector(`:scope > [style*="${s}"]`);
+  // 목록의 요소들을 그중 맨 앞에 있던 자리에 목록 순서대로 다시 놓는다
+  const order = (list) => { const els = list.map(q); if (els.some((e) => !e)) return; const first = els.reduce((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING ? b : a)); const mark = document.createComment(""); first.before(mark); mark.before(...els); mark.remove(); };
+  // 핵심 가치: 머리 → (사진, 설명) 세 쌍
+  order(["--x:1275;--y:6510", "--x:60;--y:6500", "--x:60;--y:7107", "--x:668;--y:6500", "--x:668;--y:7107", "--x:1276;--y:7107;", "--x:1276;--y:7070", "--x:1276;--y:7714"]);
+  // 브랜드: 큰 사진 → 글 → 옆모습 차
+  order(["--x:1276;--y:9479", "--x:-448;--y:9248"]);
+  // COMFORTABLE 글머리: 휴대폰에서는 다른 두 가치처럼 설명 상자 맨 위에 넣는다(PC에서는 피그마 자리로 되돌린다)
+  const lab = q("--x:1276;--y:7070"), t3 = q("--x:1276;--y:7714"), mq = matchMedia("(max-width:760px)");
+  const putLab = () => { if (!lab || !t3) return; if (mq.matches) { if (lab.parentNode !== t3) t3.prepend(lab); } else if (lab.parentNode === t3) t3.before(lab); };
+  putLab(); mq.addEventListener("change", putLab);
+  // 프로토타입: 차 화면 → 장면 버튼 → 뒷좌석 휴대폰
+  const head = cv.querySelector(":scope > .proto-head"), phone = document.getElementById("proto-phone");
+  if (head && phone && head.nextElementSibling !== phone) head.after(phone);
+  if (phone && !cv.querySelector(".m-cap")) { const c = document.createElement("p"); c.className = "m-cap"; c.textContent = "뒷좌석 휴대폰 화면을 눌러 직접 조작해 볼 수 있습니다."; phone.after(c); }
+  // 숫자 네 개를 한 상자로 묶는다(PC에서는 display:contents라 그대로)
+  const st = [...cv.querySelectorAll(":scope > .stat")];
+  if (st.length) { const w = document.createElement("div"); w.className = "m-stats"; st[0].before(w); w.append(...st); }
+  // 휴대폰에서 숨기는 줄바꿈 앞에 띄어쓰기를 둔다(낱말이 붙지 않게)
+  cv.querySelectorAll(".profile .ds br, .type .face .fd br, .c2 br").forEach((br) => { const t = br.previousSibling; if (!(t && t.nodeType === 3 && /\s$/.test(t.data))) br.before(" "); });
+})();
+</script>
+<!-- /pf-sero-m -->

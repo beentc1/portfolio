@@ -1,0 +1,204 @@
+/* ================================================================
+   SERO 공통 컴포넌트
+   ----------------------------------------------------------------
+   CODE INDEX
+   01. TEXT HELPERS           (라벨, 보조 문구)
+   02. SURFACES               (글래스 패널, 어두운 앵커)
+   03. BUTTONS                (primary / outline / strong)
+   04. LIST OPTIONS           (검색 결과, 경유지, 트렁크 행)
+   05. INPUTS                 (검색창, 스위치)
+   06. CHIPS                  (변화량 칩)
+   07. DIALOGS                (확인·설정 저장·음악 고르기)
+   08. MAP                    (MapLibre 컨트롤, 마커, 안내 문구)
+   09. SCENE LINES            (장면 위 선형 인포그래픽: 콜아웃, 감지 링)
+   ================================================================ */
+
+/* ── 01. TEXT HELPERS ────────────────────────────────────────── */
+.label { display: inline-flex; align-items: center; gap: 8px; font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: var(--g600); }
+.small, .muted { font: var(--t-c2); letter-spacing: var(--ls-c2); color: var(--g600); }
+.muted { font: var(--t-body); letter-spacing: var(--ls-body); color: var(--g600); }
+
+/* ── 02. SURFACES ────────────────────────────────────────────── */
+.glass { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
+.glass.dark { background: rgba(var(--rgb-g900), .9); border-color: rgba(var(--rgb-white), .06); color: var(--white); box-shadow: var(--anchor-shadow); }
+.glass.dark .label { color: var(--g400); }
+
+/* ── 03. BUTTONS ─────────────────────────────────────────────── */
+.btn { height: 64px; padding: 0 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; font: var(--t-body-l); letter-spacing: var(--ls-body-l); transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+.btn.primary { background: var(--blue); color: var(--white); box-shadow: 0 10px 24px rgba(var(--rgb-blue), .24); }
+.btn.primary:hover:not(:disabled) { background: var(--b600); }
+.btn.primary:disabled { background: var(--g100); color: var(--g400); box-shadow: none; }
+.btn.outline { background: rgba(var(--rgb-white), .72); border: 1px solid var(--g100); color: var(--g900); }
+.btn.outline:hover:not(:disabled) { background: var(--white); border-color: var(--g200); }
+.btn.outline:disabled { color: var(--g300); }
+.btn.strong { background: var(--g900); color: var(--white); }
+.btn.strong:hover:not(:disabled) { background: var(--sero-black); }
+.btn.strong .icon { color: var(--b300); }
+.btn:not(:empty) .icon:last-child:not(:first-child) { margin-left: 2px; }
+.bottom-note { display: grid; gap: 12px; }
+.bottom-note .btn { width: 100%; }
+.bottom-note .small { text-align: center; }
+
+/* ── 04. LIST OPTIONS ────────────────────────────────────────── */
+.option { width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 18px; text-align: left; color: var(--g900); transition: background .2s var(--ease); }
+.option:hover:not(:disabled) { background: rgba(var(--rgb-white), .8); }
+.option:disabled { opacity: .45; }
+.option strong { display: block; font: var(--t-body); letter-spacing: var(--ls-body); font-weight: 500; color: var(--g900); }
+.option span { display: block; font: var(--t-c2); letter-spacing: var(--ls-c2); color: var(--g600); }
+.option > .icon:last-child { margin-left: auto; color: var(--blue); }
+.option.selected { background: var(--b50); box-shadow: inset 0 0 0 1px var(--b200); }
+.option.selected strong { color: var(--b700); }
+.option-icon { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 14px; background: var(--white); color: var(--g600); box-shadow: inset 0 0 0 1px var(--w200); }
+.option.selected .option-icon { color: var(--blue); }
+.empty-results { padding: 16px; font: var(--t-c1-r); color: var(--g600); }
+
+/* ── 05. INPUTS ──────────────────────────────────────────────── */
+.search { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 20px; border-radius: 18px; background: var(--white); box-shadow: inset 0 0 0 1px var(--g100); color: var(--g600); }
+.search:focus-within { box-shadow: inset 0 0 0 2px var(--blue); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: var(--t-body-l); letter-spacing: var(--ls-body-l); color: var(--g900); }
+.search input::placeholder { color: var(--g400); }
+.switch { position: relative; width: 60px; height: 34px; border-radius: 999px; background: var(--g200); transition: background .25s var(--ease); }
+.switch i { position: absolute; left: 3px; top: 3px; width: 28px; height: 28px; border-radius: 50%; background: var(--white); box-shadow: 0 2px 6px rgba(var(--rgb-g900), .18); transition: transform .25s var(--ease); }
+.switch.on { background: var(--blue); }
+.switch.on i { transform: translateX(26px); }
+
+/* ── 06. CHIPS ───────────────────────────────────────────────── */
+.delta-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--b50); color: var(--b700); font: var(--t-c2); font-weight: 600; letter-spacing: var(--ls-c2); box-shadow: inset 0 0 0 1px var(--b100); }
+
+/* ── 07. DIALOGS ─────────────────────────────────────────────── */
+.overlay { position: absolute; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(var(--rgb-b900), .2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.dialog { width: 640px; padding: 40px; border-radius: 32px; background: var(--white); box-shadow: 0 40px 80px rgba(var(--rgb-g900), .18); display: grid; gap: 16px; }
+.dialog h2 { font: var(--t-heading-sb); letter-spacing: var(--ls-heading); color: var(--g900); }
+.dialog > p { font: var(--t-body); letter-spacing: var(--ls-body); color: var(--g600); }
+.dialog-kicker { display: flex; align-items: center; gap: 8px; font: var(--t-c1-m); color: var(--blue); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+.dialog-actions .btn { min-width: 160px; }
+.preset-name-label { font: var(--t-c1-m); color: var(--g600); margin-top: 8px; }
+.preset-name-input { height: 64px; padding: 0 20px; border-radius: 18px; border: 0; background: var(--w100); box-shadow: inset 0 0 0 1px var(--g100); font: var(--t-body-l); letter-spacing: var(--ls-body-l); color: var(--g900); }
+.preset-name-input:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--blue); }
+.preset-name-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--alert); }
+.preset-error { font: var(--t-c1-m); color: var(--alert); }
+.music-dialog { width: 920px; }
+.music-description { font: var(--t-body); color: var(--g600); }
+.music-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.music-choice { display: grid; gap: 12px; padding: 12px; border-radius: 24px; text-align: left; background: var(--w100); box-shadow: inset 0 0 0 1px var(--w200); transition: box-shadow .2s var(--ease); }
+.music-choice[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--blue); background: var(--b50); }
+.music-artwork { position: relative; display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; }
+.music-artwork img { width: 100%; height: 100%; object-fit: cover; }
+.music-play { position: absolute; right: 12px; bottom: 12px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(var(--rgb-white), .85); color: var(--g900); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.music-choice-copy b { display: block; font: var(--t-body-l); letter-spacing: var(--ls-body-l); color: var(--g900); }
+.music-choice-copy small { font: var(--t-c2); color: var(--g600); }
+.music-choice-state { font: var(--t-c2); color: var(--blue); min-height: 20px; }
+
+/* ── 08. MAP ─────────────────────────────────────────────────── */
+.live-map-root { background: transparent; }
+.live-map-message { font: var(--t-c1-m); box-shadow: var(--glass-shadow); }
+.live-map-message button { color: var(--blue); font: var(--t-c1-m); }
+.live-map-controls { padding: 4px; gap: 4px !important; border-radius: 16px; background: rgba(var(--rgb-white), .82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--glass-shadow); color: var(--g600); }
+.live-map-controls button { height: 40px; min-width: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 500 16px/1 var(--font); }
+.live-map-controls button:hover { background: var(--w200); }
+.live-map-controls button[aria-pressed="true"] { background: var(--g900); color: var(--white); }
+.live-map-compact .live-map-controls button { height: 32px; min-width: 36px; font-size: 14px; padding: 0 8px; border-radius: 10px; }
+.live-map-compact .live-map-controls svg { width: 18px; height: 18px; }
+.maplibregl-ctrl-attrib { font: 400 10px/1.4 var(--font) !important; background: rgba(var(--rgb-white), .7) !important; color: var(--g600) !important; }
+.map-origin-label { position: absolute; left: 50%; top: -12px; transform: translate(-50%, -100%); padding: 7px 14px; border-radius: 999px; background: var(--blue); color: var(--white); font: var(--t-c1-m); letter-spacing: var(--ls-c1); white-space: nowrap; pointer-events: none; box-shadow: 0 6px 16px rgba(var(--rgb-blue), .28); }
+.map-destination-label { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(var(--rgb-white), .94); color: var(--g600); font: var(--t-c1-m); letter-spacing: var(--ls-c1); white-space: nowrap; pointer-events: none; box-shadow: inset 0 0 0 1px var(--g100); }
+.live-map-selected-marker .map-destination-label { color: var(--b700); box-shadow: inset 0 0 0 1px var(--b200); }
+/* 타일 없이 경로만 그릴 때의 안내 (live-map.js가 html[data-map-offline]을 단다) */
+html[data-map-offline] .live-map-root::after { content: "지도 타일 없이 실제 경로만 표시 중"; position: absolute; left: 12px; bottom: 10px; z-index: 3; padding: 6px 10px; border-radius: 10px; background: rgba(var(--rgb-white), .86); color: var(--g600); font: var(--t-c2); letter-spacing: var(--ls-c2); pointer-events: none; }
+
+/* ── 09. SCENE LINES ─────────────────────────────────────────── */
+/* SVG는 장면 이미지와 같은 좌표계라서 글자 크기는 이미지 단위(px)로 적는다. (화면에서 약 0.62배로 보인다) */
+.scene-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.scene-lines * { vector-effect: non-scaling-stroke; }
+.sensing-ring { fill: none; stroke: var(--b400); stroke-width: 1.2; stroke-dasharray: 2 7; opacity: .7; }
+.sensing-ring.inner { stroke: var(--b200); stroke-dasharray: none; opacity: .5; }
+.callout-halo { fill: none; stroke: rgba(var(--rgb-white), .85); stroke-width: 5; stroke-linejoin: round; }   /* 차체 위를 지나도 선이 읽히게 */
+.callout-line { fill: none; stroke: var(--g500); stroke-width: 1.2; }
+.callout-dot { fill: var(--white); stroke: var(--blue); stroke-width: 2; }
+.callout-ring { fill: rgba(var(--rgb-blue), .1); stroke: rgba(var(--rgb-blue), .35); stroke-width: 1; }
+.callout-title { font: 500 26px/1 var(--font); letter-spacing: -.03em; fill: var(--g500); }
+.callout-value { font: 600 36px/1 var(--font); letter-spacing: -.03em; fill: var(--g900); }
+.callout.muted .callout-dot { stroke: var(--g400); }
+.callout.muted .callout-ring { fill: rgba(var(--rgb-g200), .2); stroke: rgba(var(--rgb-g200), .8); }
+.callout.active .callout-value { fill: var(--blue); }
+.callout-title.alert { fill: var(--alert); }
+
+/* ── 세로 경로선 (routeSteps) ─────────────────────────────────── */
+/* 점과 가는 선으로 단계를 잇는 선형 인포그래픽. 여정 변경 경로·긴급 경과·도착 기록·다음 안내에 쓴다. */
+.route-steps { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.route-step { position: relative; display: grid; grid-template-columns: 28px 1fr auto; align-items: start; column-gap: 12px; padding-bottom: 22px; }
+.route-step:last-child { padding-bottom: 0; }
+.route-step > i { position: relative; width: 28px; height: 28px; display: grid; place-items: center; }
+.route-step > i::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 2px var(--g300); }
+/* 단계 사이 선: 이 점 아래에서 다음 점 위까지 (항목 높이가 늘면 선도 같이 늘어난다) */
+.route-step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 22px; bottom: -8px; width: 2px; background: var(--g100); }
+.route-step > div { display: grid; gap: 2px; padding-top: 2px; min-width: 0; }
+.route-step strong { font: var(--t-c1-m); letter-spacing: var(--ls-c1); color: var(--g900); }
+.route-step span { font: var(--t-c2); letter-spacing: var(--ls-c2); color: var(--g600); }
+.route-step em { font: var(--t-c2); font-style: normal; letter-spacing: 0; color: var(--g600); padding-top: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.route-step.done > i::before { background: var(--g400); box-shadow: none; }
+.route-step.done:not(:last-child)::before { background: var(--g300); }
+.route-step.now > i::before { width: 14px; height: 14px; background: var(--white); box-shadow: inset 0 0 0 4px var(--blue), 0 0 0 6px rgba(var(--rgb-blue), .12); }
+.route-step.new > i::before { background: var(--blue); box-shadow: 0 0 0 5px rgba(var(--rgb-blue), .14); }
+.route-step.new strong { color: var(--b700); }
+.route-step.gone strong { color: var(--g400); text-decoration: line-through; text-decoration-color: var(--g300); }
+.route-step.gone > i::before { background: none; box-shadow: inset 0 0 0 2px var(--g200); }
+.route-step.next strong { color: var(--g600); }
+.route-step.alert.done > i::before { background: var(--alert); }
+.route-step.alert.now > i::before { box-shadow: inset 0 0 0 4px var(--alert), 0 0 0 6px rgba(var(--rgb-alert), .12); animation: sero-step-pulse 2.2s ease-in-out infinite; }
+.route-step.alert.now em { color: var(--alert); }
+@keyframes sero-step-pulse { 50% { box-shadow: inset 0 0 0 4px var(--alert), 0 0 0 10px rgba(var(--rgb-alert), .06); } }
+@media (prefers-reduced-motion: reduce) { .route-step.alert.now > i::before { animation: none; } }
+html[data-capture="true"] .route-step.alert.now > i::before { animation: none; }
+
+/* v372: 곡 표지(실제 앨범 표지 대신) — 곡마다 두 색 */
+.music-cover { display: block; flex: none; aspect-ratio: 1; border-radius: 12px; background-size: cover !important; background-position: center !important;
+  background: radial-gradient(90% 90% at 25% 20%, hsl(var(--h1) 64% 60%), transparent 70%), radial-gradient(90% 90% at 85% 85%, hsl(var(--h2) 60% 52%), transparent 70%), hsl(var(--h1) 30% 40%); }
+/* 곡 고르기 — Top 100 목록 */
+.music-dialog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.music-dialog-head span { font: var(--t-c1-r); letter-spacing: var(--ls-c1); color: var(--g600); }
+.music-list { list-style: none; margin: 8px -12px 0; padding: 0; max-height: 640px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; overscroll-behavior: contain; }
+.music-row { width: 100%; display: grid; grid-template-columns: 40px 56px minmax(0, 1fr) 28px; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 16px; text-align: left; background: none; }
+.music-row:hover { background: var(--w100); }
+.music-row[aria-pressed="true"] { background: var(--b50); }
+.music-rank { font: 500 18px/1 var(--font); color: var(--g600); text-align: center; font-variant-numeric: tabular-nums; }
+.music-row .music-cover { width: 56px; }
+.music-row-copy { display: grid; gap: 2px; min-width: 0; }
+.music-row-copy b { font: var(--t-body); letter-spacing: var(--ls-body); font-weight: 600; color: var(--g900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-row-copy small { font: var(--t-c1-r); letter-spacing: var(--ls-c1); color: var(--g600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-row-state { color: var(--blue); }
+.music-row-state .icon { width: 24px; height: 24px; }
+/* 차량 환경 음악 줄·옛 음악 카드의 표지 자리 */
+.cc-track .music-cover { width: 64px; border-radius: 14px; }
+.cc-music .cc-track .music-cover { width: 68px; border-radius: 16px; }
+html:not(.m) #device .env-music-row .cc-track .music-cover { width: 42px; border-radius: 10px; }
+.ctl-music .music-art .music-cover { width: 100%; height: 100%; border-radius: 0; }
+
+/* ── v410: 지도 표시 통일 — 차·휴대폰의 모든 지도(사용자) ─────────────────────────────
+   점: 바깥 지름 20.5px 하나(링 3.5px, live-map.js). 출발·바뀌기 전 목적지 = 회색 링, 목적지·새로 고른 곳 = 파란 링, 현재 위치 = 파란 점
+   이름표: 알약 하나(꼬리 없음), 점 위 8px 가운데. 현재 위치·바뀌기 전 목적지 = 흰 바탕, 목적지·새로 고른 곳 = 파란 바탕.
+   "구분 + 이름"(현재 / 목적지) 사이 12px. 작은 지도 오른쪽 끝의 목적지는 이름표 오른쪽 끝을 점에 맞춘다
+   (예전: 목적지 변경 지도는 꼬리 달린 작은 흰 이름표가 점 아래, 탑승 확인은 점 왼쪽·위, 휴대폰·차가 따로 덮어써 제각각이었다) */
+#device#device :is(.map-origin-label, .map-destination-label) { position: absolute; display: flex !important; gap: 12px !important; padding: 7px 14px !important; border-radius: 999px !important; font: var(--t-c1-m) !important; white-space: nowrap; pointer-events: none; }
+#device#device :is(.map-origin-label, .map-destination-label)::after { display: none !important; }
+#device#device .map-origin-label { left: 50% !important; right: auto !important; top: auto !important; bottom: calc(67% + 8px) !important; transform: translateX(-50%) !important; }
+#device#device .map-destination-label { left: 50% !important; right: auto !important; top: auto !important; bottom: calc(100% + 4.25px) !important; transform: translateX(-50%) !important; }
+/* v412: 작은 지도 오른쪽 끝 목적지도 가운데(사용자) — 잘리지 않게 지도 맞춤 여백을 키움(live-map.js) */
+/* 흰 이름표: 현재 위치, 바뀌기 전 목적지 */
+#device#device :is(.map-origin-label, .live-map-current-marker:has(circle[stroke="#AFB2B5"]) .map-destination-label) { background: var(--white) !important; color: var(--g900) !important; box-shadow: 0 1px 2px rgba(var(--rgb-g900), .12), 0 4px 10px rgba(var(--rgb-g900), .10) !important; }
+/* 파란 이름표: 목적지, 새로 고른 곳 */
+#device#device :is(.live-map-current-marker:not(:has(circle[stroke="#AFB2B5"])), .live-map-selected-marker) .map-destination-label { background: var(--b600) !important; color: var(--white) !important; box-shadow: 0 4px 12px rgba(var(--rgb-blue), .28) !important; }
+#device#device .map-origin-label > span:first-child, #device#device .live-map-current-marker:has(circle[stroke="#AFB2B5"]) .map-destination-label > span:first-child { color: var(--g600) !important; opacity: 1 !important; }
+#device#device :is(.live-map-current-marker:not(:has(circle[stroke="#AFB2B5"])), .live-map-selected-marker) .map-destination-label > span:first-child { color: rgba(var(--rgb-white), .78) !important; opacity: 1 !important; }
+#device#device .stage-edit .map-origin-label { display: none !important; }   /* v409 유지: 목적지 변경 지도엔 현재 위치 이름표 없음 */
+
+/* ── v414: 색 역할(사용자 "토큰에 맞게") ──────────────────────────────
+   글자: 주 G900 / 보조 G600 / 약한 G400 / 비활성 G300 (어두운 카드 위 글자는 따로) — 각 파일의 color 선언을 바꿈
+   파랑: 글자·채움(버튼 바탕) = B600, 점·선·아이콘 같은 그래픽 = Blue, 옅은 파랑 바탕 위 글자 = B700
+   그림자: G900 하나(파란 요소의 파랑 번짐만 예외). 토큰 밖 색 정리 — 서비스 바탕은 --surface-page로 등록 */
+#device#device :is(.pin-name, .delta, .change-diff em, .m-kicker, .dialog-kicker, .music-choice-state, .music-row-state, .fin-tile span, .m-amount > span.on, .m-result-diff b, .live-map-message button, .add-option, .add-option strong, .sight-hud > div:last-child dd, .pin-entry[data-state="ok"] .pin-note, .m-halt.ready .m-warn) { color: var(--b600) !important; }
+#device#device .voice-input button { background: var(--b600) !important; }
+/* v418: 경유지 점 이름표 — 흰 바탕(목적지 파랑과 구분) */
+#device#device .live-map-stop-marker .map-destination-label { background: var(--white) !important; color: var(--g900) !important; box-shadow: 0 1px 2px rgba(var(--rgb-g900), .12), 0 4px 10px rgba(var(--rgb-g900), .10) !important; }
+#device#device .live-map-stop-marker .map-destination-label > span:first-child { color: var(--g600) !important; }

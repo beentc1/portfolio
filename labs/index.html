@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs | BEEN.TC</title>
+<!-- pf-icon -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- /pf-icon -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+/* 피그마 2026-2 Website/#Labs(1887:6037). 1920 기준, 값은 메인과 같고 바탕만 어둡다.
+   GNB, 화면 전환, 푸터, 파비콘은 tools/gnb.py가 넣는다(어두운 색도 거기서 정한다). */
+:root{color-scheme:dark;--white:#fff;--gray-300:#b3b3b3;--gray-900:#202020;--nohemi:PfgNohemi,'Pretendard',system-ui,sans-serif;--pret:'Pretendard',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--gray-900)}
+body{margin:0;background:var(--gray-900);color:var(--white);font:16px/1.6 var(--pret);overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{margin:0}
+.trim{text-box:trim-both cap alphabetic}
+.no{font-family:var(--nohemi);font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
+.pr{font-family:var(--pret);font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
+.hero{display:flex;flex-direction:column;align-items:center;gap:32px;padding:196px 32px 68px;text-align:center}
+.hero .en{width:min(474px,100%);text-wrap:balance;font-size:18px;line-height:1.55;letter-spacing:-.27px}
+.hero .ko{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300);word-break:keep-all}
+/* 캔버스의 검은 바탕은 lighten으로 사라지고 양과 바닥만 남는다.
+   상자 위 끝 = 양이 가장 높이 뛰었을 때의 머리(25번째 줄), 글자에서 100px(32 + 68). 아래 끝 = Pixel 스타일 바닥 그림자의 끝, Labs 제목까지 100px(68 + 32) */
+.ring{position:relative;width:min(788px,100%);aspect-ratio:788/480;margin-top:68px;mix-blend-mode:lighten;pointer-events:none}
+.ring canvas{position:absolute;left:50%;top:-33.85%;transform:translateX(-50%);display:block;
+  /* Pixel 스타일의 회색 바닥이 캔버스 끝에서 잘려 보이지 않게 가장자리만 흐린다(양과 점은 닿지 않는다) */
+  --m:radial-gradient(ellipse 50% 40% at 50% 45%,#000 84%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.works{display:flex;flex-direction:column;gap:32px;padding:32px 0 150px}
+.whead{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;width:min(912px,100% - 64px);margin:0 32px;font-size:clamp(32px,2.08vw,40px);line-height:1.55;letter-spacing:-.015em;white-space:nowrap}
+.whead .a{font-weight:400;color:var(--gray-300)}
+.whead .b{font-weight:500}
+/* 가로로 이어지는 목록. 프로젝트가 늘면 옆으로 계속 붙는다. 카드 폭만 고정(440px)이고 높이는 이미지 원본 비율을 따른다 */
+.list{display:flex;align-items:flex-start;gap:32px;padding:0 32px 8px;margin-bottom:-8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.list.can{cursor:grab}
+.list.drag{cursor:grabbing;user-select:none}
+.list.drag a{pointer-events:none}
+.list:focus-visible{outline:none}
+.proj{flex:none;width:min(440px,100vw - 72px);display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none}
+.thumb{border-radius:32px;overflow:hidden;background:rgba(255,255,255,.02)}
+.soon .thumb{aspect-ratio:440/608}
+.thumb video{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.proj:hover .thumb video{transform:scale(1.03)}
+a.proj:focus-visible{outline:none}
+a.proj:focus-visible .thumb{outline:2px solid var(--white);outline-offset:-2px}
+.proj .t{font-weight:500;font-size:18px;line-height:1.55;letter-spacing:-.27px;font-feature-settings:"lnum" 1,"pnum" 1}
+.proj .c{font-size:16px;line-height:1.6;letter-spacing:-.48px;color:var(--gray-300);word-break:keep-all}
+/* PC: 창이 낮으면 양을 조금 줄여(최소 600px) 첫 화면 아래에 썸네일이 60px쯤 걸치게 한다. 572 = 양을 뺀 나머지 높이 512 + 60 */
+@media(min-width:701px){.ring{width:min(100%,clamp(600px,(100svh - 572px)*1.6417,788px))}}
+@media(max-width:1200px){.soon{display:none}}
+@media(max-width:900px){.whead{width:calc(100% - 32px);margin:0 16px}.list{padding:0 16px 8px}.works{padding-bottom:96px}}
+@media(max-width:700px){.hero{padding:124px 16px 48px}.ring{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- pf-transition -->
+<style>
+html.pf-loading{overflow:hidden}
+#pf-cover{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#202020}
+#pf-cover .pf-n{display:flex;font:400 16px/1 PfgNohemi,system-ui,sans-serif;letter-spacing:-.24px;color:#fff;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1}
+#pf-cover .pf-n span{width:.64em;text-align:center}
+#pf-cover .pf-n span.z{color:#767676}
+</style>
+<div id="pf-cover" class="pf-cv dk" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><div class="pf-n"><span class="z">0</span><span class="z">0</span><span>1</span></div></div>
+<script>document.documentElement.classList.add('pf-loading');setTimeout(function(){document.documentElement.classList.remove('pf-loading');var c=document.getElementById('pf-cover');if(c)c.remove()},12000);</script>
+<script src="../transition.js"></script>
+<!-- /pf-transition -->
+<!-- pf-gnb -->
+<style>
+@font-face{font-family:PfgNohemi;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Regular.ttf) format('truetype')}
+@font-face{font-family:PfgNohemi;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf) format('truetype')}
+#pf-gnb{position:fixed;top:0;left:0;right:0;z-index:2147483000;color:#fff;mix-blend-mode:difference;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;padding:24px 32px;margin:0;box-sizing:border-box;font-family:PfgNohemi,'Pretendard',system-ui,sans-serif;font-weight:400;font-style:normal;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-transform:none;-webkit-font-smoothing:antialiased;pointer-events:none}
+#pf-gnb *{box-sizing:border-box}
+#pf-gnb p{margin:0;text-box:none}
+#pf-gnb a{pointer-events:auto;color:#fff;text-decoration:none;font-family:inherit;padding:0;margin:0;background:none}
+#pf-gnb .pfg-home{display:block;line-height:0}
+#pf-gnb .pfg-logo{display:block;width:100px;height:20px;color:#fff;background:none;overflow:visible}
+#pf-gnb .pfg-cat,#pf-gnb .pfg-side{display:flex;align-items:center;gap:32px;font-size:18px;line-height:1.55;letter-spacing:-.63px;white-space:nowrap}
+#pf-gnb .pfg-side{justify-content:flex-end}
+#pf-gnb .pfg-cat a{font-weight:400;display:flex;justify-content:center}
+#pf-gnb .pfg-roll,#pf-gnb .pfg-resume{display:block;position:relative;top:1px;height:22px;overflow:hidden;line-height:22px;font-size:inherit;letter-spacing:inherit}
+#pf-gnb .pfg-roll>span{display:block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+#pf-gnb .pfg-roll>span+span{font-weight:500}
+#pf-gnb .pfg-cat a.pfg-on .pfg-roll>span{transform:translateY(-100%)}
+#pf-gnb .pfg-clock{font-variant-numeric:tabular-nums}
+#pf-gnb .pfg-clock .pfg-roll{text-align:right}
+#pf-gnb .pfg-clock .pfg-roll>span{font-weight:400;transform:translateY(calc(-100% * var(--i, 0)))}
+#pf-gnb .pfg-clock .pfg-roll.snap>span{transition:none}
+#pf-gnb .pfg-arr{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;overflow:visible}
+#pf-gnb .pfg-cat a:hover,#pf-gnb .pfg-resume:hover{opacity:.55}
+@media(max-width:1000px){#pf-gnb .pfg-cat,#pf-gnb .pfg-side{gap:24px}}
+@media(max-width:700px){#pf-gnb .pfg-cat,#pf-gnb .pfg-clock{display:none}#pf-gnb{grid-template-columns:auto 1fr;padding:20px 16px}#pf-gnb .pfg-side{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#pf-gnb .pfg-roll>span{transition:none}}
+#pf-top{position:fixed;z-index:2147483000;right:32px;bottom:32px;margin:0;border:0;background:none;padding:0;cursor:pointer;color:#fff;mix-blend-mode:difference;font:400 16px/1.55 PfgNohemi,'Pretendard',system-ui,sans-serif;letter-spacing:-.24px;font-feature-settings:"case" 1,"lnum" 1,"pnum" 1;text-box:trim-both cap alphabetic;text-transform:none;-webkit-font-smoothing:antialiased}
+#pf-top:hover{opacity:.55}
+@media(max-width:700px){#pf-top{right:16px;bottom:20px}}
+#pf-gnb,#pf-top{mix-blend-mode:normal}
+#pf-gnb.pfg-diff,#pf-top.pfg-diff{mix-blend-mode:difference}
+</style>
+<header id="pf-gnb">
+  <nav class="pfg-cat" aria-label="Portfolio">
+    <a href="../#works"><span class="pfg-roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+    <a href="../#about"><span class="pfg-roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a href="../labs/" class="pfg-on" aria-current="page"><span class="pfg-roll"><span>Labs</span><span aria-hidden="true">Labs</span></span></a>
+  </nav>
+  <a class="pfg-home" href="../" aria-label="BEEN.TC home"><svg class="pfg-logo" width="100" height="20" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg></a>
+  <div class="pfg-side">
+    <p class="pfg-clock" id="pfg-clock" aria-label="Local time in Seoul and Tokyo"><span class="pfg-roll" id="pfg-clockRoll"><span>KOR <span data-tz="Asia/Seoul">4:06 AM</span></span><span>JPN <span data-tz="Asia/Tokyo">4:06 AM</span></span><span aria-hidden="true">KOR <span data-tz="Asia/Seoul">4:06 AM</span></span></span></p>
+    <a href="https://drive.google.com/file/d/1H1awr2Jg1HoAM9ns_yQbtObti5DCUYmZ/view?usp=sharing" target="_blank" rel="noopener" class="pfg-resume">Resume<svg class="pfg-arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  </div>
+</header>
+<button id="pf-top" type="button">Scroll Top</button>
+<script>
+(function(){
+  var clock = document.getElementById('pfg-clock'), roll = document.getElementById('pfg-clockRoll');
+  var zones = [].map.call(clock.querySelectorAll('[data-tz]'), function (el) {
+    return [el, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true })];
+  });
+  function tick() { var now = new Date(); zones.forEach(function (z) { z[0].textContent = z[1].format(now); }); setTimeout(tick, 60000 - Date.now() % 60000); }
+  tick();
+  document.getElementById('pf-top').addEventListener('click', function () { scrollTo({ top: 0 }); });
+  var step = 0;
+  setInterval(function () {
+    roll.style.setProperty('--i', ++step);
+    if (step === 2) setTimeout(function () {
+      roll.classList.add('snap'); roll.style.setProperty('--i', step = 0);
+      roll.offsetHeight; roll.classList.remove('snap');
+    }, 700);
+  }, 3000);
+})();
+(function(){
+  var els = [document.getElementById('pf-gnb'), document.getElementById('pf-top')], q = false;
+  function check() {
+    q = false;
+    var im = [].map.call(document.querySelectorAll('.thumb img, .thumb video'), function (i) { return i.getBoundingClientRect(); });
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      el.classList.toggle('pfg-diff', im.some(function (b) { return b.top < r.bottom && b.bottom > r.top && b.left < r.right && b.right > r.left; }));
+    });
+  }
+  function ask() { if (!q) { q = true; requestAnimationFrame(check); } }
+  addEventListener('scroll', ask, { passive: true, capture: true }); addEventListener('resize', ask); addEventListener('load', ask);
+})();
+</script>
+<!-- /pf-gnb -->
+<section class="hero">
+  <p class="en no trim">A collection of Experiments made with vibe coding.</p>
+  <p class="ko pr trim">바이브 코딩으로 만든 실험작들이 모여있습니다.</p>
+  <div class="ring"><canvas id="lamb" role="img" aria-label="촛불 세 개를 둘러싸고 빙글빙글 뛰어노는 빨간 픽셀 아기 양 네 마리"></canvas></div>
+</section>
+<section class="works">
+  <div class="whead no"><p class="a trim">Labs</p><p class="b trim">03</p></div>
+  <div class="list" id="list" role="region" aria-label="Labs 목록" tabindex="0">
+    <a class="proj" href="https://beentc1.github.io/2027-LAMB/" target="_blank" rel="noopener">
+      <div class="thumb"><video src="img/lamb-loop.mp4" poster="img/lamb-loop.jpg" width="880" height="1100" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="촛불을 둘러싸고 뛰는 아기 양들이 문자, 흑백, 픽셀, 빨강으로 바뀌는 반복 영상"></video></div>
+      <p class="t no trim">2027 Happy New Year!</p>
+      <p class="c pr trim">촛불같은 따뜻함을 가진 붉은 양의 해</p>
+    </a>
+    <a class="proj" href="https://beentc1.github.io/HUMAN/" target="_blank" rel="noopener">
+      <div class="thumb"><video src="img/human-loop.mp4" poster="img/human-loop.jpg" width="880" height="1100" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="담뱃갑에서 사람을 꺼내 불을 붙이고 피우는 반복 영상"></video></div>
+      <p class="t no trim">HUMAN ⑳</p>
+      <p class="c pr trim">굉장히 사람처럼 생긴 담배</p>
+    </a>
+    <a class="proj" href="https://beentc1.github.io/PIECES/" target="_blank" rel="noopener">
+      <div class="thumb"><video src="img/pieces-loop.mp4" poster="img/pieces-loop.jpg" width="880" height="880" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="글자가 새겨진 검은 큐브가 돌며 섞였다가 다시 맞춰지는 반복 영상"></video></div>
+      <p class="t no trim">PIECES</p>
+      <p class="c pr trim">우리가 가진 무한에 가까운 가능성</p>
+    </a>
+    <!-- 다음 실험이 들어올 자리 -->
+    <div class="proj soon" aria-hidden="true"><div class="thumb"></div></div>
+  </div>
+</section>
+<script src="lamb.js"></script>
+<script>
+// 목록: 트랙패드와 터치는 기본 가로 스크롤, 마우스는 잡고 끌어서 넘긴다. 끌었을 때는 카드가 열리지 않는다.
+{
+  const list = document.getElementById('list');
+  // 썸네일 영상: 화면에 보일 때만 재생한다. '동작 줄이기'를 켠 사람에게는 첫 장면만 보여 준다.
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), seen = new Set(), vids = list.querySelectorAll('video');
+  const play = v => { if (seen.has(v) && !still.matches) v.play().catch(() => {}); else v.pause(); };
+  const io = new IntersectionObserver(es => es.forEach(e => { seen[e.isIntersecting ? 'add' : 'delete'](e.target); play(e.target); }), { rootMargin: '100px' });
+  vids.forEach(v => { v.muted = true; io.observe(v); });
+  still.addEventListener('change', () => vids.forEach(play));
+  addEventListener('pageshow', () => vids.forEach(play));
+  let from = null, moved = false;
+  const fit = () => list.classList.toggle('can', list.scrollWidth > list.clientWidth + 1);
+  new ResizeObserver(fit).observe(list); addEventListener('load', fit);
+  list.addEventListener('dragstart', e => e.preventDefault());
+  list.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && e.button === 0) from = [e.clientX, list.scrollLeft]; });
+  addEventListener('pointermove', e => {
+    if (!from) return;
+    const d = e.clientX - from[0];
+    if (!moved && Math.abs(d) > 4 && list.classList.contains('can')) { moved = true; list.classList.add('drag'); }
+    if (moved) list.scrollLeft = from[1] - d;
+  });
+  const end = () => { from = null; list.classList.remove('drag'); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  list.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+}
+</script>
+<!-- pf-foot -->
+<style>
+#pf-foot{display:flex;align-items:flex-end;gap:4px;width:100%;margin:0;padding:32px;box-sizing:border-box;background:#202020}
+#pf-foot .pff-logo{display:block;flex:none;width:60px;height:12px;color:#fff}
+#pf-foot p{margin:0;font:400 16px/1.6 Pretendard,'Pretendard Variable',system-ui,sans-serif;letter-spacing:-.48px;color:#b3b3b3;white-space:nowrap;text-box:trim-both cap alphabetic;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1}
+@media(max-width:900px){#pf-foot{padding:32px 16px}}
+</style>
+<footer id="pf-foot"><svg class="pff-logo" width="60" height="12" viewBox="67 66.04 976.87 192.84" fill="currentColor" aria-hidden="true"><path d="M67.0012 69.9221H157.016C191.249 69.9221 216.423 90.3065 216.423 117.939C216.423 139.812 200.697 156.831 178.954 159.484C205.551 161.943 224.253 180.386 224.253 205.236C224.253 234.486 198.432 255 161.611 255H67.0012V69.9221ZM155.722 149.842C175.848 149.842 189.437 138.388 189.437 121.433C189.437 105.061 176.689 95.16 155.528 95.16H94.1805V149.842H155.722ZM94.1805 229.762H157.728C184.196 229.762 197.268 220.508 197.268 201.677C197.268 182.91 184.325 173.786 157.793 173.786H94.1805V229.762Z"/><path d="M236.781 69.9221H361.805V95.16H263.96V150.036H354.04V175.274H263.96V229.762H364.394V255H236.781V69.9221Z"/><path d="M376.984 69.9221H502.009V95.16H404.164V150.036H494.244V175.274H404.164V229.762H504.598V255H376.984V69.9221Z"/><path d="M681.493 255V69.9221H637.359L543.72 237.592V69.9221H517.188V255H565.205L654.961 94.3187V255H681.493Z"/><path d="M732.61 220.055V255H699.607V220.055H732.61Z"/><path d="M873.841 69.9221V95.16H810.941V255H783.762V95.16H720.861V69.9221H873.841Z"/><path d="M900.6 162.461C900.6 206.919 923.185 233.645 960.718 233.645C991.068 233.645 1010.42 216.237 1016.69 183.169H1043.87C1036.17 230.409 1004.92 258.883 960.653 258.883C908.818 258.883 873.421 219.796 873.421 162.461C873.421 105.061 908.818 66.0393 960.653 66.0393C1004.92 66.0393 1036.17 94.5129 1043.87 141.753H1016.69C1010.42 108.685 991.068 91.2772 960.718 91.2772C923.185 91.2772 900.6 118.004 900.6 162.461Z"/></svg><p>© 2026. All rights reserved.</p></footer>
+<!-- /pf-foot -->
+</body>
+</html>
