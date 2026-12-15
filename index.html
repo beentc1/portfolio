@@ -306,10 +306,10 @@ a.proj:hover .thumb :is(img,video){transform:scale(1.03)}
 <script>
 {
   const projects = [
-    ['SERO (2026)', 'UX/UI', '자율주행 택시가 기술 검증을 넘어, 사람들이 직접 이용하는 이동 서비스로 가까워지고 있습니다. SERO는 운전자가 없는 자율주행 택시를 승객이 직접 제어할 수 있도록 서비스를 제공합니다.', 'sero/', 'sero/img/screen-loop.mp4', '50% 50%', '차 안 화면에서 SERO 차량이 들어오고 출발한 뒤 주행 화면으로 바뀌는 장면'],
-    ['Naver Cafe Redesign (2026)', 'UX/UI', '최근 네이버는 기존 서비스 구조를 개편하고 있지만, 네이버 카페는 이러한 변화 속에서도 2030 연령층이 계속 이탈하고 있습니다. 현재 네이버 카페가 가진 문제점을 분석하고 개선합니다.', 'naver/', 'naver/img/home-loop.mp4', '50% 50%', '손에 든 휴대폰에서 리디자인한 네이버 카페 홈 화면이 스크롤되는 영상'],
+    ['SERO (2026)', 'UX/UI', '자율주행 택시가 기술 검증을 넘어, 사람들이 직접 이용하는 이동 서비스로 가까워지고 있습니다. SERO는 운전자가 없는 자율주행 택시를 승객이 직접 제어할 수 있도록 서비스를 제공합니다.', 'sero/', 'sero/img/screen-loop.mp4', '50% 50%', '차 안 화면에서 SERO 차량이 들어오고 출발한 뒤 주행 화면으로 바뀌는 장면', 'sero/img/screen-loop-hd.mp4'],
+    ['Naver Cafe Redesign (2026)', 'UX/UI', '최근 네이버는 기존 서비스 구조를 개편하고 있지만, 네이버 카페는 이러한 변화 속에서도 2030 연령층이 계속 이탈하고 있습니다. 현재 네이버 카페가 가진 문제점을 분석하고 개선합니다.', 'naver/', 'naver/img/home-loop.mp4', '50% 50%', '손에 든 휴대폰에서 리디자인한 네이버 카페 홈 화면이 스크롤되는 영상', 'naver/img/home-loop-hd.mp4'],
     ['Shiro Awareness Campaign (2026)', 'BX, Campaign', 'Shiro는 홋카이도에서 시작된 일본의 코스메틱 브랜드입니다. 새롭게 제안하는 Every Used. 캠페인을 통해 소비자에게 Shiro의 진정한 브랜드 가치를 전달하고, 이미지를 확립합니다.', 'shiro/', 'shiro/img/every-used-thumb.jpg', '50% 50%', '실험실에 앉은 모델과 Every ( ) Used. 문구가 담긴 SHIRO 캠페인 이미지', 'shiro/img/every-used-thumb@2x.png'],
-    ['Bricolage Grotesque (2026)', 'Typography, Website Design', 'Bricolage Grotesque의 굵기, 자간, 행간, 그리고 질서와 불안이 함께 느껴지는 형태의 특징을 조지 오웰의 1984와 엮어 제작한 타이포그래피 에세이입니다.', 'bricolage/', 'bricolage/img/eye-loop.mp4', '50% 50%', '일곱 굵기를 겹친 숫자 0 안에서 주위를 감시하는 눈'],
+    ['Bricolage Grotesque (2026)', 'Typography, Website Design', 'Bricolage Grotesque의 굵기, 자간, 행간, 그리고 질서와 불안이 함께 느껴지는 형태의 특징을 조지 오웰의 1984와 엮어 제작한 타이포그래피 에세이입니다.', 'bricolage/', 'bricolage/img/eye-loop.mp4', '50% 50%', '일곱 굵기를 겹친 숫자 0 안에서 주위를 감시하는 눈', 'bricolage/img/eye-loop-hd.mp4'],
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('toTop').addEventListener('click', () => scrollTo({ top: 0 }));
@@ -351,7 +351,7 @@ a.proj:hover .thumb :is(img,video){transform:scale(1.03)}
   document.getElementById('wcount').textContent = String(projects.length).padStart(2, '0');
   document.getElementById('list').innerHTML = projects.map(([t, c, d, href, img, pos, alt, highRes]) => `
     <${href ? `a href="${href}"` : 'article'} class="proj">
-      <div class="thumb">${/[.]mp4$/.test(img) ? `<video src="${img}" poster="${img.replace('.mp4', '.jpg')}" role="img" aria-label="${esc(alt)}" muted loop playsinline preload="metadata" style="object-position:${pos}"></video>` : img ? `<img src="${img}"${highRes ? ` srcset="${img} 1440w, ${highRes} 2880w" sizes="(max-width: 900px) calc(100vw - 32px), calc(50vw - 48px)"` : ''} alt="${esc(alt)}" loading="lazy" style="object-position:${pos}">` : ''}</div>
+      <div class="thumb">${/[.]mp4$/.test(img) ? `<video data-src="${img}" data-hd="${highRes || ''}" role="img" aria-label="${esc(alt)}" muted loop playsinline preload="metadata" style="object-position:${pos}"></video>` : img ? `<img src="${img}"${highRes ? ` srcset="${img} 1440w, ${highRes} 2880w" sizes="(max-width: 900px) calc(100vw - 32px), calc(50vw - 48px)"` : ''} alt="${esc(alt)}" loading="lazy" style="object-position:${pos}">` : ''}</div>
       <div class="info">
         <div class="meta"><p class="t trim">${esc(t)}</p><p class="c pr trim">${esc(c)}</p></div>
         <p class="script pr trim">${esc(d)}</p>
@@ -360,7 +360,15 @@ a.proj:hover .thumb :is(img,video){transform:scale(1.03)}
   // 움직이는 썸네일: 화면에 보일 때만 재생한다. 움직임 줄이기 설정에서는 첫 장면만 보인다
   {
     const still = matchMedia('(prefers-reduced-motion: reduce)'), seen = new Set(), vids = document.querySelectorAll('#list video');
-    const play = v => { if (seen.has(v) && !still.matches) v.play().catch(() => {}); else v.pause(); };
+    const play = v => {
+      if (!seen.has(v)) return v.pause();
+      // 처음 화면에 들어올 때만 해상도를 선택해 재생 중 소스 교체를 피한다.
+      const src = v.dataset.hd && v.clientWidth * devicePixelRatio > 1152 ? v.dataset.hd : v.dataset.src;
+      if (!v.src) v.poster = src.replace('.mp4', '.jpg');
+      if (still.matches) return v.pause();
+      if (!v.src) v.src = src;
+      v.play().catch(() => {});
+    };
     const io = new IntersectionObserver(es => es.forEach(e => { seen[e.isIntersecting ? 'add' : 'delete'](e.target); play(e.target); }), { rootMargin: '100px' });
     vids.forEach(v => { v.muted = true; io.observe(v); });
     still.addEventListener('change', () => vids.forEach(play));
