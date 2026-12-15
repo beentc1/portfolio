@@ -260,10 +260,12 @@ for rel in PAGES:
     if rel.startswith("sero/"):
         s = sero_tail(s)
         # 하우스 규칙(UI 문구에 가운뎃점을 쓰지 않는다): 원본의 세 곳을 바꾼다
-        for a, b in ((" ·&nbsp; ", "&nbsp;&nbsp;"), (" &nbsp;&nbsp;", "&nbsp;&nbsp;"), ("목적지·경유지", "목적지와 경유지"), (">도착 · 결제<", ">도착과 결제<")):
+        for a, b in ((" ·&nbsp; ", "&nbsp;&nbsp;"), (" &nbsp;&nbsp;", "&nbsp;&nbsp;"), ("목적지·경유지", "목적지와 경유지"), (">도착 · 결제<", ">도착과 결제<"), ("올바른 판단하기 어렵습니다", "올바른 판단을 하기 어렵습니다")):
             s = s.replace(a, b)
         # 휴대폰 다듬기(tools/sero-mobile.html): 원본을 다시 복사해도 같은 상태로
         s = put_end(s, "<!-- pf-sero-m -->", "<!-- /pf-sero-m -->", (ROOT / "tools/sero-mobile.html").read_text(encoding="utf-8").strip())
+    if rel.startswith("shiro/"):
+        s = s.replace("Campagin GOAL", "Campaign GOAL")   # 원본 오타
     s = put_icon(s)
     if rel in COVERS:
         s = put_cover(s, COVERS[rel])

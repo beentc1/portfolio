@@ -4,8 +4,8 @@
    휴대폰(760px 이하): 사진 4:3, 그 아래 정보 표. 글자와 간격은 줌 없이 실제 크기이고 모두 4의 배수. */
 .pfc{--pfc-m:32px;position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;background:#fff;box-sizing:border-box}
 .pfc *,.pfc *::before,.pfc *::after{box-sizing:border-box}
-/* 사진 높이는 네 페이지가 같도록 정보 영역을 위 여백 80 + 표 4줄(Scope 두 줄) 208 + 아래 여백 80 = 368px로 잡고 계산한다. 내용이 짧은 페이지는 표 아래 여백이 조금 늘 뿐 사진과 표의 시작 위치는 같다 */
-.pfc-photo{position:relative;flex:none;height:max(320px,calc(100vh - 368px));height:max(320px,calc(100svh - 368px));overflow:hidden;background:var(--bg,#f2f2f2)}
+/* 사진 높이는 네 페이지가 같도록 정보 영역을 위 여백 80 + 표 4줄(Scope 세 줄) 232 + 아래 여백 80 = 392px로 잡고 계산한다. 내용이 짧은 페이지는 표 아래 여백이 조금 늘 뿐 사진과 표의 시작 위치는 같다 */
+.pfc-photo{position:relative;flex:none;height:max(320px,calc(100vh - 392px));height:max(320px,calc(100svh - 392px));overflow:hidden;background:var(--bg,#f2f2f2)}
 .pfc-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%)}
 .pfc-info{flex:none;padding:80px var(--pfc-m);font:400 14px/1.6 Pretendard,"Pretendard Variable",system-ui,sans-serif;letter-spacing:-.03em;color:#151515;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1;-webkit-font-smoothing:antialiased;text-align:left;word-break:keep-all}
 .pfc-info dl{width:min(598px,100%);margin:0 auto;padding:0}
