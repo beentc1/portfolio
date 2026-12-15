@@ -1026,7 +1026,7 @@ html.pf-loading{overflow:hidden}
 <!-- pf-projcover -->
 <link rel="stylesheet" href="../cover.css">
 <header class="pfc" style="--pos:50% 50%;--pos-m:50% 50%;--bg:#c8c8c8">
-  <div class="pfc-photo"><img src="img/cover-hand.jpg" width="2880" height="1080" alt="네이버 카페 로고가 켜진 휴대폰을 든 손" fetchpriority="high"></div>
+  <div class="pfc-photo"><video src="img/cover-loop.mp4" poster="img/cover-loop.jpg" width="2224" height="834" role="img" aria-label="손에 든 휴대폰에서 리디자인한 네이버 카페 홈 화면이 스크롤되는 영상" muted loop playsinline preload="auto"></video></div>
   <section class="pfc-info" aria-label="Project information">
     <h1 class="pfc-sr">Naver Cafe Redesign</h1>
     <dl>
@@ -1037,6 +1037,15 @@ html.pf-loading{overflow:hidden}
     </dl>
   </section>
 </header>
+<script>
+{
+  const v = document.querySelector('.pfc-photo video'), still = matchMedia('(prefers-reduced-motion: reduce)'); let seen = false;
+  const play = () => { if (seen && !still.matches) v.play().catch(() => {}); else v.pause(); };
+  v.muted = true;
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; play(); }).observe(v);
+  still.addEventListener('change', play); addEventListener('pageshow', play);
+}
+</script>
 <!-- /pf-projcover -->
 <main class="cv" id="cv">
 

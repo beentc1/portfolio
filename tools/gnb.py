@@ -226,17 +226,32 @@ def cover_block(c):
     e = lambda x: _html.escape(x, quote=True)
     st = f"--pos:{c['pos']};--pos-m:{c['posM']}" + (f";--bg:{c['bg']}" if c.get("bg") else "")
     rows = "\n".join(f"      <div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in c["rows"])
+    media = f'''<img src="{e(c['img'])}" width="{c['w']}" height="{c['h']}" alt="{e(c['alt'])}" fetchpriority="high">'''
+    js = ""
+    if c.get("video"):
+        # 움직이는 표지: img는 첫 장면(포스터). 화면에 보일 때만 재생하고, 움직임 줄이기 설정에서는 첫 장면만 보인다
+        media = f'''<video src="{e(c['video'])}" poster="{e(c['img'])}" width="{c['w']}" height="{c['h']}" role="img" aria-label="{e(c['alt'])}" muted loop playsinline preload="auto"></video>'''
+        js = """
+<script>
+{
+  const v = document.querySelector('.pfc-photo video'), still = matchMedia('(prefers-reduced-motion: reduce)'); let seen = false;
+  const play = () => { if (seen && !still.matches) v.play().catch(() => {}); else v.pause(); };
+  v.muted = true;
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; play(); }).observe(v);
+  still.addEventListener('change', play); addEventListener('pageshow', play);
+}
+</script>"""
     return f"""{C_START}
 <link rel="stylesheet" href="../cover.css">
 <header class="pfc" style="{st}">
-  <div class="pfc-photo"><img src="{e(c['img'])}" width="{c['w']}" height="{c['h']}" alt="{e(c['alt'])}" fetchpriority="high"></div>
+  <div class="pfc-photo">{media}</div>
   <section class="pfc-info" aria-label="Project information">
     <h1 class="pfc-sr">{e(c['title'])}</h1>
     <dl>
 {rows}
     </dl>
   </section>
-</header>
+</header>{js}
 {C_END}"""
 
 

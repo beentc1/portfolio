@@ -1,12 +1,12 @@
 /* 프로젝트 표지 컴포넌트(SERO, Shiro, 네이버 카페, Bricolage 공통).
-   마크업은 tools/gnb.py가 tools/covers.json으로 만든다. 페이지마다 다른 것은 사진, 사진 자르는 위치(--pos, 휴대폰 --pos-m), 사진 뒤 바탕색(--bg)뿐.
+   마크업은 tools/gnb.py가 tools/covers.json으로 만든다. 페이지마다 다른 것은 사진(또는 반복 영상), 사진 자르는 위치(--pos, 휴대폰 --pos-m), 사진 뒤 바탕색(--bg)뿐.
    PC: 사진 + 정보 표가 첫 화면을 꽉 채운다(사진 높이 = 화면 높이 - 정보 영역, 최소 320).
    휴대폰(760px 이하): 사진 4:3, 그 아래 정보 표. 글자와 간격은 줌 없이 실제 크기이고 모두 4의 배수. */
 .pfc{--pfc-m:32px;position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;background:#fff;box-sizing:border-box}
 .pfc *,.pfc *::before,.pfc *::after{box-sizing:border-box}
 /* 사진 높이는 네 페이지가 같도록 정보 영역을 위 여백 80 + 표 4줄(Scope 세 줄) 232 + 아래 여백 80 = 392px로 잡고 계산한다. 내용이 짧은 페이지는 표 아래 여백이 조금 늘 뿐 사진과 표의 시작 위치는 같다 */
 .pfc-photo{position:relative;flex:none;height:max(320px,calc(100vh - 392px));height:max(320px,calc(100svh - 392px));overflow:hidden;background:var(--bg,#f2f2f2)}
-.pfc-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%)}
+.pfc-photo :is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%)}
 .pfc-info{flex:none;padding:80px var(--pfc-m);font:400 14px/1.6 Pretendard,"Pretendard Variable",system-ui,sans-serif;letter-spacing:-.03em;color:#151515;font-feature-settings:"case" 1,"ss05" 1,"cv01" 1,"cv05" 1,"cv12" 1,"cv10" 1,"lnum" 1,"pnum" 1;-webkit-font-smoothing:antialiased;text-align:left;word-break:keep-all}
 .pfc-info dl{width:min(598px,100%);margin:0 auto;padding:0}
 .pfc-info dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;margin:0;padding:12px 0}
@@ -17,7 +17,7 @@
 @media (max-width:760px){
   .pfc{min-height:0}
   .pfc-photo{height:auto;aspect-ratio:4/3}
-  .pfc-photo img{object-position:var(--pos-m,var(--pos,50% 50%))}
+  .pfc-photo :is(img,video){object-position:var(--pos-m,var(--pos,50% 50%))}
   .pfc-info{padding:48px 16px 64px}
   .pfc-info dl>div{grid-template-columns:96px minmax(0,1fr);gap:12px}
 }
