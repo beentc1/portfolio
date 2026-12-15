@@ -266,6 +266,28 @@ p { margin: 0; }
 .live-box iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; border: 0; border-radius: 14px; transform-origin: 0 0; background: transparent; opacity: 0; transition: opacity .6s ease; filter: brightness(.97); }
 .live-box iframe.ready { opacity: 1; }
 
+/* 클로즈업 정지 이미지에 남은 합성선은 바로 옆의 베젤로 덮는다. */
+.close-bezel,
+.close-bezel::before,
+.close-bezel::after { pointer-events: none; }
+.close-bezel::before,
+.close-bezel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("img/r-close.jpg?v=487") 0 0 / 100% 100% no-repeat;
+}
+.close-bezel::before {
+  clip-path: polygon(61.431% 39.719%, 61.917% 39%, 60.667% 100%, 60.210% 100%);
+  transform: translateX(-.5%);
+}
+.close-bezel::after {
+  clip-path: polygon(0 30.438%, 61.125% 37.438%, 61.083% 38.238%, 0 32.106%);
+  transform: translateY(1.5%) scaleX(1.003);
+  transform-origin: 61% 0;
+}
+[data-live="dev-close"] .live-box iframe { border-radius: 4px; }
+
 /* DESIGN RESULT */
 .big { font: 800 250px/1.3 var(--en); letter-spacing: -5px; color: var(--w100); text-transform: uppercase; white-space: nowrap; user-select: none; text-box: trim-both cap alphabetic; }
 .stage { display: grid; place-items: center; }
@@ -483,7 +505,7 @@ html.pf-loading{overflow:hidden}
   <p class="c2">SERO helps passengers understand the vehicle, control key functions, and respond to unexpected situations, giving them greater control over their journey.</p>
 </div>
 <div class="persona a" style="--x:620;--y:4984;--w:608">
-  <div class="card" style="--w:608;--h:632"><img class="crop" style="--l:0;--t:-91;--iw:608;--ih:813" src="img/d-persona-minji.jpg?v=2" alt="페르소나 김민지 실루엣" loading="lazy"></div>
+  <div class="card" style="--w:608;--h:632"><img class="crop" style="--l:0;--t:-91;--iw:610;--ih:813" src="img/d-persona-minji.jpg?v=2" alt="페르소나 김민지 실루엣" loading="lazy"></div>
   <div class="profile">
     <div class="who"><p class="nm">김민지</p><p class="job">29세, IT 스타트업 브랜드 마케터</p><p class="ds">야근이 잦아 늦은 시간 택시로 귀가하며, 새로운 기술에는 익숙하지만<br>자율주행 택시의 경우, 운전자가 없는 차량의 돌발 상황이 불안하다.</p></div>
     <div class="curve" data-w="608" data-pts="0,57.1 52,57.1 152.4,29.5 253.9,2 355.3,57.1 455.7,84.7 558.1,29.5 608,29.5" data-crit="5"></div>
@@ -624,7 +646,10 @@ html.pf-loading{overflow:hidden}
 <p class="big r a" style="--x:930;--y:14832" aria-hidden="true">Result</p>
 <div class="card r32 a" data-live="dev-start" style="--x:24;--y:14970;--w:1872;--h:1000"><img class="crop" style="--l:0;--t:-124;--iw:1872;--ih:1248" src="img/r-start.jpg?v=487" alt="차량 디스플레이의 SERO 탑승 확인 화면" loading="lazy"></div>
 <div class="card r32 stage veil a" style="--x:24;--y:15994;--w:1084.2;--h:585"><img class="crop" style="--l:0;--t:-68;--iw:1084.2;--ih:721" src="img/d-bg-arch.jpg" alt="" loading="lazy"><sero-kit class="k-anchor" name="agent" style="width:576px"></sero-kit></div>
-<div class="card r32 a" data-live="dev-close" style="--x:1134.94;--y:15994;--w:761.06;--h:585"><img class="crop" style="--l:0.08;--t:-37.3;--iw:989.2;--ih:659.6" src="img/r-close.jpg?v=487" alt="디스플레이 클로즈업: SERO AI와 경로 지도" loading="lazy"></div>
+<div class="card r32 a" data-live="dev-close" style="--x:1134.94;--y:15994;--w:761.06;--h:585;--l:0.08;--t:-37.3;--iw:989.2;--ih:659.6">
+  <img class="crop" src="img/r-close.jpg?v=487" alt="디스플레이 클로즈업: SERO AI와 경로 지도" loading="lazy">
+  <div class="crop close-bezel" aria-hidden="true"></div>
+</div>
 <div class="card r32 stage ink a" style="--x:24;--y:16603;--w:769.97;--h:523"><sero-kit class="k-glass" name="weather" style="width:384px"></sero-kit></div>
 <div class="card r32 stage a" style="--x:820.72;--y:16603;--w:1075.28;--h:523"><img class="cover" src="img/d-bg-pool.jpg" alt="" loading="lazy"><sero-kit class="k-glass" name="timeline" style="width:576px"></sero-kit></div>
 <div class="card r32 a" data-live="dev-edit" style="--x:24;--y:17150;--w:973;--h:754"><img class="crop" style="--l:-284;--t:-61.9;--iw:1541;--ih:1027.5" src="img/r-edit.jpg?v=487" alt="차량 디스플레이의 목적지 변경 화면" loading="lazy"></div>
@@ -762,10 +787,10 @@ async function typeOut(el) {
 
 // 실내 목업: 사진 속 화면 자리에 서비스 화면을 실제로 띄운다(1920×1200 앱을 원근 변환으로 사진 화면에 맞춤).
 // 화면 근처에 오면 불러오고 멀어지면 내린다. 불러오기 전·실패 시에는 같은 자리에 합성해 둔 정지 화면이 보인다.
-const MOCKS = {"dev-start": {"W": 4096, "H": 2731, "m": [0.42411832, -0.099404568, 1815.0, -0.045582956, 0.574913932, 731.999999984, -6.7229e-05, -1.8399e-05, 1.0], "screen": "start", "url": "app/index.html?embed&demo#start"}, "dev-close": {"W": 4096, "H": 2731, "m": [2.460480236, -0.061532871, -2305.551284305, 0.149930564, 2.454870186, 759.755978754, -1.65e-05, 4.548e-06, 1.0], "screen": "sight", "url": "app/index.html?embed&demo&view=sight#driving"}, "dev-edit": {"W": 4096, "H": 2731, "m": [0.659895833, -0.02560718, 1413.0, 0.0, 0.640037584, 695.999999919, -0.0, -1.2312e-05, 1.0], "screen": "edit", "url": "app/index.html?embed&demo#edit"}, "dev-cinema": {"W": 3278, "H": 4096, "m": [0.871570167, -0.040342123, 800.0, -0.000622674, 0.724124166, 1144.999999902, -5.44e-07, -2.4128e-05, 1.0], "screen": "driving", "url": "app/index.html?embed&demo#driving"}};
+const MOCKS = {"dev-start": {"W": 4096, "H": 2731, "m": [0.42411832, -0.099404568, 1815.0, -0.045582956, 0.574913932, 731.999999984, -6.7229e-05, -1.8399e-05, 1.0], "screen": "start", "url": "app/index.html?embed&demo#start"}, "dev-close": {"W": 4096, "H": 2731, "m": [2.459405960, -0.062167953, -2305.553066670, 0.149924510, 2.453598493, 762.461062500, -1.65187458e-05, 4.81500553e-06, 1.0], "screen": "sight", "url": "app/index.html?embed&demo&view=sight#driving"}, "dev-edit": {"W": 4096, "H": 2731, "m": [0.659895833, -0.02560718, 1413.0, 0.0, 0.640037584, 695.999999919, -0.0, -1.2312e-05, 1.0], "screen": "edit", "url": "app/index.html?embed&demo#edit"}, "dev-cinema": {"W": 3278, "H": 4096, "m": [0.871570167, -0.040342123, 800.0, -0.000622674, 0.724124166, 1144.999999902, -5.44e-07, -2.4128e-05, 1.0], "screen": "driving", "url": "app/index.html?embed&demo#driving"}};
 document.querySelectorAll("[data-live]").forEach((card) => {
   const M = MOCKS[card.dataset.live], img = card.querySelector("img.crop"); if (!M || !img) return;
-  const wrap = document.createElement("div"); wrap.className = "crop live-wrap"; wrap.style.cssText = img.style.cssText; img.after(wrap);
+  const wrap = document.createElement("div"); wrap.className = "crop live-wrap"; wrap.style.cssText = img.style.cssText; card.appendChild(wrap);
   const box = document.createElement("div"); box.className = "live-box"; box.style.width = M.W + "px"; box.style.height = M.H + "px"; wrap.appendChild(box);
   const m = M.m, fr = document.createElement("iframe");
   fr.title = "SERO 서비스 화면"; fr.setAttribute("tabindex", "-1"); fr.inert = true;   // 안의 앱이 포커스·키보드를 가져가지 않게 fr.setAttribute("aria-hidden", "true"); fr.loading = "lazy";
