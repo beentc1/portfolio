@@ -374,6 +374,9 @@ a{color:inherit}
 .ph-in{overflow:hidden;border-radius:0}
 .ph-in img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
 .ph-in.in img{transform:none}
+.end{position:relative;background:#000}
+.end img{display:block;width:100%;height:auto}
+.end::before{content:"";position:absolute;inset:0 0 auto;height:288px;background:linear-gradient(to bottom,var(--black),transparent);pointer-events:none}
 
 /* 즐겨찾는 게시판: 피그마도 4쪽(1, 2, 3, 1 복사본) 트랙을 402px씩 옮긴 것. 트랙 하나로 그대로 */
 .fav{width:402px;background:#fff;border-radius:8px;padding:16px 0 8px;display:flex;flex-direction:column;gap:16px;color:var(--black);font-family:Pretendard,sans-serif;font-feature-settings:"ss05" 1}
@@ -939,11 +942,7 @@ a{color:inherit}
   .svai .u.aii{width:100%!important}
 
   /* 마무리 */
-  .end{height:640px!important}
-  .end>div:nth-of-type(1){width:100%!important;height:360px!important}
-  .end>div:nth-of-type(2){left:16px!important;bottom:48px!important;height:auto!important;gap:48px}
-  .end>div:nth-of-type(2)>p{font-size:32px!important;letter-spacing:-.96px!important}
-  .end>div:nth-of-type(2)>div{font-size:15px!important}
+  .end::before{height:96px}
 }
 </style>
 </head>
@@ -1417,7 +1416,7 @@ html.pf-loading{overflow:hidden}
 
 창가 쪽 자리에 앉아 책을 읽는 사람들, 젖은 우산이 모여 있는 입구, 흐린 날씨 덕분에 조명은 더욱 따뜻하다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">특별한 사건은 없었지만 기록해두고 싶은 순간들이 있어 사진과 함께 남긴다.</p></div><div class="pb"><div class="cap"><span class="pc">58% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">2일 전</span></div><div class="prog"><i style="width:58%"></i></div></div><div class="bi"><p class="t">작은 발견 #27 — 비 오는 날의 서점</p><p class="m">Slow Living Journal &gt; 작은 발견・26. 06. 01</p></div></div><div class="card"><div class="cn tx"><p>최근 방문한 전시에서 가장 흥미로웠던 점은 작품 자체보다 관람객이 정보를 접하는 순서였다. 입구에서는 전시 전체를 설명하는 간단한 소개문이 먼저 보이고, 이후 각 섹션에서는 핵심 메시지를 한 문장으로 요약해 보여주고 있었다.</p><div class="bm"><i></i>여기까지 읽었어요<i></i></div><p class="post">작품 설명은 필요한 경우에만 읽을 수 있도록 배치되어 있었고, 관람객은 자신의 관심도에 따라 정보를 더 깊게 탐색할 수 있었다.</p></div><div class="pb"><div class="cap"><span class="pc">73% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">4시간 전</span></div><div class="prog"><i style="width:73%"></i></div></div><div class="bi"><p class="t">전시 공간에서 배운 정보 배치 방식 정리</p><p class="m">Archive Society &gt; 전시 기록・26. 06. 05</p></div></div><div class="card"><div class="cn"><img src="img/rd/img-side.jpg" alt=""></div><div class="pb"><div class="cap"><span class="pc">91% 읽음</span><span class="tm"><img src="img/rd/clock-lg.svg" alt="">18분 전</span></div><div class="prog"><i style="width:91%"></i></div></div><div class="bi"><p class="t">사이드 프로젝트를 끝까지 완성하는 방법</p><p class="m">Future Makers &gt; 프로젝트・26. 06. 03</p></div></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div></div>
 
-  <div class="ph-in" data-chart style="left:0px;top:4579px;width:1230px;height:882px"><img src="img/svc/s2-scene.png" alt="휴대폰으로 네이버 카페 홈을 보는 손"></div>
+  <div class="ph-in" id="notice-preview" data-chart style="left:0px;top:4579px;width:1230px;height:882px;border-radius:0 32px 32px 0"><img src="img/svc/s2-scene.png?v=notice-complete" alt="네이버 카페의 중요 공지와 일반 공지가 보이는 휴대폰 목업"></div>
   <div style="left:1262px;top:5228px"><div class="svt rv" data-k><p class="k">(02)</p><p class="t">중요 정보 미리보기</p><p class="b" style="width:524px;">공지사항을 홈 화면에 직접 노출하고 중요 공지와 일반 공지를 구분하여 필요한 정보를 빠르게 확인할 수 있도록 개선했습니다.</p></div></div>
   <div class="u nsv" style="left:404px;top:5492px" aria-label="중요 공지와 일반 공지를 구분한 공지사항 카드"><div class="nsl"><div class="ntc rv" style="--k:0ms"><div class="nh"><span class="tag al">중요</span><p class="nw">cwc</p></div><p class="ntt">운영 방향 및 게시판 이용 가이드</p><p class="nb">안녕하세요. Creative Workers Club입니다. 본 카페는 디자인, 브랜딩, UX/UI, 콘텐츠 제작 등 다양한 창작 분야의 레퍼런스와 경험을 공유하는 커뮤니티입니다.</p><p class="nd">26. 05. 21</p></div><div class="ntc rv" style="--k:120ms"><div class="nh"><span class="tag gr">공지</span><p class="nw">cwc</p></div><p class="ntt">신규 게시판 '크리에이터 인터뷰'가 추가</p><p class="nb">다양한 분야의 창작자와 실무자들의 이야기를 담기 위해 '크리에이터 인터뷰' 게시판이 새롭게 개설되었습니다.</p><p class="nd">26. 05. 22</p></div></div></div>
   <div class="ph-in" data-chart style="left:976px;top:5492px;width:826px;height:1152px;border-radius:32px"><img src="img/svc/s2-fern.png" alt="고사리 잎 위에 놓인 공지사항, 게시글 카드"></div>
@@ -1434,13 +1433,8 @@ html.pf-loading{overflow:hidden}
 </section>
 
 <!-- 마무리 -->
-<section class="end" style="position:relative;height:1080px;overflow:hidden;color:#fff">
-  <img src="img/closing-1920.png" alt="검은 소파 위에 놓인, 네이버 카페 로고가 켜진 휴대폰" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  <div style="position:absolute;left:0;top:0;width:1920px;height:623px;background:linear-gradient(180deg,var(--black),rgba(27,27,27,0))"></div>
-  <div style="position:absolute;left:120px;bottom:120px;height:844px;display:flex;flex-direction:column;justify-content:space-between">
-    <p class="rv" style="font-size:48px;font-weight:400;line-height:1.1;letter-spacing:-1.44px;text-transform:uppercase;white-space:nowrap">Thanks<br>for watching</p>
-    <div class="rv" style="display:flex;flex-direction:column;gap:16px;font-size:20px;line-height:1.6;letter-spacing:-.6px;font-feature-settings:'ss05' 1,'case' 1"><p style="font-weight:700">Date.</p><p>2026. 06. 10</p></div>
-  </div>
+<section class="end" id="closing">
+  <img src="img/closing-1920.png?v=sofa-original" width="1920" height="1080" alt="검은 소파 위에 놓인, 네이버 카페 로고가 켜진 휴대폰" loading="lazy">
 </section>
 
 <!-- /sections -->

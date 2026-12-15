@@ -42,10 +42,20 @@ p{margin:0}
 .list.drag a{pointer-events:none}
 .list:focus-visible{outline:none}
 .proj{flex:none;width:min(440px,100vw - 72px);display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none}
-.thumb{border-radius:32px;overflow:hidden;background:rgba(255,255,255,.02)}
+.thumb{position:relative;border-radius:32px;overflow:hidden;background:rgba(255,255,255,.02)}
 .soon .thumb{aspect-ratio:440/608}
 .thumb video{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-a.proj:hover .thumb video{transform:scale(1.03)}
+.visit{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(0,0,0,.56);color:var(--white);font-size:24px;font-weight:500;line-height:1;letter-spacing:-.035em;
+  pointer-events:none;opacity:0;transition:opacity .24s ease;
+}
+.visit svg{width:20px;height:20px}
+@media(hover:hover){
+  a.proj:hover .thumb video{transform:scale(1.03)}
+  a.proj:hover .visit{opacity:1}
+}
+a.proj:focus-visible .visit{opacity:1}
 a.proj:focus-visible{outline:none}
 a.proj:focus-visible .thumb{outline:2px solid var(--white);outline-offset:-2px}
 .proj .t{font-weight:500;font-size:18px;line-height:1.55;letter-spacing:-.27px;font-feature-settings:"lnum" 1,"pnum" 1}
@@ -158,17 +168,38 @@ html.pf-loading{overflow:hidden}
   <div class="whead no"><p class="a trim">Labs</p><p class="b trim">03</p></div>
   <div class="list" id="list" role="region" aria-label="Labs 목록" tabindex="0">
     <a class="proj" href="https://beentc1.github.io/2027-LAMB/" target="_blank" rel="noopener">
-      <div class="thumb"><video src="img/lamb-loop.mp4" poster="img/lamb-loop.jpg" width="880" height="1100" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="촛불을 둘러싸고 뛰는 아기 양들이 문자, 흑백, 픽셀, 빨강으로 바뀌는 반복 영상"></video></div>
+      <div class="thumb">
+        <video src="img/lamb-loop.mp4" poster="img/lamb-loop.jpg" width="880" height="1100" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="촛불을 둘러싸고 뛰는 아기 양들이 문자, 흑백, 픽셀, 빨강으로 바뀌는 반복 영상"></video>
+        <span class="visit no">Visit Site
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M3 17 17 3M5 3h12v12"/>
+          </svg>
+        </span>
+      </div>
       <p class="t no trim">2027 Happy New Year!</p>
       <p class="c pr trim">촛불같은 따뜻함을 가진 붉은 양의 해</p>
     </a>
     <a class="proj" href="https://beentc1.github.io/HUMAN/" target="_blank" rel="noopener">
-      <div class="thumb"><video src="img/human-loop.mp4" poster="img/human-loop.jpg" width="880" height="1100" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="담뱃갑에서 사람을 꺼내 불을 붙이고 피우는 반복 영상"></video></div>
+      <div class="thumb">
+        <video src="img/human-loop.mp4" poster="img/human-loop.jpg" width="880" height="1100" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="담뱃갑에서 사람을 꺼내 불을 붙이고 피우는 반복 영상"></video>
+        <span class="visit no">Visit Site
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M3 17 17 3M5 3h12v12"/>
+          </svg>
+        </span>
+      </div>
       <p class="t no trim">HUMAN ⑳</p>
       <p class="c pr trim">굉장히 사람처럼 생긴 담배</p>
     </a>
     <a class="proj" href="https://beentc1.github.io/PIECES/" target="_blank" rel="noopener">
-      <div class="thumb"><video src="img/pieces-loop.mp4" poster="img/pieces-loop.jpg" width="880" height="880" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="글자가 새겨진 검은 큐브가 돌며 섞였다가 다시 맞춰지는 반복 영상"></video></div>
+      <div class="thumb">
+        <video src="img/pieces-loop.mp4" poster="img/pieces-loop.jpg" width="880" height="880" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="글자가 새겨진 검은 큐브가 돌며 섞였다가 다시 맞춰지는 반복 영상"></video>
+        <span class="visit no">Visit Site
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M3 17 17 3M5 3h12v12"/>
+          </svg>
+        </span>
+      </div>
       <p class="t no trim">PIECES</p>
       <p class="c pr trim">우리가 가진 무한에 가까운 가능성</p>
     </a>
